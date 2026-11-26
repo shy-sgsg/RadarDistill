@@ -9,6 +9,7 @@ from radardistill.evaluation.d2a_r7t import (
     calibrate_dense_thresholds,
     run_physics_diagnostics,
     summarize_h0_strata,
+    summarize_fixed_cut_statistics,
     summarize_h1_parameter_errors,
     summarize_profile_ml_reference,
     wrap_doppler_error,
@@ -154,3 +155,39 @@ def test_physics_diagnostics_record_numeric_passes_on_the_frozen_source_config()
     assert result["zero_padded_frequency_samples"] == 520
     assert result["physical_cut_count_after_zero_padding"] == 4160
     assert result["noise_correlations"]["fit_sample_count"] == 64
+
+
+def test_fixed_cut_statistics_include_pointwise_and_familywise_binomial_bounds():
+    valid = np.asarray([[True, False], [True, True]])
+    counts = {
+        "-10.0": np.asarray([0, 1, 2]),
+        "0.0": np.asarray([1, 3, 0]),
+        "10.0": np.asarray([10, 0, 1]),
+    }
+    thresholds = {snr: 4.0 for snr in counts}
+    rows = summarize_fixed_cut_statistics(
+        detector_id="B1_FFT_DENSE",
+        threshold_mode="GLOBAL_FIXED_THRESHOLD",
+        target_pfa_cell=0.01,
+        false_counts_by_snr=counts,
+        n_scenes_by_snr={snr: 10 for snr in counts},
+        thresholds_by_snr=thresholds,
+        valid_cut_mask=valid,
+        doppler_axis_hz=np.asarray([-5.0, 5.0]),
+        range_axis_cell=np.asarray([0.0, 1.0]),
+        range_axis=np.asarray([100.0, 110.0]),
+        confidence=0.95,
+    )
+
+    assert len(rows) == 9
+    zero = next(row for row in rows if row["snr_db"] == "-10.0" and row["cut_flat_index"] == 0)
+    assert zero["false_event_count"] == 0
+    assert zero["pfa_fixed_cut"] == 0.0
+    assert zero["cp95_lower"] == 0.0
+    assert zero["cp95_upper"] > 0.0
+    assert zero["bonferroni_family_size"] == 9
+    assert zero["bonferroni_one_sided_cp_upper95"] > zero["cp95_upper"]
+    full = next(row for row in rows if row["snr_db"] == "10.0" and row["cut_flat_index"] == 0)
+    assert full["false_event_count"] == 10
+    assert full["cp95_upper"] == 1.0
+    assert full["bonferroni_one_sided_cp_upper95"] == 1.0

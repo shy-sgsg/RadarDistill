@@ -487,6 +487,95 @@ def summarize_h0_event_counts(
     return {"pooled": pooled, "per_snr": per_snr}
 
 
+def summarize_fixed_cut_statistics(
+    *,
+    detector_id: str,
+    threshold_mode: str,
+    target_pfa_cell: float,
+    false_counts_by_snr: dict[Any, Any],
+    n_scenes_by_snr: dict[Any, int],
+    thresholds_by_snr: dict[Any, float],
+    valid_cut_mask: Any,
+    doppler_axis_hz: Any,
+    range_axis_cell: Any,
+    range_axis: Any,
+    confidence: float = 0.95,
+) -> list[dict[str, Any]]:
+    """Return exact per-CUT rates/CIs and a Bonferroni familywise upper bound."""
+    mask = np.asarray(valid_cut_mask, dtype=bool)
+    doppler_axis = np.asarray(doppler_axis_hz, dtype=np.float64)
+    range_cells = np.asarray(range_axis_cell, dtype=np.float64)
+    ranges_m = np.asarray(range_axis, dtype=np.float64)
+    if mask.ndim != 2 or not np.any(mask):
+        raise ValueError("valid_cut_mask must be a nonempty 2D mask")
+    if doppler_axis.shape != (mask.shape[0],) or range_cells.shape != (mask.shape[1],) or ranges_m.shape != (mask.shape[1],):
+        raise ValueError("physical axes must match valid_cut_mask")
+    if not 0.0 < confidence < 1.0 or not np.isfinite(target_pfa_cell) or not 0.0 < target_pfa_cell < 1.0:
+        raise ValueError("confidence and target_pfa_cell must be between zero and one")
+    counts_by_snr = {_snr_key(snr): np.asarray(values) for snr, values in false_counts_by_snr.items()}
+    scenes_by_snr = {_snr_key(snr): int(value) for snr, value in n_scenes_by_snr.items()}
+    thresholds = {_snr_key(snr): float(value) for snr, value in thresholds_by_snr.items()}
+    if not counts_by_snr or set(counts_by_snr) != set(scenes_by_snr) or set(counts_by_snr) != set(thresholds):
+        raise ValueError("fixed-CUT counts, sample sizes, and thresholds must share SNR strata")
+    valid_flat = np.flatnonzero(mask.reshape(-1))
+    cut_count = int(valid_flat.size)
+    family_size = int(len(counts_by_snr) * cut_count)
+    alpha = 1.0 - confidence
+    family_alpha = alpha / family_size
+    rows: list[dict[str, Any]] = []
+    n_range = int(mask.shape[1])
+    for snr in sorted(counts_by_snr, key=float):
+        values = counts_by_snr[snr]
+        n_scenes = _positive_count(scenes_by_snr[snr], f"{snr} n_scenes")
+        threshold = thresholds[snr]
+        if values.shape != (cut_count,) or not np.isfinite(threshold):
+            raise ValueError(f"fixed-CUT counts or threshold are invalid for SNR {snr}")
+        if np.any(~np.isfinite(values)) or np.any(values < 0) or np.any(values != np.floor(values)) or np.any(values > n_scenes):
+            raise ValueError(f"fixed-CUT counts must be integers between zero and n_scenes for SNR {snr}")
+        values = values.astype(np.int64)
+        lower_bounds = np.zeros(cut_count, dtype=np.float64)
+        positive = values > 0
+        lower_bounds[positive] = beta_distribution.ppf(
+            alpha / 2.0, values[positive], n_scenes - values[positive] + 1
+        )
+        upper_bounds = np.ones(cut_count, dtype=np.float64)
+        not_all = values < n_scenes
+        upper_bounds[not_all] = beta_distribution.ppf(
+            1.0 - alpha / 2.0, values[not_all] + 1, n_scenes - values[not_all]
+        )
+        family_upper_bounds = np.ones(cut_count, dtype=np.float64)
+        family_upper_bounds[not_all] = beta_distribution.ppf(
+            1.0 - family_alpha, values[not_all] + 1, n_scenes - values[not_all]
+        )
+        for local_index, flat_index in enumerate(valid_flat):
+            events = int(values[local_index])
+            doppler_index, range_index = divmod(int(flat_index), n_range)
+            rows.append({
+                "experiment_id": "D2-A-R7-T",
+                "detector_id": str(detector_id),
+                "threshold_mode": str(threshold_mode),
+                "target_pfa_cell": float(target_pfa_cell),
+                "threshold": threshold,
+                "snr_db": snr,
+                "sample_count": n_scenes,
+                "valid_cuts_per_cpi": cut_count,
+                "cut_flat_index": int(flat_index),
+                "doppler_index": doppler_index,
+                "range_index": range_index,
+                "doppler_hz": float(doppler_axis[doppler_index]),
+                "range_cell": float(range_cells[range_index]),
+                "range_m": float(ranges_m[range_index]),
+                "false_event_count": events,
+                "pfa_fixed_cut": float(events / n_scenes),
+                "cp95_lower": float(lower_bounds[local_index]),
+                "cp95_upper": float(upper_bounds[local_index]),
+                "bonferroni_family_size": family_size,
+                "bonferroni_one_sided_cp_upper95": float(family_upper_bounds[local_index]),
+                "confidence": float(confidence),
+            })
+    return rows
+
+
 def _log_parabolic_offset(left: float, center: float, right: float) -> float:
     tiny = np.finfo(np.float64).tiny
     values = np.log(np.maximum(np.asarray([left, center, right], dtype=np.float64), tiny))

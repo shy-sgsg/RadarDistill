@@ -35,6 +35,7 @@ from radardistill.evaluation.d2a_r7t import (
     calibrate_dense_thresholds,
     estimate_dense_peak_parameters,
     run_physics_diagnostics,
+    summarize_fixed_cut_statistics,
     summarize_h0_event_counts,
     summarize_h0_strata,
     summarize_h1_parameter_errors,
@@ -1391,9 +1392,252 @@ def _run_formal(
         return metrics
 
 
+def _run_fixed_cut_reporting(
+    source_config: dict[str, Any],
+    experiment_config: dict[str, Any],
+    output_root: Path,
+) -> dict[str, Any]:
+    """Replay the frozen H0-VER population to persist per-fixed-CUT intervals."""
+    reporting_started = time.perf_counter()
+    _write_physics_gate(output_root)
+    metrics_path = output_root / "metrics.json"
+    calibration_path = output_root / "T3/calibration.json"
+    threshold_path = output_root / "T3/threshold_manifest.json"
+    scene_manifest_path = output_root / "T3/scene_manifest.json"
+    for path in (metrics_path, calibration_path, threshold_path, scene_manifest_path):
+        if not path.exists():
+            raise RuntimeError(f"fixed-CUT reporting requires completed formal artifacts: {path}")
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+    calibration = json.loads(calibration_path.read_text(encoding="utf-8"))
+    threshold_manifest = json.loads(threshold_path.read_text(encoding="utf-8"))
+    scene_manifest = json.loads(scene_manifest_path.read_text(encoding="utf-8"))
+    if calibration.get("calibration_split") != "H0-CALIBRATION":
+        raise RuntimeError("fixed-CUT report requires H0-CALIBRATION thresholds")
+    if threshold_manifest.get("calibration_split") != "H0-CALIBRATION" or threshold_manifest.get("comparator") != "strict_greater_than":
+        raise RuntimeError("threshold manifest does not match the frozen calibration/comparison protocol")
+    if calibration.get("h1_used_for_threshold_selection") is not False or calibration.get("h0_verification_used_for_threshold_selection") is not False:
+        raise RuntimeError("calibration manifest does not certify threshold isolation")
+
+    seed_manifest = build_seed_manifest(experiment_config)
+    split_cfg = experiment_config["splits"]
+    counts = {key: int(value) for key, value in split_cfg["counts_per_snr"].items()}
+    n_verify = counts["H0-VERIFICATION"]
+    chunk_size = int(split_cfg["generation_batch_size"])
+    snrs = [float(value) for value in experiment_config["physics"]["snr_db"]]
+    snr_keys = [f"{value:.1f}" for value in snrs]
+    if metrics.get("formal_cpi_count") != seed_manifest["formal_cpi_total"]:
+        raise RuntimeError("formal metrics CPI total disagrees with the frozen seed manifest")
+    if scene_manifest.get("status") != "COMPLETE" or not scene_manifest.get("formal"):
+        raise RuntimeError("fixed-CUT report requires a complete formal scene manifest")
+    if scene_manifest.get("split_seed_manifest") != seed_manifest:
+        raise RuntimeError("saved scene manifest differs from the frozen split seed schedule")
+
+    expected_ids: dict[str, list[str]] = {snr: [] for snr in snr_keys}
+    for record in scene_manifest["scene_records"]:
+        if record.get("split") == "H0-VERIFICATION":
+            key = f"{float(record['snr_db']):.1f}"
+            expected_ids[key].append(str(record["scene_id"]))
+    for snr in snr_keys:
+        if len(expected_ids[snr]) != n_verify:
+            raise RuntimeError(f"saved scene manifest has an unexpected H0-VER count at SNR {snr}")
+
+    source_grid = physical_grid(source_config)
+    valid_masks = {
+        "B1_FFT_DENSE": source_grid.fft_valid_cut_mask,
+        "B1_CA_CFAR_DENSE": source_grid.ca_cfar_valid_cut_mask,
+    }
+    valid_flat = {
+        detector: np.flatnonzero(mask.reshape(-1))
+        for detector, mask in valid_masks.items()
+    }
+    modes = ("GLOBAL_FIXED_THRESHOLD", "CONDITION_KNOWN_DIAGNOSTIC")
+    target_pfas = tuple(float(value) for value in experiment_config["thresholds"]["target_pfa_cell"])
+    setting_keys = {
+        (mode, _target_key(target)): _setting_key(mode, _target_key(target))
+        for mode in modes for target in target_pfas
+    }
+    thresholds: dict[str, dict[str, dict[str, float]]] = {
+        detector: {setting: {} for setting in setting_keys.values()}
+        for detector in DETECTOR_IDS
+    }
+    for record in threshold_manifest["thresholds"]:
+        detector = str(record["detector_id"])
+        target_key = _target_key(float(record["target_pfa_cell"]))
+        for mode in modes:
+            setting = _setting_key(mode, target_key)
+            if mode == "GLOBAL_FIXED_THRESHOLD":
+                value = float(record["global_fixed_threshold"])
+                thresholds[detector][setting] = {snr: value for snr in snr_keys}
+            else:
+                thresholds[detector][setting] = {
+                    snr: float(record["condition_known_diagnostic"][snr])
+                    for snr in snr_keys
+                }
+    if any(set(thresholds[detector]) != set(setting_keys.values()) for detector in DETECTOR_IDS):
+        raise RuntimeError("frozen threshold manifest is incomplete for a detector/setting")
+
+    false_counts: dict[str, dict[str, dict[str, np.ndarray]]] = {
+        detector: {
+            setting: {
+                snr: np.zeros(int(valid_masks[detector].sum()), dtype=np.int64)
+                for snr in snr_keys
+            }
+            for setting in setting_keys.values()
+        }
+        for detector in DETECTOR_IDS
+    }
+    seen_ids: set[str] = set()
+    verify_split = seed_manifest["splits"]["H0-VERIFICATION"]
+    print("Replaying frozen H0-VER scene identities for fixed-CUT reporting only", flush=True)
+    for snr in snrs:
+        snr_key = f"{snr:.1f}"
+        for start, amount in _iter_chunks(n_verify, chunk_size):
+            batch_seed = _seed_start(verify_split, snr_key, start)
+            batch = _generate_pair(source_config, amount, batch_seed, snr)
+            h0, _ = _no_clutter_pair(batch)
+            batch_ids = [str(value) for value in batch.base_scene_id]
+            if batch_ids != expected_ids[snr_key][start : start + amount]:
+                raise RuntimeError(f"H0-VER scene replay identity mismatch at SNR {snr_key}, start {start}")
+            if any(scene_id in seen_ids for scene_id in batch_ids):
+                raise RuntimeError("H0-VER reporting replay encountered a duplicate scene ID")
+            seen_ids.update(batch_ids)
+            maps = _score_maps_for_batch(h0, source_config)
+            for detector in DETECTOR_IDS:
+                valid_positions = valid_flat[detector]
+                flat_maps = maps[detector].reshape(amount, -1)
+                for setting in setting_keys.values():
+                    threshold = thresholds[detector][setting][snr_key]
+                    events = flat_maps[:, valid_positions] > threshold
+                    false_counts[detector][setting][snr_key] += events.sum(axis=0, dtype=np.int64)
+            del batch, h0, maps
+        print(f"Fixed-CUT reporting replay complete at SNR {snr:g} dB ({n_verify} existing scenes)", flush=True)
+    if len(seen_ids) != len(snrs) * n_verify:
+        raise RuntimeError("fixed-CUT reporting replay did not cover the unique H0-VER population")
+
+    aggregate_checks: dict[str, Any] = {}
+    for detector in DETECTOR_IDS:
+        for (mode, target_key), setting in setting_keys.items():
+            saved = metrics["detectors"][detector]["h0_verification"][setting]
+            for snr in snr_keys:
+                cell = saved["per_snr"][snr]
+                observed_count = int(false_counts[detector][setting][snr].sum())
+                expected_count = int(cell["false_cut_count"])
+                expected_threshold = float(saved["thresholds_by_snr"][snr])
+                replay_threshold = float(thresholds[detector][setting][snr])
+                if observed_count != expected_count or replay_threshold != expected_threshold:
+                    raise RuntimeError(f"fixed-CUT replay aggregate mismatch: {detector}/{setting}/{snr}")
+                replay_rate = observed_count / (n_verify * int(valid_masks[detector].sum()))
+                if not np.isclose(replay_rate, float(cell["pfa_cell_pooled"]), rtol=0.0, atol=1e-15):
+                    raise RuntimeError(f"fixed-CUT replay Pfa mismatch: {detector}/{setting}/{snr}")
+                aggregate_checks[f"{detector}|{setting}|{snr}"] = {
+                    "false_cut_count": observed_count,
+                    "pfa_cell": replay_rate,
+                    "matches_formal_metrics": True,
+                }
+
+    fixed_cut_path = output_root / "T4/fixed_cut_statistics.csv"
+    fields = [
+        "experiment_id", "detector_id", "threshold_mode", "target_pfa_cell", "threshold", "snr_db",
+        "sample_count", "valid_cuts_per_cpi", "cut_flat_index", "doppler_index", "range_index",
+        "doppler_hz", "range_cell", "range_m", "false_event_count", "pfa_fixed_cut",
+        "cp95_lower", "cp95_upper", "bonferroni_family_size", "bonferroni_one_sided_cp_upper95", "confidence",
+    ]
+    row_count = 0
+    confidence = float(experiment_config["statistics"]["confidence"])
+    with fixed_cut_path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        for detector in DETECTOR_IDS:
+            for (mode, target_key), setting in setting_keys.items():
+                rows = summarize_fixed_cut_statistics(
+                    detector_id=detector,
+                    threshold_mode=mode,
+                    target_pfa_cell=float(target_key),
+                    false_counts_by_snr=false_counts[detector][setting],
+                    n_scenes_by_snr={snr: n_verify for snr in snr_keys},
+                    thresholds_by_snr=thresholds[detector][setting],
+                    valid_cut_mask=valid_masks[detector],
+                    doppler_axis_hz=source_grid.doppler_axis_hz,
+                    range_axis_cell=source_grid.range_axis_cell,
+                    range_axis=source_grid.range_axis,
+                    confidence=confidence,
+                )
+                writer.writerows(rows)
+                row_count += len(rows)
+    expected_row_count = len(snrs) * len(setting_keys) * sum(int(mask.sum()) for mask in valid_masks.values())
+    if row_count != expected_row_count:
+        raise RuntimeError(f"fixed-CUT row count {row_count} does not match expected {expected_row_count}")
+    reporting_runtime = float(time.perf_counter() - reporting_started)
+    reporting_hardware = _cpu_hardware()
+
+    metadata = {
+        "experiment_id": "D2-A-R7-T",
+        "reporting_only_replay": True,
+        "purpose": "Persist per-fixed-CUT point estimates and exact intervals already required by the frozen T4 protocol.",
+        "source_formal_run_git_sha": metrics["git_sha"],
+        "reporting_code_git_sha": _get_git_sha(),
+        "threshold_source": "T3/threshold_manifest.json; H0-CALIBRATION only",
+        "verification_split": "H0-VERIFICATION",
+        "same_scene_ids_as_formal_run": True,
+        "unique_existing_verification_cpi_replayed": len(seen_ids),
+        "new_unique_scenes_added": 0,
+        "thresholds_changed": False,
+        "runtime_seconds": reporting_runtime,
+        "hardware": reporting_hardware,
+        "aggregate_false_cut_counts_and_pfa_match_metrics": True,
+        "aggregate_checks": aggregate_checks,
+        "familywise_scope": "each detector/threshold setting: 3 SNR strata x that detector's valid CUT count",
+        "per_cut_interval": "two-sided exact Clopper-Pearson 95%",
+        "familywise_interval": "one-sided exact Clopper-Pearson with Bonferroni alpha across SNR x valid CUT",
+        "output_csv": "T4/fixed_cut_statistics.csv",
+        "row_count": row_count,
+    }
+    metadata_path = output_root / "T4/fixed_cut_statistics_metadata.json"
+    _write_json(metadata_path, metadata)
+    metrics["fixed_cut_statistics_reporting"] = {
+        "output_csv": "T4/fixed_cut_statistics.csv",
+        "metadata_json": "T4/fixed_cut_statistics_metadata.json",
+        "row_count": row_count,
+        "same_h0_verification_population": True,
+        "aggregate_counts_match_primary_metrics": True,
+        "new_unique_scenes": 0,
+        "runtime_seconds": reporting_runtime,
+        "device": reporting_hardware["device"],
+    }
+    metrics["resources"]["fixed_cut_reporting_replay_seconds"] = reporting_runtime
+    metrics["resources"]["fixed_cut_reporting_replay_hardware"] = reporting_hardware
+    metrics["resources"]["total_wall_seconds_including_fixed_cut_report_replay"] = (
+        float(metrics["resources"]["runtime_seconds"]["total_wall_seconds"]) + reporting_runtime
+    )
+    for artifact in ("T4/fixed_cut_statistics.csv", "T4/fixed_cut_statistics_metadata.json"):
+        if artifact not in metrics["artifacts"]:
+            metrics["artifacts"].append(artifact)
+    _write_json(metrics_path, metrics)
+
+    report_path = output_root / "T4/false_alarm_analysis.md"
+    report = report_path.read_text(encoding="utf-8")
+    marker = "逐固定 CUT 点估计"
+    if marker not in report:
+        report += (
+            "\n\n逐固定 CUT 点估计、exact two-sided 95% Clopper–Pearson 区间及跨 SNR×有效 CUT 的 Bonferroni 单侧上界见 `fixed_cut_statistics.csv`。"
+            "该报告表通过相同 H0-VER scene IDs 和冻结阈值的确定性回放生成；新增独立 CPI 数为 0，回放聚合计数与 `metrics.json` 一致。\n"
+        )
+    report_path.write_text(report, encoding="utf-8")
+    resource_path = output_root / "T6/resource_budget.md"
+    resource_report = resource_path.read_text(encoding="utf-8")
+    replay_marker = "固定CUT报告回放"
+    if replay_marker not in resource_report:
+        resource_report += (
+            f"\n- 固定CUT报告回放：CPU `{reporting_runtime:.2f}` s；重放已存在的 {len(seen_ids):,} 个 H0-VER CPI 以生成逐CUT区间；新增独立 CPI 为 0。"
+        )
+        resource_path.write_text(resource_report, encoding="utf-8")
+    print(f"Wrote {row_count} fixed-CUT records; aggregates match the formal H0 metrics", flush=True)
+    return metadata
+
+
 def _write_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", choices=("physics", "smoke", "evaluate"), required=True)
+    parser.add_argument("--stage", choices=("physics", "smoke", "evaluate", "fixed-cut-report"), required=True)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--source-config", type=Path, default=DEFAULT_SOURCE_CONFIG)
     parser.add_argument("--output-root", type=Path, default=Path("experiments/D2-A-R7-T"))
@@ -1416,6 +1660,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if all(x["passed"] for x in result["checks"].values()) else 1
     if args.stage == "smoke":
         result = smoke_run(source_config, experiment_config, output_path=args.smoke_output)
+        print(json.dumps(result, sort_keys=True, default=_json_default), flush=True)
+        return 0
+    if args.stage == "fixed-cut-report":
+        result = _run_fixed_cut_reporting(source_config, experiment_config, args.output_root)
         print(json.dumps(result, sort_keys=True, default=_json_default), flush=True)
         return 0
     _run_formal(source_config, experiment_config, args.output_root)
