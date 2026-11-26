@@ -1,0 +1,32 @@
+{
+  "experiment_id": "D2-A-R7-T",
+  "detectors": [
+    {
+      "detector_id": "B1_FFT_DENSE",
+      "role": "dense_detection_reference",
+      "score_map_shape": [130, 32],
+      "valid_cuts_per_cpi": 4160,
+      "channel_combination": "noncoherent_sum_power",
+      "score_definition": "sum over channels of unnormalized native-length slow-time FFT power",
+      "normalization_definition": "none"
+    },
+    {
+      "detector_id": "B1_CA_CFAR_DENSE",
+      "role": "local_normalization_detection_reference",
+      "score_map_shape": [130, 32],
+      "valid_cuts_per_cpi": 3120,
+      "guard_cells": 9,
+      "reference_cells": 144,
+      "score_definition": "B1 CUT power divided by mean training-cell power",
+      "normalization_definition": "9x17 outer rectangle minus 3x3 guard; periodic Doppler; range edges invalid"
+    },
+    {
+      "detector_id": "PROFILE_ML_PARAMETER_ONLY",
+      "role": "continuous_parameter_reference",
+      "valid_cuts_per_cpi": 0,
+      "pd": "NOT_APPLICABLE",
+      "pfa_cell": "NOT_APPLICABLE",
+      "pfa_cpi": "NOT_APPLICABLE"
+    }
+  ]
+}

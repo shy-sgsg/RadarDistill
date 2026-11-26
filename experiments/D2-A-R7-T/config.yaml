@@ -1,0 +1,157 @@
+experiment:
+  id: D2-A-R7-T
+  title: Physical CUT dense detection and independent finite low-false-alarm evaluation
+  protocol_version: "1.0"
+  status: preregistered_before_formal_runs
+  date: 2026-11-26
+  charter: docs/RESEARCH_CHARTER.md v1.4
+  source_protocol: experiments/D2-A-R7/R7-S
+  source_simulation_config: experiments/D2-A-E001/config.yaml
+  training_authorized: false
+  distillation_authorized: false
+  final_blind_authorized: false
+  production_chain_changes_authorized: false
+  private_software_access_authorized: false
+
+physics:
+  channels: 3
+  pulses: 130
+  range_bins: 32
+  prf_hz: 1300.0
+  clutter_in_final_iq: exactly_zero
+  generation: reuse D2-A paired simulator and discard clutter via R7-D make_no_clutter_pair
+  noise: circular_complex_awgn_identity_channel_covariance
+  snr_db: [-10.0, 0.0, 10.0]
+  snr_role: simulation_condition_label_only_not_observable_at_H0_inference
+  snr_definition: target_reference_amplitude_squared_over_complex_noise_power_at_continuous_range_psf_peak
+  h0_amplitude_nuisance: simulator_noise_power_uses_latent_target_reference_amplitude_even_when_target_is_removed
+  scenario_id: separated
+  target_range_cell_interval: [4.0, 28.0]
+  target_azimuth_interval_deg: [88.86, 91.14]
+  target_radial_velocity_mps_distribution: uniform_-15_to_15
+  target_reference_amplitude_db_interval: [-6.0, 6.0]
+  target_initial_phase_rad_interval: [0.0, 6.283185307179586]
+  doppler_error: wrap_to_prf_interval
+  clutter_condition: not_applicable_after_exact_discard
+
+physical_cut:
+  map_axis_order: [doppler_index, range_index]
+  range_index: integer_bins_0_through_31
+  range_axis_m: axis_start_m_plus_index_times_range_cell_m_from_source_config
+  doppler_axis_hz: fftshift_fftfreq_n130_prf1300
+  doppler_interval_hz: [-650.0, 640.0]
+  doppler_zero_index: 65
+  prf_periodic_boundary: true
+  native_cut_count: 4160
+  zero_padding_used_for_cut_grid: false
+
+detectors:
+  fft:
+    id: B1_FFT_DENSE
+    channel_combination: sum_per_channel_fft_power_noncoherently
+    slow_time_fft_length: 130
+    normalization: unnormalized_dft_power
+    valid_cut_count: 4160
+  ca_cfar:
+    id: B1_CA_CFAR_DENSE
+    input_power_map: B1_FFT_DENSE
+    guard_half_width_range: 1
+    guard_half_width_doppler: 1
+    training_half_width_range: 4
+    training_half_width_doppler: 8
+    reference_geometry: rectangular_outer_window_minus_rectangular_guard
+    doppler_boundary: periodic_wrap
+    range_boundary: invalidate_cut_without_full_training_window
+    training_cell_count: 144
+    valid_range_indices_inclusive: [4, 27]
+    valid_cut_count: 3120
+    score: cut_power_divided_by_mean_reference_power
+    zero_reference_rule: zero_over_zero_is_zero_positive_over_zero_saturates_at_max_float64
+  candidates:
+    threshold_comparison: strict_greater_than
+    local_peak_neighborhood: 3_by_3
+    doppler_boundary: periodic_wrap
+    range_boundary: no_wrap
+    plateau_tie_break: lowest_doppler_major_flat_index
+    cpi_detection: any_valid_cut_exceeds_threshold
+    candidate_event: thresholded_local_peak_after_plateau_tie_break
+
+splits:
+  counts_per_snr:
+    H0-FIT: 2048
+    H0-CALIBRATION: 8192
+    H0-VERIFICATION: 16384
+    H1-DEVELOPMENT: 2048
+  seed_base_by_split:
+    H0-FIT: 202611260000000
+    H0-CALIBRATION: 202611261000000
+    H0-VERIFICATION: 202611262000000
+    H1-DEVELOPMENT: 202611263000000
+  snr_seed_stride: 25000
+  split_seed_stride: 1000000
+  generation_batch_size: 32
+  scene_identity: d2a-scene-{batch_seed}-{index_within_batch}
+  velocity_rng: independent_child_3_of_per_batch_seed_sequence_for_H1_and_paired_H0
+  diagnostic_seed: 8700000000
+  preflight_seed_blocks_excluded_from_formal_splits: [8500000000, 8503000000]
+  split_independence: mutually_disjoint_seed_ranges_and_scene_ids
+  formal_cpi_total: 86016
+
+h0_fit:
+  allowed_use: estimate_score_map_neighbor_dependence_only
+  thresholds_or_detector_tuning: forbidden
+  reported_lags: [adjacent_doppler_periodic, adjacent_range]
+
+thresholds:
+  target_pfa_cell: [0.01, 0.001]
+  global_fixed_threshold:
+    calibration_population: equal_weight_mixture_of_three_h0_calibration_snr_strata
+    inference_uses_snr_label: false
+  condition_known_diagnostic:
+    calibration_population: separate_h0_calibration_snr_strata
+    label: CONDITION_KNOWN_DIAGNOSTIC
+    inference_uses_snr_label: true
+  quantile_method: higher
+  comparator: strict_greater_than
+  verification_or_h1_threshold_selection: forbidden
+
+statistics:
+  confidence: 0.95
+  cell_rate_interval: scene_cluster_bootstrap_resampling_cpis_within_snr_stratum
+  random_cut: one_uniformly_selected_valid_native_cut_per_cpi_and_exact_one_sided_binomial_interval_per_snr
+  fixed_cut: per_snr_exact_binomial_intervals_and_bonferroni_across_snr_times_valid_cuts
+  pooled_random_cut_exact_interval: not_reported_for_mixed_snr
+  report_cell_exceedance_cpi_candidate_and_fixed_cut_units_separately: true
+  zero_event_required_scenes_1e-6: 2995731
+  zero_event_required_scenes_1e-6_family_size_4160: 11328997
+  formal_1e-6_qualification_run: false
+
+h1:
+  target_association_gate_range_cell: 1.0
+  target_association_gate_doppler_hz: 20.0
+  pd_event: at_least_one_valid_cut_exceeds_frozen_threshold
+  target_nearby_candidate_event: any_thresholded_local_peak_within_both_association_gates
+  primary_estimator: highest_score_valid_physical_cut_even_below_threshold_for_all_h1
+  detected_subset: cpi_threshold_event_true
+  joint_success: threshold_event_and_primary_estimate_within_both_association_gates
+  fft_doppler_refinement: 4x_zero_padded_noncoherent_b1_spectrum_with_log_parabolic_interpolation
+  range_refinement: log_parabolic_interpolation_on_native_b1_power_around_selected_doppler_peak
+  profile_ml:
+    sample_count_per_snr: 2048
+    role: parameter_only_reference
+    range_interval_cell: [4.0, 28.0]
+    range_grid_step_cell: 0.25
+    frequency_fft_factor: 16
+    chunk_size: 8
+    detection_metrics: NOT_APPLICABLE
+
+resource:
+  requested_device: CPU
+  cuda_available_at_preflight: false
+  cpu_fallback_claim: explicit_cpu_run
+  preflight_scene_count_per_snr: 32
+  preflight_generation_seconds_per_cpi: [0.0082966, 0.0121632]
+  preflight_b1_seconds_per_cpi: [0.0002224, 0.0004163]
+  expected_formal_cpi_generation_seconds: approximately_850
+  iq_persistence: no_full_iq_cache
+  persistent_outputs: seed_manifest_score_summaries_thresholds_events_estimates_and_key_diagnostics
