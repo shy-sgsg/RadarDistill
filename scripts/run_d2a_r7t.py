@@ -196,7 +196,10 @@ def _analysis_t2_text(result: dict[str, Any]) -> str:
     return f"""# T2 物理正确性与数值诊断
 
 **状态：** {'全部定向检查通过' if all(x['passed'] for x in checks.values()) else '存在失败，保留诊断'}。
-**设备：** CPU；诊断 seed `{result['diagnostic_seed']}`；总用时 `{result['runtime_seconds']:.3f}` s。
+**代码 Git SHA：** `{result['code_git_sha']}`。
+**设备：** CPU `{result['environment']['cpu_model']}`；Python `{result['environment']['python']}` / NumPy `{result['environment']['numpy']}`。
+**配置：** `{result['test_configuration']['source_config_path']}`；诊断 seed `{result['diagnostic_seed']}`；noise CPI `{result['test_configuration']['noise_only_cpi_count']}`；总用时 `{result['runtime_seconds']:.3f}` s。
+**关键门槛：** 理想目标 range 误差 ≤1 cell、wrapped Doppler 误差 ≤15 Hz；频移 wrapped 误差 <1e-9 Hz；FFT/CFAR 公共相位误差 <1e-10；FFT scale 相对误差 <1e-12；CFAR scale 误差 <1e-10。
 
 | 检查 | 数值结果 | 通过 |
 |---|---:|:---:|
@@ -214,8 +217,59 @@ def _analysis_t2_text(result: dict[str, Any]) -> str:
 """
 
 
-def run_physics_stage(source_config: dict[str, Any], output_root: Path, diagnostic_seed: int) -> dict[str, Any]:
+def run_physics_stage(
+    source_config: dict[str, Any],
+    output_root: Path,
+    diagnostic_seed: int,
+    *,
+    source_config_path: Path = DEFAULT_SOURCE_CONFIG,
+) -> dict[str, Any]:
     result = run_physics_diagnostics(source_config, diagnostic_seed=diagnostic_seed, noise_scenes=64)
+    config_path = Path(source_config_path)
+    try:
+        config_path_record = config_path.resolve().relative_to(Path.cwd().resolve()).as_posix()
+    except ValueError:
+        config_path_record = str(config_path)
+    radar = source_config["radar"]
+    range_grid = source_config["range_grid"]
+    waveform = source_config["waveform"]
+    result.update({
+        "code_git_sha": _get_git_sha(),
+        "environment": _cpu_hardware(),
+        "test_configuration": {
+            "source_config_path": config_path_record,
+            "channel_count": int(radar["channel_count"]),
+            "pulse_count": int(radar["pulse_count"]),
+            "range_bin_count": int(radar["range_bin_count"]),
+            "prf_hz": float(radar["prf_hz"]),
+            "range_axis_start_m": float(range_grid["axis_start_m"]),
+            "range_cell_m": float(waveform["range_cell_m"]),
+            "diagnostic_seed": int(diagnostic_seed),
+            "noise_only_cpi_count": int(result["noise_correlations"]["fit_sample_count"]),
+            "physical_cut_zero_padding": False,
+        },
+        "acceptance_thresholds": {
+            "zero_iq": {
+                "finite_score_maps_required": True,
+                "threshold_comparison": ">",
+                "diagnostic_threshold": 0.0,
+                "maximum_threshold_exceedances": 0,
+            },
+            "ideal_target": {
+                "abs_range_error_cells": {"comparison": "<=", "threshold": 1.0},
+                "abs_wrapped_doppler_error_hz": {"comparison": "<=", "threshold": 15.0},
+            },
+            "frequency_shift_and_prf_wrap": {
+                "abs_wrapped_error_hz": {"comparison": "<", "threshold": 1e-9},
+            },
+            "public_phase_and_amplitude_scale": {
+                "fft_public_phase_max_abs_error": {"comparison": "<", "threshold": 1e-10},
+                "fft_scale_relative_error": {"comparison": "<", "threshold": 1e-12},
+                "cfar_public_phase_max_abs_error": {"comparison": "<", "threshold": 1e-10},
+                "cfar_scale_max_abs_error": {"comparison": "<", "threshold": 1e-10},
+            },
+        },
+    })
     _write_json(output_root / "T2/physics_tests.json", result)
     (output_root / "T2/analysis.md").write_text(_analysis_t2_text(result), encoding="utf-8")
     return result
@@ -1356,6 +1410,7 @@ def main(argv: list[str] | None = None) -> int:
             source_config,
             args.output_root,
             int(experiment_config["splits"]["diagnostic_seed"]),
+            source_config_path=args.source_config,
         )
         print(f"T2 checks: {all(x['passed'] for x in result['checks'].values())}", flush=True)
         return 0 if all(x["passed"] for x in result["checks"].values()) else 1

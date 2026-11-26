@@ -10,7 +10,7 @@ from radardistill.evaluation.d2a_r7t import (
     summarize_h0_event_counts,
     summarize_h0_strata,
 )
-from scripts.run_d2a_r7t import smoke_run
+from scripts.run_d2a_r7t import run_physics_stage, smoke_run
 
 
 def _configs():
@@ -120,3 +120,28 @@ def test_smoke_run_writes_only_a_labeled_nonformal_summary(tmp_path):
     assert result["status"] == "SMOKE_ONLY_NOT_FORMAL"
     assert result["formal_cpi_count"] < experiment["splits"]["formal_cpi_total"]
     assert set(result["detectors"]) == {"B1_FFT_DENSE", "B1_CA_CFAR_DENSE"}
+
+
+def test_physics_stage_artifact_records_test_contract_and_provenance(tmp_path):
+    source, _ = _configs()
+    root = Path(__file__).parents[1]
+    result = run_physics_stage(
+        source,
+        tmp_path,
+        diagnostic_seed=8_700_000_000,
+        source_config_path=root / "experiments/D2-A-E001/config.yaml",
+    )
+    saved = yaml.safe_load((tmp_path / "T2/physics_tests.json").read_text(encoding="utf-8"))
+
+    assert result["code_git_sha"] == saved["code_git_sha"]
+    assert len(result["code_git_sha"]) == 40
+    assert result["environment"]["device"] == "CPU"
+    assert result["environment"]["python"]
+    assert result["test_configuration"]["source_config_path"] == "experiments/D2-A-E001/config.yaml"
+    assert result["test_configuration"]["channel_count"] == 3
+    assert result["test_configuration"]["pulse_count"] == 130
+    assert result["test_configuration"]["range_bin_count"] == 32
+    assert result["acceptance_thresholds"]["ideal_target"]["abs_range_error_cells"]["threshold"] == 1.0
+    assert result["acceptance_thresholds"]["frequency_shift_and_prf_wrap"]["abs_wrapped_error_hz"]["comparison"] == "<"
+    assert result["acceptance_thresholds"]["frequency_shift_and_prf_wrap"]["abs_wrapped_error_hz"]["threshold"] == 1e-9
+    assert result["checks"]["ideal_target"]["passed"] is True
