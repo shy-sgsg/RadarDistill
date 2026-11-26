@@ -1,0 +1,186 @@
+{
+  "confidence": 0.95,
+  "experiment_id": "D2-A-R7-T",
+  "gates": {
+    "G0_data_and_protocol": {
+      "formal_cpi_count": 86016,
+      "seed_ranges_disjoint": "PASS",
+      "status": "PASS",
+      "unique_scene_ids": 86016
+    },
+    "G1_physical_cut": {
+      "evidence": "T2 physics_tests.json",
+      "status": "PASS"
+    },
+    "G2_dense_score": {
+      "evidence": "B1 parity, CA-CFAR ring, and physical-grid tests in the result-bearing code commit",
+      "status": "PASS"
+    },
+    "G3_statistical_events": {
+      "all_denominators_recorded": true,
+      "events": [
+        "strict cell exceedance",
+        "local-peak candidate",
+        "CPI existence"
+      ],
+      "status": "PASS"
+    },
+    "G4_independent_threshold_verification": {
+      "H0_VERIFICATION_threshold_updates": 0,
+      "H1_threshold_updates": 0,
+      "status": "PASS",
+      "threshold_source": "H0-CALIBRATION only"
+    },
+    "G5_finite_workpoints": {
+      "note": "Characterization does not mean each nominal target was achieved; CI coverage is reported per setting.",
+      "records": {
+        "B1_CA_CFAR_DENSE|CONDITION_KNOWN_DIAGNOSTIC|1e-02": {
+          "finite_workpoint_characterized": true,
+          "n_h0_verification_scenes": 49152,
+          "nominal_target_pfa_cell": 0.01,
+          "per_snr_cell_cluster_ci_contains_nominal": {
+            "-10.0": true,
+            "0.0": true,
+            "10.0": true
+          },
+          "pooled_cell_cluster_ci95": [
+            0.009989896921011116,
+            0.0100194952223036
+          ],
+          "pooled_interval_contains_nominal": true,
+          "random_cut_mixture_exact_interval": "NOT_APPLICABLE_MIXED_STRATA"
+        },
+        "B1_CA_CFAR_DENSE|CONDITION_KNOWN_DIAGNOSTIC|1e-03": {
+          "finite_workpoint_characterized": true,
+          "n_h0_verification_scenes": 49152,
+          "nominal_target_pfa_cell": 0.001,
+          "per_snr_cell_cluster_ci_contains_nominal": {
+            "-10.0": true,
+            "0.0": false,
+            "10.0": true
+          },
+          "pooled_cell_cluster_ci95": [
+            0.0009902882372212205,
+            0.0010002017224955762
+          ],
+          "pooled_interval_contains_nominal": true,
+          "random_cut_mixture_exact_interval": "NOT_APPLICABLE_MIXED_STRATA"
+        },
+        "B1_CA_CFAR_DENSE|GLOBAL_FIXED_THRESHOLD|1e-02": {
+          "finite_workpoint_characterized": true,
+          "n_h0_verification_scenes": 49152,
+          "nominal_target_pfa_cell": 0.01,
+          "per_snr_cell_cluster_ci_contains_nominal": {
+            "-10.0": true,
+            "0.0": true,
+            "10.0": true
+          },
+          "pooled_cell_cluster_ci95": [
+            0.009990026522905399,
+            0.01002044237576998
+          ],
+          "pooled_interval_contains_nominal": true,
+          "random_cut_mixture_exact_interval": "NOT_APPLICABLE_MIXED_STRATA"
+        },
+        "B1_CA_CFAR_DENSE|GLOBAL_FIXED_THRESHOLD|1e-03": {
+          "finite_workpoint_characterized": true,
+          "n_h0_verification_scenes": 49152,
+          "nominal_target_pfa_cell": 0.001,
+          "per_snr_cell_cluster_ci_contains_nominal": {
+            "-10.0": true,
+            "0.0": true,
+            "10.0": true
+          },
+          "pooled_cell_cluster_ci95": [
+            0.0009901126633342515,
+            0.000999986860487196
+          ],
+          "pooled_interval_contains_nominal": false,
+          "random_cut_mixture_exact_interval": "NOT_APPLICABLE_MIXED_STRATA"
+        },
+        "B1_FFT_DENSE|CONDITION_KNOWN_DIAGNOSTIC|1e-02": {
+          "finite_workpoint_characterized": true,
+          "n_h0_verification_scenes": 49152,
+          "nominal_target_pfa_cell": 0.01,
+          "per_snr_cell_cluster_ci_contains_nominal": {
+            "-10.0": true,
+            "0.0": true,
+            "10.0": true
+          },
+          "pooled_cell_cluster_ci95": [
+            0.009893723145509377,
+            0.010349075610821063
+          ],
+          "pooled_interval_contains_nominal": true,
+          "random_cut_mixture_exact_interval": "NOT_APPLICABLE_MIXED_STRATA"
+        },
+        "B1_FFT_DENSE|CONDITION_KNOWN_DIAGNOSTIC|1e-03": {
+          "finite_workpoint_characterized": true,
+          "n_h0_verification_scenes": 49152,
+          "nominal_target_pfa_cell": 0.001,
+          "per_snr_cell_cluster_ci_contains_nominal": {
+            "-10.0": true,
+            "0.0": true,
+            "10.0": true
+          },
+          "pooled_cell_cluster_ci95": [
+            0.0009815454483032226,
+            0.0010380361019036706
+          ],
+          "pooled_interval_contains_nominal": true,
+          "random_cut_mixture_exact_interval": "NOT_APPLICABLE_MIXED_STRATA"
+        },
+        "B1_FFT_DENSE|GLOBAL_FIXED_THRESHOLD|1e-02": {
+          "finite_workpoint_characterized": true,
+          "n_h0_verification_scenes": 49152,
+          "nominal_target_pfa_cell": 0.01,
+          "per_snr_cell_cluster_ci_contains_nominal": {
+            "-10.0": false,
+            "0.0": null,
+            "10.0": null
+          },
+          "pooled_cell_cluster_ci95": [
+            0.009882372587155073,
+            0.010526869358160558
+          ],
+          "pooled_interval_contains_nominal": true,
+          "random_cut_mixture_exact_interval": "NOT_APPLICABLE_MIXED_STRATA"
+        },
+        "B1_FFT_DENSE|GLOBAL_FIXED_THRESHOLD|1e-03": {
+          "finite_workpoint_characterized": true,
+          "n_h0_verification_scenes": 49152,
+          "nominal_target_pfa_cell": 0.001,
+          "per_snr_cell_cluster_ci_contains_nominal": {
+            "-10.0": false,
+            "0.0": null,
+            "10.0": null
+          },
+          "pooled_cell_cluster_ci95": [
+            0.0009865203270545372,
+            0.0010751040776570638
+          ],
+          "pooled_interval_contains_nominal": true,
+          "random_cut_mixture_exact_interval": "NOT_APPLICABLE_MIXED_STRATA"
+        }
+      },
+      "status": "CHARACTERIZED"
+    },
+    "G6_h1_task_protection": {
+      "h1_scenes_per_snr": 2048,
+      "metrics": [
+        "Pd",
+        "all-H1 range/Doppler",
+        "detected-H1 range/Doppler",
+        "target-nearby candidates",
+        "joint success"
+      ],
+      "status": "MEASURED"
+    }
+  },
+  "pfa_1e-6": {
+    "family_size_4160_zero_event_scenes_required_95pct": 11328997,
+    "formal_qualification_run": false,
+    "single_fixed_cut_zero_event_scenes_required_95pct": 2995731,
+    "status": "NOT_VERIFIED"
+  }
+}

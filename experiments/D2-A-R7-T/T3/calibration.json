@@ -1,0 +1,124 @@
+{
+  "calibration_runtime_seconds": 324.51896727500025,
+  "calibration_scenes_per_snr": 8192,
+  "calibration_split": "H0-CALIBRATION",
+  "experiment_id": "D2-A-R7-T",
+  "h0_fit_dependence_by_detector_and_snr": {
+    "B1_CA_CFAR_DENSE": {
+      "-10.0": {
+        "adjacent_doppler_periodic_correlation": 0.006376260057574503,
+        "adjacent_range_correlation": 0.0054219145608189875,
+        "fit_scenes": 2048,
+        "scene_mean_order_lag1_correlation": -0.00977185792390667,
+        "within_cpi_cells_are_not_independent_trials": true
+      },
+      "0.0": {
+        "adjacent_doppler_periodic_correlation": 0.006174611406793703,
+        "adjacent_range_correlation": 0.005576137662687372,
+        "fit_scenes": 2048,
+        "scene_mean_order_lag1_correlation": 0.009822311810248549,
+        "within_cpi_cells_are_not_independent_trials": true
+      },
+      "10.0": {
+        "adjacent_doppler_periodic_correlation": 0.0065717861282433175,
+        "adjacent_range_correlation": 0.005440527542938894,
+        "fit_scenes": 2048,
+        "scene_mean_order_lag1_correlation": 0.014953932812131377,
+        "within_cpi_cells_are_not_independent_trials": true
+      }
+    },
+    "B1_FFT_DENSE": {
+      "-10.0": {
+        "adjacent_doppler_periodic_correlation": 0.516573151816895,
+        "adjacent_range_correlation": 0.5168571204777229,
+        "fit_scenes": 2048,
+        "scene_mean_order_lag1_correlation": -0.033715945963865825,
+        "within_cpi_cells_are_not_independent_trials": true
+      },
+      "0.0": {
+        "adjacent_doppler_periodic_correlation": 0.5233692130945404,
+        "adjacent_range_correlation": 0.5235656500509244,
+        "fit_scenes": 2048,
+        "scene_mean_order_lag1_correlation": 9.738824668489621e-05,
+        "within_cpi_cells_are_not_independent_trials": true
+      },
+      "10.0": {
+        "adjacent_doppler_periodic_correlation": 0.5172470060570827,
+        "adjacent_range_correlation": 0.517145855918544,
+        "fit_scenes": 2048,
+        "scene_mean_order_lag1_correlation": -0.02201812571286896,
+        "within_cpi_cells_are_not_independent_trials": true
+      }
+    }
+  },
+  "h0_fit_use": "score-map dependence only; no threshold or detector tuning",
+  "h0_verification_used_for_threshold_selection": false,
+  "h1_used_for_threshold_selection": false,
+  "snr_db": [
+    -10.0,
+    0.0,
+    10.0
+  ],
+  "temporary_cache": "float64 score maps in /tmp; no IQ cached; removed at process exit",
+  "threshold_selection_source": "H0-CALIBRATION only",
+  "thresholds_by_detector": {
+    "B1_CA_CFAR_DENSE": {
+      "calibration_scenes_by_snr": {
+        "-10.0": 8192,
+        "0.0": 8192,
+        "10.0": 8192
+      },
+      "calibration_source": "H0-CALIBRATION only",
+      "comparator": "strict_greater_than",
+      "condition_known_diagnostic": {
+        "-10.0": {
+          "1e-02": 2.8229300276064344,
+          "1e-03": 3.7851667535141056
+        },
+        "0.0": {
+          "1e-02": 2.823586403474187,
+          "1e-03": 3.7863143266518375
+        },
+        "10.0": {
+          "1e-02": 2.8220668506801063,
+          "1e-03": 3.780465447396936
+        }
+      },
+      "global_fixed_threshold": {
+        "1e-02": 2.8228439049143135,
+        "1e-03": 3.783960934227087
+      },
+      "quantile_method": "higher",
+      "valid_cuts_per_scene": 3120
+    },
+    "B1_FFT_DENSE": {
+      "calibration_scenes_by_snr": {
+        "-10.0": 8192,
+        "0.0": 8192,
+        "10.0": 8192
+      },
+      "calibration_source": "H0-CALIBRATION only",
+      "comparator": "strict_greater_than",
+      "condition_known_diagnostic": {
+        "-10.0": {
+          "1e-02": 25783.16706244024,
+          "1e-03": 39038.74545777462
+        },
+        "0.0": {
+          "1e-02": 2601.7074288351723,
+          "1e-03": 3923.4409404336757
+        },
+        "10.0": {
+          "1e-02": 256.86224633046714,
+          "1e-03": 389.60957201018823
+        }
+      },
+      "global_fixed_threshold": {
+        "1e-02": 19349.70075263044,
+        "1e-03": 32723.25869785018
+      },
+      "quantile_method": "higher",
+      "valid_cuts_per_scene": 4160
+    }
+  }
+}

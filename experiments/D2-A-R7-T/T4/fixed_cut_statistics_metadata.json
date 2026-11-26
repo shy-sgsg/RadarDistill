@@ -1,0 +1,152 @@
+{
+  "aggregate_checks": {
+    "B1_CA_CFAR_DENSE|CONDITION_KNOWN_DIAGNOSTIC|1e-02|-10.0": {
+      "false_cut_count": 512031,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.010016632080078126
+    },
+    "B1_CA_CFAR_DENSE|CONDITION_KNOWN_DIAGNOSTIC|1e-02|0.0": {
+      "false_cut_count": 511221,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.010000786414513222
+    },
+    "B1_CA_CFAR_DENSE|CONDITION_KNOWN_DIAGNOSTIC|1e-02|10.0": {
+      "false_cut_count": 511038,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.009997206467848558
+    },
+    "B1_CA_CFAR_DENSE|CONDITION_KNOWN_DIAGNOSTIC|1e-03|-10.0": {
+      "false_cut_count": 50908,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.0009958902994791667
+    },
+    "B1_CA_CFAR_DENSE|CONDITION_KNOWN_DIAGNOSTIC|1e-03|0.0": {
+      "false_cut_count": 50517,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.0009882413423978366
+    },
+    "B1_CA_CFAR_DENSE|CONDITION_KNOWN_DIAGNOSTIC|1e-03|10.0": {
+      "false_cut_count": 51201,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.0010016221266526443
+    },
+    "B1_CA_CFAR_DENSE|GLOBAL_FIXED_THRESHOLD|1e-02|-10.0": {
+      "false_cut_count": 512119,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.010018353584485176
+    },
+    "B1_CA_CFAR_DENSE|GLOBAL_FIXED_THRESHOLD|1e-02|0.0": {
+      "false_cut_count": 512070,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.01001739501953125
+    },
+    "B1_CA_CFAR_DENSE|GLOBAL_FIXED_THRESHOLD|1e-02|10.0": {
+      "false_cut_count": 510134,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.009979521922576121
+    },
+    "B1_CA_CFAR_DENSE|GLOBAL_FIXED_THRESHOLD|1e-03|-10.0": {
+      "false_cut_count": 51047,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.0009986094939403046
+    },
+    "B1_CA_CFAR_DENSE|GLOBAL_FIXED_THRESHOLD|1e-03|0.0": {
+      "false_cut_count": 50809,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.000993953607021234
+    },
+    "B1_CA_CFAR_DENSE|GLOBAL_FIXED_THRESHOLD|1e-03|10.0": {
+      "false_cut_count": 50763,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.0009930537297175481
+    },
+    "B1_FFT_DENSE|CONDITION_KNOWN_DIAGNOSTIC|1e-02|-10.0": {
+      "false_cut_count": 697900,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.010239527775691105
+    },
+    "B1_FFT_DENSE|CONDITION_KNOWN_DIAGNOSTIC|1e-02|0.0": {
+      "false_cut_count": 670509,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.009837649418757512
+    },
+    "B1_FFT_DENSE|CONDITION_KNOWN_DIAGNOSTIC|1e-02|10.0": {
+      "false_cut_count": 700777,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.010281738868126502
+    },
+    "B1_FFT_DENSE|CONDITION_KNOWN_DIAGNOSTIC|1e-03|-10.0": {
+      "false_cut_count": 69576,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.00102081298828125
+    },
+    "B1_FFT_DENSE|CONDITION_KNOWN_DIAGNOSTIC|1e-03|0.0": {
+      "false_cut_count": 66736,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.0009791447566105769
+    },
+    "B1_FFT_DENSE|CONDITION_KNOWN_DIAGNOSTIC|1e-03|10.0": {
+      "false_cut_count": 70185,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.0010297481830303485
+    },
+    "B1_FFT_DENSE|GLOBAL_FIXED_THRESHOLD|1e-02|-10.0": {
+      "false_cut_count": 2085871,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.030603716923640324
+    },
+    "B1_FFT_DENSE|GLOBAL_FIXED_THRESHOLD|1e-02|0.0": {
+      "false_cut_count": 0,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.0
+    },
+    "B1_FFT_DENSE|GLOBAL_FIXED_THRESHOLD|1e-02|10.0": {
+      "false_cut_count": 0,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.0
+    },
+    "B1_FFT_DENSE|GLOBAL_FIXED_THRESHOLD|1e-03|-10.0": {
+      "false_cut_count": 210483,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.0030881881713867186
+    },
+    "B1_FFT_DENSE|GLOBAL_FIXED_THRESHOLD|1e-03|0.0": {
+      "false_cut_count": 0,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.0
+    },
+    "B1_FFT_DENSE|GLOBAL_FIXED_THRESHOLD|1e-03|10.0": {
+      "false_cut_count": 0,
+      "matches_formal_metrics": true,
+      "pfa_cell": 0.0
+    }
+  },
+  "aggregate_false_cut_counts_and_pfa_match_metrics": true,
+  "experiment_id": "D2-A-R7-T",
+  "familywise_interval": "one-sided exact Clopper-Pearson with Bonferroni alpha across SNR x valid CUT",
+  "familywise_scope": "each detector/threshold setting: 3 SNR strata x that detector's valid CUT count",
+  "hardware": {
+    "cpu_model": "AMD Ryzen 5 5600H with Radeon Graphics",
+    "cuda_used": false,
+    "device": "CPU",
+    "logical_cpu_count": 12,
+    "memory_total_bytes": 16069971968,
+    "numpy": "2.1.3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.13.5"
+  },
+  "new_unique_scenes_added": 0,
+  "output_csv": "T4/fixed_cut_statistics.csv",
+  "per_cut_interval": "two-sided exact Clopper-Pearson 95%",
+  "purpose": "Persist per-fixed-CUT point estimates and exact intervals already required by the frozen T4 protocol.",
+  "reporting_code_git_sha": "982f45539c60ebcbeea1800671398800c72db75c",
+  "reporting_only_replay": true,
+  "row_count": 87360,
+  "runtime_seconds": 459.81661734800036,
+  "same_scene_ids_as_formal_run": true,
+  "source_formal_run_git_sha": "21742f5484835ff6a22a28d16c09e6daa825f2fd",
+  "threshold_source": "T3/threshold_manifest.json; H0-CALIBRATION only",
+  "thresholds_changed": false,
+  "unique_existing_verification_cpi_replayed": 49152,
+  "verification_split": "H0-VERIFICATION"
+}

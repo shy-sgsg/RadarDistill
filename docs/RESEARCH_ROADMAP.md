@@ -1,15 +1,13 @@
 # RadarDistill 动态研究路线图
 
-**更新时间：** 2026-11-26
+**更新时间：** 2026-11-27
 **权威关系：** 长期使命见 [`RESEARCH_CHARTER.md`](RESEARCH_CHARTER.md)；简要状态见 [`CURRENT_STATUS.md`](CURRENT_STATUS.md)；历史指标和冻结门以对应 protocol、metrics 与阶段审查为准。
 
 ## 当前阶段
 
-**D2-A-R7 A–E及D2-A-R7-S已完成本轮明确授权的范围。** R5/R6冻结实验和P7筛选按原协议归档；R6-I/J4未通过完整候选晋级门，不启动其多种子确认或final blind。下一项dense CUT评价目前只是建议，未授权/未启动。研究总纲v1.4在提交`029d6c9`单独更新并推送；总纲正文在本次R7-S中保持不变。
+**D2-A-R7-T 已按 protocol v1.1 完成全部本阶段授权范围。** 86,016 个互异 L1 CPI 完成独立 H0 FIT/CAL/VER 与 H1 评价；G0–G4 通过，G5 有限工作点已刻画，G6 H1 任务已测量。唯一主裁决 **CONTINUE**，范围仅为设计一项新的 truth-only 学习式 Dense CUT score/候选关联实验；本阶段没有训练、KD、final blind 或 1e-6 资格运行。阶段报告：[D2-A-R7-T review](stage_reviews/D2-A-R7-T_review.md)，结果：[protocol/config](../experiments/D2-A-R7-T/)、[analysis](../experiments/D2-A-R7-T/analysis.md)、[metrics](../experiments/D2-A-R7-T/metrics.json)。研究总纲 v1.4 保持不变。
 
-**D2-A-R7 A–E执行与R7-S证据综合均已完成。** R7-A统计接口、10项边界测试、历史口径审计和32场景资源预检完成；正式cell级低虚警校准/验证未执行。R7-B在1,280个新场景复核DPCA，杂波抑制15.478 dB（95% CI 15.420–15.540）、相干0.8486→0.9858，限于声明的合成几何。R7-C未使7kg工程软件取得可比资格。R7-D在RTX 3050 CUDA上复评47个checkpoint和7种传统方法；R7-E记录适用性边界。R7-S完成28,058行统一矩阵来源审计（未解决finding=0）及485行L0/L1同场景能力表；总结表明中高SNR传统精估计更强、当前K3/K2教学未有truth-only外增益。`Pfa_cell≈1e-6`仍未验证；R7-S结论REFINE，没有训练、蒸馏或final blind。详见[D2-A-R7-S阶段报告](stage_reviews/D2-A-R7-S_review.md)。
-
-R7-S收尾交付现已完成：统一性能矩阵覆盖有可追溯指标的D0/D1历史方法、60条R5/R6摘要、R7实际复评及教师诊断；同场景L0/L1能力子表保留逐模型结果。每行包含数据集/条件、虚警单位、Pd、距离/Doppler误差、模型身份/训练暴露、教师角色、样本量、区间及来源路径；不同协议不作虚假统一排名，缺失、未运行和不适用均显式保留。详见[R7-S阶段报告](stage_reviews/D2-A-R7-S_review.md)。
+R7-S 与 R7-A–E 仍是本轮历史基线；R7-T 新增真实的有限 cell-level Pfa 数据。CA-CFAR 全局门限在无杂波 AWGN 的 SNR 分层内稳定；raw FFT pooled 指标掩盖 −10 dB 过虚警。低 SNR CA-CFAR Pd 与 target association/Joint 的差距为候选关联研究提供问题依据。`Pfa_cell=1e-6` 仍 `NOT_VERIFIED`。
 
 ### R5/R6历史结果摘要
 
@@ -35,6 +33,11 @@ R5-A容量与训练预算在单seed开发数据上有局部改善但未证明达
 **D2-A-T001 v1.2 已完成，教师候选 STOP。** CUDA covariance 与 ACE×AMF 候选使用 RTX 3050 `cuda:0`；4096 H0 covariance、15k H0 calibration、15k H0 verification、12k paired development 全部完成。总体验证 Pfa 为0.05007（exact单侧95%上限0.05309），但 C3/SNR0/CNR20 三个大分组的上限为0.125–0.127；主困难条件 ACE×AMF joint success为0，低于B3的0.01。A/B/C pooled Pd与joint success分别较T1低0.2267和0.2441，95%区间均完全低于0。G1因公共尺度误差4.58e−5超过冻结1e−6失败；G2失败，G3按协议未评估，S2 pilot未运行。运行代码提交 `91dfb81673e45cad3f3330d90adc707a0cdf859d`，全阶段约59分钟。结果见 T001 分析、指标与阶段审查；该负结果不改变 R3、E002 或总纲。
 
 ## 已完成实验与证据
+
+### D2-A-R7-T（有限 cell-level 检测与评价）
+
+protocol v1.1 下完成 86,016 个唯一 synthetic L1 CPI；每个 −10/0/+10 dB SNR 有 H0-FIT 2,048、H0-CAL 8,192、H0-VER 16,384、H1 2,048。物理图为 130×32，FFT 4,160 native CUT，CA-CFAR 3,120 有效 CUT；zero padding 不增加统计样本。CA-CFAR global pooled Pfa 为 0.010005（1e-2；95% CPI-cluster CI [0.009990,0.010020]）和 0.0009952（1e-3；[0.000990,0.001000]）；fixed-CUT familywise 上界仍为 0.01720/0.004109。FFT global pooled Pfa 看似接近 nominal，但 SNR 分层 −10/0/+10 dB 为 0.03060/0/0 和 0.003088/0/0。CA-CFAR −10 dB Pd=0.9927，target-near=0.8989，Joint=0.8208；参数 RMSE 4.325 cells/160.40 Hz。Profile-ML 只作为 parameter-only 参考。10^-6 未验证；详见 [T4](../experiments/D2-A-R7-T/T4/false_alarm_analysis.md)、[T5](../experiments/D2-A-R7-T/T5/analysis.md)、[T7](../experiments/D2-A-R7-T/T7/research_decision.md) 和[阶段报告](stage_reviews/D2-A-R7-T_review.md)。
+
 
 ### D2-A-R6-A（同场景检测与参数估计基线）
 
@@ -121,6 +124,10 @@ R5-A容量与训练预算在单seed开发数据上有局部改善但未证明达
 | 固定公共相位不变的28通道相干特征可改善该 TaskStudent 的困难条件任务 | NOT_SUPPORTED（当前 E003 候选） | S2 phase agreement 1.0，但 C2/C3 joint-success 相对 S0 差−0.2593，区间完全低于0；C3 Pfa仍超门 |
 | 延迟 `{1,4,16}` 相对 lag-1 可提供额外可学习 Doppler 任务收益 | INCONCLUSIVE | 数学响应与频率敏感性通过；没有 lag-1-only matched student 对照，S2 Doppler RMSE在 C2/C3 恶化 |
 | E003 的 C2/C3 任务退化主要来自不可辨识性 | INCONCLUSIVE | R2 在有限固定条件下特征增量非退化，但不能代表完整 C3 mixture 或排除28→6投影/优化影响 |
+| R7-T物理CUT、独立H0校准/验证及有限cell-Pfa测量链可用 | SUPPORTED（冻结L1 protocol v1.1） | G0–G4通过，86,016个唯一场景；G5有限工作点已测，fixed-CUT family upper仍高于nominal；1e-6未验证。 |
+| Raw FFT global fixed threshold可跨当前SNR nuisance稳定迁移 | NOT_SUPPORTED（受测raw FFT L1） | −10/0/+10 dB cell Pfa为0.03060/0/0（1e-2）及0.003088/0/0（1e-3）；pooled mixture掩盖分层失配。 |
+| CA-CFAR本地归一化可稳定当前L1 SNR nuisance下的cell Pfa | SUPPORTED（当前L1） | global 1e-2/1e-3分层点值接近nominal；异质杂波、fixed-CUT simultaneous nominal保证及1e-6仍未验证。 |
+| 学习式Dense CUT/候选关联可在相同cell-Pfa下改善低SNR Joint | PROPOSED | CA-CFAR −10 dB Pd=0.9927但target-near=0.8989、Joint=0.8208；学习收益未测，建议新truth-only匹配protocol。 |
 
 ## 当前主要问题
 
@@ -135,9 +142,7 @@ R6-F v1.0.2已在新独立场景上完成六链开发评价。B（CE-TCN原生�
 
 ## 当前唯一优先任务
 
-**D2-A-R7-S完成后的唯一优先任务建议：** 另行预注册L1 dense CUT评分接口与物理CUT边界，规定独立H0拟合/阈值校准/verification split、有效统计分母、条件分层和资源预算，用FFT/局部检测参考进行有界比较。历史模型没有逐CUT分数，因此当前`Pfa_cell`仍未验证；完成接口与实测后再重审G5。该建议没有启动新实验、训练、KD或blind。学生/传统同场景表见[R7-S能力表](../experiments/D2-A-R7-S/S2/all_models_l0_l1_capability_matrix.csv)，跨阶段学生/教师主表见[统一CSV](../experiments/D2-A-R7/unified_performance_matrix.csv)，综合结论见[R7-S阶段报告](stage_reviews/D2-A-R7-S_review.md)。
-
-R7之外的阶段门与历史结果以各自protocol及review为准；总纲v1.4是当前最高科研指导。R7的性能总表与一次综合ChatGPT审查请求在本轮整体交付中收尾。
+**D2-A-R7-T之后：** 新 protocol 预注册一个 truth-only 学习式 Dense CUT score/候选关联实验，以 CA-CFAR 和 FFT 为匹配物理参考；在同一 cell-level Pfa 下同时评估 target-near candidate、range/Doppler、Joint，并使用独立 H0-FIT/CAL/VER。冻结 SNR nuisance、fixed-CUT family 指标、训练暴露、模型选择、资源和停止条件。先不加入教师蒸馏。若同 Pfa 下 target-near/Joint 不超过物理基线，或 SNR/fixed-CUT 虚警不稳，则停止该候选。开始训练须有独立协议与授权；本次 `Pfa_cell=1e-6` 未验证。
 
 ## 后续依赖和阶段决策
 

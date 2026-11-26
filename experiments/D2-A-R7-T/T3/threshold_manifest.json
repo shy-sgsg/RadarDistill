@@ -1,0 +1,48 @@
+{
+  "calibration_split": "H0-CALIBRATION",
+  "comparator": "strict_greater_than",
+  "experiment_id": "D2-A-R7-T",
+  "quantile_method": "higher",
+  "thresholds": [
+    {
+      "condition_known_diagnostic": {
+        "-10.0": 25783.16706244024,
+        "0.0": 2601.7074288351723,
+        "10.0": 256.86224633046714
+      },
+      "detector_id": "B1_FFT_DENSE",
+      "global_fixed_threshold": 19349.70075263044,
+      "target_pfa_cell": 0.01
+    },
+    {
+      "condition_known_diagnostic": {
+        "-10.0": 39038.74545777462,
+        "0.0": 3923.4409404336757,
+        "10.0": 389.60957201018823
+      },
+      "detector_id": "B1_FFT_DENSE",
+      "global_fixed_threshold": 32723.25869785018,
+      "target_pfa_cell": 0.001
+    },
+    {
+      "condition_known_diagnostic": {
+        "-10.0": 2.8229300276064344,
+        "0.0": 2.823586403474187,
+        "10.0": 2.8220668506801063
+      },
+      "detector_id": "B1_CA_CFAR_DENSE",
+      "global_fixed_threshold": 2.8228439049143135,
+      "target_pfa_cell": 0.01
+    },
+    {
+      "condition_known_diagnostic": {
+        "-10.0": 3.7851667535141056,
+        "0.0": 3.7863143266518375,
+        "10.0": 3.780465447396936
+      },
+      "detector_id": "B1_CA_CFAR_DENSE",
+      "global_fixed_threshold": 3.783960934227087,
+      "target_pfa_cell": 0.001
+    }
+  ]
+}

@@ -1,5 +1,16 @@
 # 研究进度
 
+## 2026-11-26：完成 D2-A-R7-T 独立 cell-level H0/H1 评价与阶段决策
+
+- **实现与协议：** protocol v1.1，native FFT 4,160 CUT/CPI、CA-CFAR 3,120有效CUT/CPI；三通道、130脉冲、32 range、PRF 1300Hz。zero padding没有增加统计CUT。H0-FIT/CAL/VER与H1按每SNR 2,048/8,192/16,384/2,048完全分离。
+- **实际样本：** 86,016个唯一synthetic L1 CPI。CPU AMD Ryzen 5 5600H；formal 1,062.094秒，fixed-CUT同样本report replay 459.817秒，总计1,521.911秒；peak RSS 3.44GB，未保留full-IQ cache。首次运行在H0报告阶段出现汇总字段缺失并于H1前终止；未据此检查verification结果调参，修复后按相同v1.1种子、门限和样本量重跑。
+- **H0：** CA-CFAR global pooled cell-Pfa：1e-2为0.010005（CPI-cluster 95% CI [0.009990,0.010020]），1e-3为0.0009952（[0.000990,0.00099999]）。fixed-CUT family upper为0.01720/0.004109。FFT global pooled指标掩盖−10/0/+10dB的0.030604/0/0与0.003088/0/0。
+- **H1：** CA-CFAR在−10dB的Pd=0.9927、target-near=0.8989、top hit=0.8198、Joint=0.8208；range/Doppler RMSE=4.325cells/160.40Hz。检测事件与目标关联和估计准确度需分开报告。Profile-ML保留parameter-only地位。
+- **逐CUT补充：** 确定性重放同一49,152个H0-VER scene IDs，生成87,360行固定CUT点值/Clopper–Pearson区间/Bonferroni上界，新增scene数0，aggregate counts和主metrics一致。
+- **结论：** G0–G4 PASS、G5 CHARACTERIZED、G6 MEASURED；10^-6仍NOT_VERIFIED，单CUT和4,160 CUT家族零事件样本量规划分别为2,995,731和11,328,997 CPI。唯一主裁决CONTINUE至“设计”一个matched truth-only学习式Dense CUT/候选关联实验；本阶段没有训练、KD、final blind。总纲v1.4未修改。
+- **资料：** [protocol](../experiments/D2-A-R7-T/protocol.md)、[config](../experiments/D2-A-R7-T/config.yaml)、[metrics](../experiments/D2-A-R7-T/metrics.json)、[H0](../experiments/D2-A-R7-T/T4/false_alarm_analysis.md)、[H1](../experiments/D2-A-R7-T/T5/analysis.md)、[T7决策](../experiments/D2-A-R7-T/T7/research_decision.md)、[阶段报告](stage_reviews/D2-A-R7-T_review.md)。
+
+
 ## 2026-11-26：完成 D2-A-R7 A–E 基础性能重建与统一性能矩阵
 
 - **总纲：** 按用户在D2-A-R7任务中的明确授权，将`docs/RESEARCH_CHARTER.md`升级至v1.4；新增单元级低虚警长期目标、传统教师正确性门、L0–L6递进验证和成熟工程参考原则。Q1–Q10及历史冻结结论未改。总纲独立提交`029d6c9`并推送到`main`。

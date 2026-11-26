@@ -1,0 +1,9 @@
+{
+  "experiment_id": "D2-A-R7-T",
+  "formal_cpi_count": 86016,
+  "git_sha": "21742f5484835ff6a22a28d16c09e6daa825f2fd",
+  "no_full_iq_cache": true,
+  "scene_manifest": "T3/scene_manifest.json",
+  "seed_independence_check": "PASS",
+  "threshold_manifest": "T3/threshold_manifest.json"
+}

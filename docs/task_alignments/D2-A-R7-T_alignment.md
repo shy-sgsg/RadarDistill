@@ -40,3 +40,11 @@ R7-S 审计确认历史结果没有数值型 Pfa_cell 资格，旧检测接口�
 成功意味着物理轴/mask 与 score map 通过定向数值测试，H0 四类 split 和场景身份互斥且可复现，阈值冻结后独立 verification 产生分母明确的 pooled、逐 SNR、CPI、candidate、random-CUT 与 fixed-CUT 结果，并对 H1 报告全部样本与命中子集的估计误差及联合成功。有限工作点以预先指定区间和阈值迁移结果判定；不把探索性结果扩大到 10^-6、真实系统、复杂杂波或完整工程教师资格。
 
 失败包括轴/事件映射错误、数据 split 重叠、阈值受 H1 或 verification 影响、score 数值不稳定、独立验证不能支撑预设有限工作点、或检测改善伴随 H1 任务退化。失败结果保留并据此判为 REFINE/REDIRECT/STOP，不修改冻结定义追溯通过。若局部方法出现实现问题，仍完成 FFT 与不受影响的统计工作；只在实现证明物理分数不可定义或资源确实不支持已预检预算时停止对应支线。禁止训练学生/KD、生成 final blind、开展千万级资格试验、读取私有软件包、改生产链或修改研究总纲。
+
+
+## 实测结果与路线收尾（2026-11-26）
+
+- 冻结 v1.1 下完成 86,016 个唯一 L1 CPI；G0–G4 通过，G5 有限工作点已刻画，G6 H1 任务已测量。结果文件在 `experiments/D2-A-R7-T/`，完整阶段报告在 `docs/stage_reviews/D2-A-R7-T_review.md`。
+- CA-CFAR global 1e-2/1e-3 pooled cell Pfa 分别为 0.010005（95% CI [0.009990,0.010020]）和 0.0009952（[0.0009901,0.00099999]）；fixed-CUT 家族上界仍高于 nominal。Raw FFT 的 pooled 门限掩盖 −10 dB 过虚警和高 SNR 零事件。
+- H1 在低 SNR 出现 Pd 高而 target association / Joint 低的缺口；支持提出一个新 protocol 来测学习式 Dense CUT 候选/关联，但本阶段不含学生训练或 KD 授权。
+- 单一主裁决为 CONTINUE（限下一项有界实验设计）；`Pfa_cell=1e-6`、复杂杂波、真实数据和蒸馏收益仍未验证。研究总纲 v1.4 未修改。

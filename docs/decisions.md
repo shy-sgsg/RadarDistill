@@ -1,3 +1,9 @@
+## 2026-11-26：D2-A-R7-T 完成有限 cell-level 检测研究；CONTINUE 至新 protocol 设计
+
+- **结果：** protocol v1.1 完成 86,016 个唯一 L1 synthetic CPI。G0–G4通过，G5有限工作点已刻画，G6 H1检测/参数/Joint完整测量。CA-CFAR global pooled Pfa 为1e-2: 0.010005（95% CPI-cluster CI [0.009990,0.010020]）、1e-3: 0.0009952（[0.000990,0.001000]）；fixed-CUT family upper仍高于nominal。Raw FFT pooled接近nominal但SNR分层严重失配。−10dB CA-CFAR Pd=0.9927、target-near=0.8989、Joint=0.8208。
+- **判断：** 唯一主裁决 **CONTINUE**，仅支持提出并冻结一个truth-only学习式Dense CUT候选/关联实验，不授权在本阶段启动训练、KD、blind或1e-6资格。总纲v1.4不改。`Pfa_cell=1e-6`保持`NOT_VERIFIED`。
+- **下一项与停止条件：** 新协议用同一cell-Pfa匹配CA-CFAR/FFT与学生，保留独立H0和SNR/fixed-CUT保护；若同Pfa下target-near/Joint无增益或虚警转移不稳，停止该候选。详见`experiments/D2-A-R7-T/T7/research_decision.md`及`docs/stage_reviews/D2-A-R7-T_review.md`。
+
 ## 2026-11-26：完成 R7-A–E；R7-F暂不启动
 
 - **证据：** R7-D在AISAR RTX 3050 Laptop CUDA上完成47个历史checkpoint和7种传统方法的新L0/L1共同场景复评。R6-J4混合学生只在部分中低SNR获得最高受测学生检测/Joint点值；传统FFT/profile-ML的中高SNR连续Doppler误差更低。所有R7-D方法均为CPI级检测分数，没有dense CUT图。R7-A正式cell级校准/验证未完成，故`Pfa_cell≈1e-6`仍未验证。R7-B仅支持声明合成几何内的DPCA实现；7kg工程链未获输入/版本/许可/正确性比较资格。
