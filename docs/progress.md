@@ -1,5 +1,12 @@
 # 研究进度
 
+## 2026-11-27：提交 D2-A-R7-T 唯一综合 ChatGPT 审查请求
+
+- 请求固定结果基准提交 `a00ca0ba58bc0a2d2056873e9533fa10f3e65edf` 和该提交中的研究总纲 v1.4，要求审查者先读总纲，再按工程、实验科学性、研究主线和战略调整四层评估。
+- 本请求在完整代码、正式数据、结果分析和阶段报告完成后一次提交；没有推送或等待审查回复作为本阶段完成条件。
+- 请求文件：[`D2-A-R7-T_review_request.md`](stage_reviews/D2-A-R7-T_review_request.md)。
+
+
 ## 2026-11-26：完成 D2-A-R7-T 独立 cell-level H0/H1 评价与阶段决策
 
 - **实现与协议：** protocol v1.1，native FFT 4,160 CUT/CPI、CA-CFAR 3,120有效CUT/CPI；三通道、130脉冲、32 range、PRF 1300Hz。zero padding没有增加统计CUT。H0-FIT/CAL/VER与H1按每SNR 2,048/8,192/16,384/2,048完全分离。

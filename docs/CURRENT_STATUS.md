@@ -108,6 +108,8 @@ H0 场景标签独立性检查逐元素通过；噪声/杂波尺度按 A、SNR�
 
 ## 关键材料
 
+- D2-A-R7-T：[阶段报告](stage_reviews/D2-A-R7-T_review.md)、[唯一 ChatGPT 审查请求](stage_reviews/D2-A-R7-T_review_request.md)、[结果指标](../experiments/D2-A-R7-T/metrics.json)；审查请求固定结果提交 `a00ca0ba58bc0a2d2056873e9533fa10f3e65edf`。
+
 - 总纲/路线：[研究总纲](RESEARCH_CHARTER.md)、[动态路线图](RESEARCH_ROADMAP.md)、[假设登记](research/ASSUMPTION_REGISTER.md)
 - 当前审查：[D2-A-R3](stage_reviews/D2-A-R3_review.md)、[D2-A-E001](stage_reviews/D2-A-E001_review.md)、[D1-E001](stage_reviews/D1-E001_review.md)、[D1-E002](stage_reviews/D1-E002_review.md)
 - 最新学生阶段：[D2-A-E002 阶段审查](stage_reviews/D2-A-E002_review.md)、[结果分析](../experiments/D2-A-E002/analysis.md)、[指标 JSON](../experiments/D2-A-E002/metrics.json)；缓存清理记录：[容量审计](maintenance/CACHE_CLEANUP_2026-10-25.md)
