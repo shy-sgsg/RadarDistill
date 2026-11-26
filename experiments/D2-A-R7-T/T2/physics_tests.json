@@ -1,0 +1,124 @@
+{
+  "acceptance_thresholds": {
+    "frequency_shift_and_prf_wrap": {
+      "abs_wrapped_error_hz": {
+        "comparison": "<",
+        "threshold": 1e-09
+      }
+    },
+    "ideal_target": {
+      "abs_range_error_cells": {
+        "comparison": "<=",
+        "threshold": 1.0
+      },
+      "abs_wrapped_doppler_error_hz": {
+        "comparison": "<=",
+        "threshold": 15.0
+      }
+    },
+    "public_phase_and_amplitude_scale": {
+      "cfar_public_phase_max_abs_error": {
+        "comparison": "<",
+        "threshold": 1e-10
+      },
+      "cfar_scale_max_abs_error": {
+        "comparison": "<",
+        "threshold": 1e-10
+      },
+      "fft_public_phase_max_abs_error": {
+        "comparison": "<",
+        "threshold": 1e-10
+      },
+      "fft_scale_relative_error": {
+        "comparison": "<",
+        "threshold": 1e-12
+      }
+    },
+    "zero_iq": {
+      "diagnostic_threshold": 0.0,
+      "finite_score_maps_required": true,
+      "maximum_threshold_exceedances": 0,
+      "threshold_comparison": ">"
+    }
+  },
+  "ca_cfar_valid_cut_count": 3120,
+  "checks": {
+    "frequency_shift_and_prf_wrap": {
+      "base_frequency_hz": 630.0,
+      "base_range_index": 9,
+      "detected_wrapped_frequency_hz": -650.0,
+      "expected_wrapped_frequency_hz": -650.0,
+      "frequency_shift_hz": 20.0,
+      "passed": true,
+      "shifted_range_index": 9,
+      "wrapped_error_hz": 0.0
+    },
+    "ideal_target": {
+      "detected_doppler_hz": -420.0,
+      "detected_range_index": 10,
+      "passed": true,
+      "range_error_cells": 0.5585387263964936,
+      "target_truth_doppler_hz": -415.35390359582493,
+      "target_truth_range_cell": 9.441461273603506,
+      "wrapped_doppler_error_hz": -4.6460964041750685
+    },
+    "public_phase_and_amplitude_scale": {
+      "cfar_public_phase_max_abs_error": 2.6645352591003757e-15,
+      "cfar_scale_max_abs_error": 5.773159728050814e-15,
+      "fft_public_phase_max_abs_error": 1.3642420526593924e-12,
+      "fft_scale_expected_factor": 9.0,
+      "fft_scale_relative_error": 5.485044089712787e-15,
+      "passed": true
+    },
+    "zero_iq": {
+      "cfar_exceedances": 0,
+      "cfar_finite": true,
+      "fft_exceedances": 0,
+      "fft_finite": true,
+      "passed": true
+    }
+  },
+  "code_git_sha": "ed5a162a9177f77efadc43967265dcbc4105b7a0",
+  "device": "CPU",
+  "diagnostic_seed": 8700000000,
+  "environment": {
+    "cpu_model": "AMD Ryzen 5 5600H with Radeon Graphics",
+    "cuda_used": false,
+    "device": "CPU",
+    "logical_cpu_count": 12,
+    "memory_total_bytes": 16069971968,
+    "numpy": "2.1.3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.13.5"
+  },
+  "experiment_id": "D2-A-R7-T",
+  "native_cut_count": 4160,
+  "noise_correlations": {
+    "ca_cfar_score_map": {
+      "adjacent_doppler_periodic": 0.006247758347517524,
+      "adjacent_range": 0.0065719317475234715
+    },
+    "fft_scene_mean_lag1_correlation": -0.049796549558086385,
+    "fft_score_map": {
+      "adjacent_doppler_periodic": 0.5281722140292141,
+      "adjacent_range": 0.5288531493749159
+    },
+    "fit_sample_count": 64,
+    "independence_interpretation": "diagnostic_only; formal independence is supported by disjoint SeedSequence roots and unique scene IDs"
+  },
+  "physical_cut_count_after_zero_padding": 4160,
+  "runtime_seconds": 0.7009555589993397,
+  "test_configuration": {
+    "channel_count": 3,
+    "diagnostic_seed": 8700000000,
+    "noise_only_cpi_count": 64,
+    "physical_cut_zero_padding": false,
+    "prf_hz": 1300.0,
+    "pulse_count": 130,
+    "range_axis_start_m": 73149.4,
+    "range_bin_count": 32,
+    "range_cell_m": 2.99792458,
+    "source_config_path": "experiments/D2-A-E001/config.yaml"
+  },
+  "zero_padded_frequency_samples": 520
+}
