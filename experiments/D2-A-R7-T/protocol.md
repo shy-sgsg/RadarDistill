@@ -1,9 +1,10 @@
 # D2-A-R7-T: 物理 CUT Dense 检测与独立低虚警评价
 
-**状态：** 已冻结，正式 H0/H1 数据运行前版本 1.0。  
+**状态：** 已冻结，正式 H0/H1 数据运行前版本 1.1。
 **日期：** 2026-11-26。  
 **研究总纲：** `docs/RESEARCH_CHARTER.md` v1.4，保持只读。  
 **依据：** 用户授权目标文件、R7-S 结论、R7-D no-clutter 生成/评价实现及 R7 统计工具。
+**版本记录：** v1.1 在任何正式 H0-CAL/VER 运行前补齐随机 CUT/bootstrap 固定 seed 与 replicates；v1.0 仍保留在先前 Git commit `e9867a8` 中。该修订未查看任何正式 H0-VER 或 H1 结果。
 
 ## 研究问题与边界
 
@@ -44,7 +45,7 @@ CPU 预检每个 SNR 32 CPI：生成时间 0.00830–0.01216 s/CPI；B1 FFT 时�
 1. **GLOBAL_FIXED_THRESHOLD：** 将三种 SNR 各 8,192 个 H0-CAL 条件等权合并，按 `higher` 经验分位数取单一阈值；verification 检测不使用 SNR 标签。
 2. **CONDITION_KNOWN_DIAGNOSTIC：** 每种 SNR 独立以 `higher` 分位数校准阈值；明确仅为已知条件诊断，不能解释为未知 SNR 下能力。
 
-两种模式均采用严格 `>`。H0-VER 与所有 H1 真值均不能影响阈值。若校准分数有并列值，严格 `>` 可能使实际超阈比例低于标称值，照实报告。
+两种模式均采用严格 `>`。bootstrap replicates 固定为 2,000；random-CUT seed=`2026112617`、H0 cluster bootstrap seed=`2026112619`、H1 parameter bootstrap seed=`2026112623`。H0-VER 与所有 H1 真值均不能影响阈值。若校准分数有并列值，严格 `>` 可能使实际超阈比例低于标称值，照实报告。
 
 ## 统计单位与区间
 

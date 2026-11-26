@@ -1,7 +1,7 @@
 experiment:
   id: D2-A-R7-T
   title: Physical CUT dense detection and independent finite low-false-alarm evaluation
-  protocol_version: "1.0"
+  protocol_version: "1.1"
   status: preregistered_before_formal_runs
   date: 2026-11-26
   charter: docs/RESEARCH_CHARTER.md v1.4
@@ -117,6 +117,10 @@ thresholds:
 
 statistics:
   confidence: 0.95
+  bootstrap_replicates: 2000
+  random_cut_seed: 2026112617
+  bootstrap_seed: 2026112619
+  h1_bootstrap_seed: 2026112623
   cell_rate_interval: scene_cluster_bootstrap_resampling_cpis_within_snr_stratum
   random_cut: one_uniformly_selected_valid_native_cut_per_cpi_and_exact_one_sided_binomial_interval_per_snr
   fixed_cut: per_snr_exact_binomial_intervals_and_bonferroni_across_snr_times_valid_cuts

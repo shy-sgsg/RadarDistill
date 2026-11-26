@@ -9,8 +9,17 @@ from typing import Any
 import numpy as np
 from scipy.stats import beta as beta_distribution
 
-from radardistill.d2a_dense_detection import physical_grid, run_ca_cfar_dense, run_fft_dense
-from radardistill.evaluation.d2a_r7_metrics import dense_h0_summary
+from radardistill.d2a_dense_detection import (
+    DenseDetectionResult,
+    physical_grid,
+    run_ca_cfar_dense,
+    run_fft_dense,
+)
+from radardistill.evaluation.d2a_r7_metrics import (
+    dense_h0_summary,
+    exact_binomial_upper,
+    sparse_h0_summary,
+)
 from radardistill.evaluation.d2a_r7d import (
     calibrate_score_threshold,
     make_no_clutter_pair,
@@ -302,6 +311,250 @@ def summarize_h0_strata(
         "threshold_comparison": "greater_than",
     }
     return {"pooled": pooled, "per_snr": per_snr}
+
+
+def summarize_h0_event_counts(
+    false_cut_counts_by_snr: dict[Any, Any],
+    false_candidate_counts_by_snr: dict[Any, Any],
+    fixed_cut_false_counts_by_snr: dict[Any, Any],
+    random_cut_false_by_snr: dict[Any, Any],
+    *,
+    valid_cuts_per_cpi: int,
+    nominal_cells_per_cpi: int,
+    bootstrap_seed: int = 1707,
+    bootstrap_replicates: int = 2000,
+    confidence: float = 0.95,
+) -> dict[str, Any]:
+    """Aggregate streamed H0 events without retaining score maps or IQ."""
+    inputs = (false_cut_counts_by_snr, false_candidate_counts_by_snr,
+              fixed_cut_false_counts_by_snr, random_cut_false_by_snr)
+    normalized: list[dict[str, np.ndarray]] = []
+    for mapping in inputs:
+        values = {_snr_key(snr): np.asarray(value) for snr, value in mapping.items()}
+        if not values:
+            raise ValueError("each H0 count mapping must contain SNR strata")
+        normalized.append(values)
+    cut_counts, candidate_counts, fixed_counts, random_counts = normalized
+    expected_keys = set(cut_counts)
+    if any(set(mapping) != expected_keys for mapping in normalized[1:]):
+        raise ValueError("all streamed H0 count mappings must share SNR strata")
+    n_valid = _positive_count(valid_cuts_per_cpi, "valid_cuts_per_cpi")
+    n_nominal = _positive_count(nominal_cells_per_cpi, "nominal_cells_per_cpi")
+    if bootstrap_replicates <= 0 or not 0.0 < confidence < 1.0:
+        raise ValueError("bootstrap settings are invalid")
+
+    per_snr: dict[str, Any] = {}
+    rates_by_snr: dict[str, np.ndarray] = {}
+    candidate_rates_by_snr: dict[str, np.ndarray] = {}
+    random_events_by_snr: dict[str, np.ndarray] = {}
+    scene_total = 0
+    total_false_cuts = 0
+    total_false_cpis = 0
+    total_candidates = 0
+    family_size = len(expected_keys) * n_valid
+    alpha_per_fixed_cut = (1.0 - confidence) / family_size
+    fixed_mixture_counts = np.zeros(n_valid, dtype=np.int64)
+    fixed_cut_upper_max = 0.0
+
+    for index, snr in enumerate(sorted(expected_keys, key=float)):
+        cut = np.asarray(cut_counts[snr])
+        candidate = np.asarray(candidate_counts[snr])
+        fixed = np.asarray(fixed_counts[snr])
+        random = np.asarray(random_counts[snr])
+        if cut.ndim != 1 or cut.size == 0 or candidate.shape != cut.shape or random.shape != cut.shape:
+            raise ValueError(f"H0 scene counts for SNR {snr} must be matching nonempty vectors")
+        if fixed.shape != (n_valid,):
+            raise ValueError(f"fixed CUT counts for SNR {snr} must have {n_valid} values")
+        if any(np.any(~np.isfinite(value)) or np.any(value < 0) or np.any(value != np.floor(value))
+               for value in (cut, candidate, fixed, random)):
+            raise ValueError("streamed H0 event counts must be finite nonnegative integers")
+        cut = cut.astype(np.int64)
+        candidate = candidate.astype(np.int64)
+        fixed = fixed.astype(np.int64)
+        random = random.astype(np.int64)
+        if np.any(cut > n_valid) or np.any(candidate > cut) or np.any(random > 1):
+            raise ValueError("streamed H0 event counts exceed their per-CPI denominators")
+        if int(fixed.sum()) != int(cut.sum()):
+            raise ValueError("per-CUT false counts must sum to per-CPI false CUT counts")
+        n_scenes = int(cut.size)
+        scene_total += n_scenes
+        false_n = int(cut.sum())
+        cpi_false = int(np.count_nonzero(cut))
+        candidate_n = int(candidate.sum())
+        total_false_cuts += false_n
+        total_false_cpis += cpi_false
+        total_candidates += candidate_n
+        fixed_mixture_counts += fixed
+        rates_by_snr[snr] = cut.astype(np.float64) / n_valid
+        candidate_rates_by_snr[snr] = candidate.astype(np.float64)
+        random_events_by_snr[snr] = random.astype(np.float64)
+
+        pfa_by_cut = fixed.astype(np.float64) / n_scenes
+        per_cut_upper = np.ones(n_valid, dtype=np.float64)
+        not_all = fixed < n_scenes
+        per_cut_upper[not_all] = beta_distribution.ppf(
+            confidence,
+            fixed[not_all] + 1,
+            n_scenes - fixed[not_all],
+        )
+        bonf_upper = np.ones(n_valid, dtype=np.float64)
+        bonf_upper[not_all] = beta_distribution.ppf(
+            1.0 - alpha_per_fixed_cut,
+            fixed[not_all] + 1,
+            n_scenes - fixed[not_all],
+        )
+        cut_ci = _cluster_bootstrap_ci(
+            {snr: rates_by_snr[snr]},
+            confidence=confidence,
+            seed=bootstrap_seed + index * 1009,
+            replicates=bootstrap_replicates,
+        )
+        random_n = int(random.sum())
+        candidate_summary = sparse_h0_summary(candidate, n_nominal)
+        per_snr[snr] = {
+            "n_h0_scenes": n_scenes,
+            "valid_cuts_per_scene": n_valid,
+            "valid_cut_count": n_scenes * n_valid,
+            "false_cut_count": false_n,
+            "pfa_cell_pooled": false_n / (n_scenes * n_valid),
+            "pfa_cell_scene_cluster_bootstrap_ci": cut_ci,
+            "false_cpi_count": cpi_false,
+            "pfa_cpi": cpi_false / n_scenes,
+            "pfa_cpi_one_sided_cp_upper": exact_binomial_upper(cpi_false, n_scenes, confidence),
+            "mean_false_cut_exceedances_per_cpi": false_n / n_scenes,
+            "random_cut_n_false": random_n,
+            "random_cut_pfa": random_n / n_scenes,
+            "random_cut_one_sided_cp_upper": exact_binomial_upper(random_n, n_scenes, confidence),
+            "fixed_cut_pfa_min_median_max": [
+                float(np.min(pfa_by_cut)), float(np.median(pfa_by_cut)), float(np.max(pfa_by_cut))
+            ],
+            "fixed_cut_cp_upper_max": float(np.max(per_cut_upper)),
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": float(np.max(bonf_upper)),
+            "candidate": candidate_summary,
+            "false_cut_exceedances_per_cpi": cut.tolist(),
+            "false_candidate_counts_per_cpi": candidate.tolist(),
+            "random_cut_false_per_cpi": random.tolist(),
+        }
+        fixed_cut_upper_max = max(fixed_cut_upper_max, float(np.max(bonf_upper)))
+
+    if scene_total == 0:
+        raise ValueError("no H0 scenes were provided")
+    pooled_ci = _cluster_bootstrap_ci(
+        rates_by_snr,
+        confidence=confidence,
+        seed=bootstrap_seed + 1,
+        replicates=bootstrap_replicates,
+    )
+    random_ci = _cluster_bootstrap_ci(
+        random_events_by_snr,
+        confidence=confidence,
+        seed=bootstrap_seed + 2,
+        replicates=bootstrap_replicates,
+    )
+    candidate_ci = _cluster_bootstrap_ci(
+        candidate_rates_by_snr,
+        confidence=confidence,
+        seed=bootstrap_seed + 3,
+        replicates=bootstrap_replicates,
+    )
+    random_total = sum(int(value.sum()) for value in random_counts.values())
+    fixed_mix_rate = fixed_mixture_counts.astype(np.float64) / scene_total
+    pooled = {
+        "n_h0_scenes": int(scene_total),
+        "valid_cuts_per_scene": n_valid,
+        "valid_cut_count": int(scene_total * n_valid),
+        "false_cut_count": int(total_false_cuts),
+        "pfa_cell_pooled": float(total_false_cuts / (scene_total * n_valid)),
+        "pfa_cell_scene_cluster_bootstrap_ci": pooled_ci,
+        "false_cpi_count": int(total_false_cpis),
+        "pfa_cpi": float(total_false_cpis / scene_total),
+        "mean_false_cut_exceedances_per_cpi": float(total_false_cuts / scene_total),
+        "false_candidate_count": int(total_candidates),
+        "candidate_scene_cluster_ci_mean_count": candidate_ci,
+        "random_cut_mixture_n_false": int(random_total),
+        "random_cut_mixture_pfa": float(random_total / scene_total),
+        "random_cut_mixture_scene_cluster_ci": random_ci,
+        "random_cut_mixture_exact_interval": "NOT_APPLICABLE_MIXED_STRATA",
+        "fixed_cut_mixture_pfa_min_median_max": [
+            float(np.min(fixed_mix_rate)), float(np.median(fixed_mix_rate)), float(np.max(fixed_mix_rate))
+        ],
+        "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": fixed_cut_upper_max,
+        "fixed_cut_family_size": int(family_size),
+        "confidence": float(confidence),
+        "threshold_comparison": "greater_than",
+    }
+    return {"pooled": pooled, "per_snr": per_snr}
+
+
+def _log_parabolic_offset(left: float, center: float, right: float) -> float:
+    tiny = np.finfo(np.float64).tiny
+    values = np.log(np.maximum(np.asarray([left, center, right], dtype=np.float64), tiny))
+    denominator = float(values[0] - 2.0 * values[1] + values[2])
+    if not np.isfinite(denominator) or abs(denominator) <= 1e-14:
+        return 0.0
+    offset = 0.5 * float(values[0] - values[2]) / denominator
+    if not np.isfinite(offset):
+        return 0.0
+    return float(np.clip(offset, -0.5, 0.5))
+
+
+def estimate_dense_peak_parameters(
+    iq: Any, result: DenseDetectionResult, config: dict[str, Any]
+) -> dict[str, Any]:
+    """Refine the selected physical CUT with native range and 4x noncoherent FFTs."""
+    values = np.asarray(iq)
+    if values.ndim != 3 or not np.iscomplexobj(values) or np.any(~np.isfinite(values)):
+        raise ValueError("iq must be finite complex [channel,pulse,range]")
+    if result.score_map.ndim != 2 or result.score_map.shape != result.valid_cut_mask.shape:
+        raise ValueError("detector result must contain matching 2D scores and valid mask")
+    valid_indices = np.flatnonzero(result.valid_cut_mask.reshape(-1))
+    if valid_indices.size == 0:
+        raise ValueError("detector result has no valid physical CUTs")
+    flat_scores = result.score_map.reshape(-1)
+    flat_index = int(valid_indices[np.argmax(flat_scores[valid_indices])])
+    n_doppler, n_range = result.score_map.shape
+    doppler_index, range_index = divmod(flat_index, n_range)
+
+    raw_b1_map = (
+        result.score_map
+        if result.detector_id == "B1_FFT_DENSE"
+        else run_fft_dense(values, config).score_map
+    )
+    range_offset = 0.0
+    if 0 < range_index < n_range - 1:
+        range_offset = _log_parabolic_offset(
+            raw_b1_map[doppler_index, range_index - 1],
+            raw_b1_map[doppler_index, range_index],
+            raw_b1_map[doppler_index, range_index + 1],
+        )
+
+    prf_hz = float(config["radar"]["prf_hz"])
+    n_pulse = values.shape[1]
+    nfft = 4 * n_pulse
+    spectrum = np.fft.fftshift(
+        np.fft.fft(values[:, :, range_index], n=nfft, axis=1), axes=1
+    )
+    doppler_power = np.sum(np.abs(spectrum) ** 2, axis=0, dtype=np.float64)
+    peak_index = int(np.argmax(doppler_power))
+    doppler_offset = _log_parabolic_offset(
+        doppler_power[(peak_index - 1) % nfft],
+        doppler_power[peak_index],
+        doppler_power[(peak_index + 1) % nfft],
+    )
+    doppler_axis = np.fft.fftshift(np.fft.fftfreq(nfft, d=1.0 / prf_hz))
+    doppler_estimate = float(doppler_axis[peak_index] + doppler_offset * prf_hz / nfft)
+    doppler_estimate = float((doppler_estimate + prf_hz / 2.0) % prf_hz - prf_hz / 2.0)
+    return {
+        "selected_doppler_index": int(doppler_index),
+        "selected_range_index": int(range_index),
+        "selected_score": float(result.score_map[doppler_index, range_index]),
+        "range_cell": float(result.range_axis_cell[range_index] + range_offset),
+        "range_refinement_offset_cells": float(range_offset),
+        "doppler_hz": doppler_estimate,
+        "doppler_refinement_offset_bins": float(doppler_offset),
+        "doppler_fft_size": int(nfft),
+        "score_map_cut_count": int(np.count_nonzero(result.valid_cut_mask)),
+    }
 
 
 def summarize_h1_parameter_errors(

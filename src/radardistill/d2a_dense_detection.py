@@ -304,13 +304,24 @@ def _local_peak_mask(score_map: np.ndarray, valid_mask: np.ndarray) -> np.ndarra
     return local_peak & ~lower_tie_neighbor
 
 
+def local_peak_mask(score_map: Any, valid_cut_mask: Any) -> np.ndarray:
+    """Return deterministic 3x3 local peaks on periodic Doppler/nonperiodic range."""
+    scores = np.asarray(score_map, dtype=np.float64)
+    valid = np.asarray(valid_cut_mask, dtype=bool)
+    if scores.ndim != 2 or scores.shape != valid.shape or scores.size == 0:
+        raise ValueError("score_map and valid_cut_mask must be matching nonempty 2D arrays")
+    if np.any(~np.isfinite(scores)) or not np.any(valid):
+        raise ValueError("score_map must be finite and valid_cut_mask must include a CUT")
+    return _local_peak_mask(scores, valid)
+
+
 def apply_dense_threshold(result: DenseDetectionResult, threshold: float) -> DenseDetectionResult:
     """Return a copy with strict CUT exceedance, candidate, and CPI outputs."""
     if isinstance(threshold, (bool, np.bool_)) or not np.isfinite(threshold):
         raise ValueError("threshold must be a finite real scalar")
     threshold = float(threshold)
     binary = result.valid_cut_mask & (result.score_map > threshold)
-    peaks = binary & _local_peak_mask(result.score_map, result.valid_cut_mask)
+    peaks = binary & local_peak_mask(result.score_map, result.valid_cut_mask)
     doppler_index, range_index = np.where(peaks)
     order = sorted(
         range(len(doppler_index)),
