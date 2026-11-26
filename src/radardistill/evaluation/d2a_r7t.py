@@ -411,6 +411,7 @@ def summarize_h0_event_counts(
         )
         random_n = int(random.sum())
         candidate_summary = sparse_h0_summary(candidate, n_nominal)
+        candidate_summary["false_candidate_count"] = candidate_n
         per_snr[snr] = {
             "n_h0_scenes": n_scenes,
             "valid_cuts_per_scene": n_valid,

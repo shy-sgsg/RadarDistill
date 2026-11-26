@@ -105,6 +105,7 @@ def test_streamed_event_counts_match_dense_h0_summaries_without_dense_score_rete
     assert streamed["pooled"]["pfa_cell_pooled"] == pytest.approx(dense["pooled"]["pfa_cell_pooled"])
     assert streamed["pooled"]["pfa_cpi"] == pytest.approx(dense["pooled"]["pfa_cpi"])
     assert streamed["pooled"]["false_candidate_count"] == 3
+    assert streamed["per_snr"]["-10.0"]["candidate"]["false_candidate_count"] == 1
     assert streamed["per_snr"]["-10.0"]["candidate"]["pfa_cell"] == "NOT_APPLICABLE"
     assert streamed["pooled"]["random_cut_mixture_exact_interval"] == "NOT_APPLICABLE_MIXED_STRATA"
 
