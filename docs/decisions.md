@@ -1,3 +1,9 @@
+## 2026-11-28：完成 D2-A-R7-U/V V2 pilot，按冻结协议进入V3
+
+- **证据：** V2匹配FFT/DPCA读出各完成12,800次CUDA更新；H0-CAL/H0-VER各36,864 CPI和H1-DEV 4,608 CPI完成。L3重校准CPI-Pfa 0.01工作点的全部H0 exact mixture 95%区间覆盖0.01。V-DPCA在L3正确关联Pd上相对B3及V-FFT有正的paired pilot差，但低SNR Joint近零，all-H1 Doppler RMSE仍约266Hz；U-FFTDense相对B1在−10dB V2差为+0.0013（95% CI `[0,+0.0033]`），range RMSE ratio上界1.1215。明细见[`V2/analysis.md`](../experiments/D2-A-R7-UV/V2/analysis.md)。
+- **决定：** V2是冻结protocol中的pilot/development阶段；不凭V2 H1结果改模型、loss、阈值、预算或架构。进入独立身份V3，执行原定L2/L3 CAL/VER和H1迁移gate。V3仍是本授权路线唯一的独立迁移判断。
+- **范围与停止：** 不增加模型/seed，不扩训练，不做KD、blind、1e-6或生产链更改。V3若不通过原定UFFT迁移或候选保护门，保留负结果并按protocol停止当前V-A。
+
 ## 2026-11-28：冻结 D2-A-R7-U/V V1.0，开放唯一 V-A 数据前置门
 
 - **目标与证据：** 执行U6/V0唯一选择的V-A，用独立L2/L3数据检验U-FFTDense迁移和DPCA/FFT固定前端配对学习读出的机制差异。V1身份builder在基准提交`6f85e17b7f8a4e8472bfc0d84aac534d14f8c8b4`扫描740个tracked文本文件，共519,906,008 bytes、95,049个历史seed和1,821,568个scene ID；冻结V2/V3计划含251,272个scene ID与7,853个generator batch seed，历史seed/ID冲突和split间重叠均为0。

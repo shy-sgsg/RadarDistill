@@ -1,0 +1,44 @@
+{
+  "checkpoint_sha256": {
+    "U-FFTDense": "98c34e6664fcd1b8cac60b6b648d65c76c06d80a30857b8627a4a094ffd422c9",
+    "V-DPCA-Dense": "84cadeea401173d6f316aebbbc2daf65292a2658e4bf973550a3a5756ba2743f",
+    "V-FFT-Dense": "97fb26c8e6a328204c042b78e620265d7e3c9f38cc9dcf2fb696a5e5a4e2ff0c"
+  },
+  "completed_stages": [
+    "H0-CAL threshold fit",
+    "H0-VER verification",
+    "H1-DEV evaluation"
+  ],
+  "cuda_peak_allocated_bytes": 75174912,
+  "cuda_peak_reserved_bytes": 100663296,
+  "device": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "compute_capability": [
+      8,
+      6
+    ],
+    "cuda_free_memory_bytes_before_probe": 2487615488,
+    "cuda_total_memory_bytes": 3942383616,
+    "device": "cuda:0",
+    "device_total_memory_bytes": 3942383616,
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "nvidia_smi": "NVIDIA GeForce RTX 3050 Laptop GPU, 580.178.04, 4096, 1400, 5",
+    "torch_cuda_build": "12.8",
+    "torch_version": "2.8.0+cu128"
+  },
+  "experiment_id": "D2-A-R7-UV",
+  "finished_at_local": "2026-11-28T23:11:51+0800",
+  "git_commit": "52532d8383586527aef2514358b44be4a9a97191",
+  "h0_verification_sha256": "488128f84c61da4d0f0f45ea6e0576da92c6d3bc5d7a2517219ce3fbaaf0e653",
+  "h1_development_metrics_sha256": "0ff538766eb1e4fd7f01028d4595ee1eae0e77017e67a888a17fc0e4f3aaf870",
+  "identity_manifest_sha256": "3080c324ac5153e0c2bc452a23a59172eac72bb912564b4cb0ea816e788a2725",
+  "implementation_manifest_sha256": "6511f150722c2c4543a70836bac98ac0c63a1dab60e3ff532c270a9a35d0a647",
+  "iq_persisted": false,
+  "protocol_version": "1.0",
+  "stage": "V2_EVALUATION",
+  "started_at_local": "2026-11-28T22:58:06+0800",
+  "status": "complete",
+  "thresholds_sha256": "ebe4e46f6f1849c33c072bfcbc6b06aaf5984fc89149e502d067923c62362ab2",
+  "v2_training_run_sha256": "073e304bfdf068f529fde62006310ed8052361d7fc923dbb2fe24b321be207cb",
+  "wall_seconds": 824.8857573179994
+}

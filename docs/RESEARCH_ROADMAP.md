@@ -5,7 +5,7 @@
 
 ## 当前阶段
 
-**D2-A-R7-U U6与V0已完成，唯一选择V-A；V1.0协议、实现和新seed/scene身份已冻结，整体R7-U/V路线仍在执行。** U-FFTDense在pooled CPI-Pfa 0.01、−10 dB下较B1的正确关联Pd提高+0.11377（paired 95% CI [+0.09862,+0.12891]），pooled H0 exact区间覆盖0.01，并通过all-H1参数和Joint保护。其−10 dB条件H0 CPI-Pfa为0.02609，不能宣称SNR条件Pfa等于nominal。V-A检查L2静止杂波和L3分离/边缘/部分重叠场景的迁移，并将R7-B DPCA作为需独立校准/验证的物理参考；匹配的DPCA前端学习读出用于区分物理算子与学习增量。identity audit检查251,272个planned scene ID、7,853个generator batch seed与历史扫描，碰撞和跨split重叠均为0；no-data AISAR RTX 3050 Laptop `cuda:0` preflight通过。V2的51,200对训练和5,000对验证特征cache已生成；首个训练尝试在零优化更新时因range/Doppler索引顺序缺陷失败，runner与已缓存标签已作有记录的技术修正。配对CUDA训练已完成，两模型各12,800次更新，验证checkpoint、history与初始化配对已核验，训练cache按协议清理。V2独立H0-CAL/H0-VER/H1-DEV评价正在进行，V3数据尚未开始。
+**D2-A-R7-U U6与V0已完成，唯一选择V-A；V1.0协议、实现和新seed/scene身份已冻结，整体R7-U/V路线仍在执行。** U-FFTDense在pooled CPI-Pfa 0.01、−10 dB下较B1的正确关联Pd提高+0.11377（paired 95% CI [+0.09862,+0.12891]），pooled H0 exact区间覆盖0.01，并通过all-H1参数和Joint保护。其−10 dB条件H0 CPI-Pfa为0.02609，不能宣称SNR条件Pfa等于nominal。V-A检查L2静止杂波和L3分离/边缘/部分重叠场景的迁移，并将R7-B DPCA作为需独立校准/验证的物理参考；匹配的DPCA前端学习读出用于区分物理算子与学习增量。identity audit检查251,272个planned scene ID、7,853个generator batch seed与历史扫描，碰撞和跨split重叠均为0；no-data AISAR RTX 3050 Laptop `cuda:0` preflight通过。V2的51,200对训练和5,000对验证特征cache已生成；首次训练在零优化更新时因range/Doppler索引顺序缺陷失败，runner与标签按证据修正并保留失败记录。匹配CUDA训练和V2独立H0-CAL/H0-VER/H1-DEV评价均已完成，详细结果见experiments/D2-A-R7-UV/V2/analysis.md。V2中V-DPCA的L3 CPI-Pfa 0.01 pilot检测优于B3和V-FFT，但低SNR Joint及连续Doppler误差仍受限；U-FFTDense迁移pilot未显示决定性低SNR增益。按V1冻结规则继续执行全新V3独立迁移gate，不据V2 H1改checkpoint、阈值或架构。
 
 **研究总纲 v1.4保持只读。** U/V总协议见 experiments/D2-A-R7-UV/master_protocol.md；U6/V0证据见 experiments/D2-A-R7-UV/U6/RESEARCH_REVIEW.md 与 V0/DECISION.json。
 
