@@ -108,3 +108,13 @@ def test_historical_identity_scan_reads_json_and_csv(tmp_path):
     assert result["scene_ids"] == ["d2a-scene-12345-0", "d2a-scene-67890-1"]
     assert result["files_scanned"] == 2
     assert result["source_files"] == ["old_manifest.csv", "old_manifest.json"]
+
+
+def test_u1_manifest_retains_its_generation_protocol_version():
+    config = minimal_config()
+    config["experiment"] = {"protocol_version": "1.2"}
+    config["u1"]["protocol_version"] = "1.1"
+
+    manifest = build_u1_manifest(config, order_seed=17)
+
+    assert manifest["protocol_version"] == "1.1"

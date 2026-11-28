@@ -275,8 +275,8 @@ def _write_analysis(
 def main() -> None:
     start = time.monotonic()
     config = _load_yaml(EXPERIMENT / "master_config.yaml")
-    if str(config["experiment"]["protocol_version"]) != "1.1":
-        raise RuntimeError("U1 data generation requires frozen master protocol v1.1")
+    if str(config["u1"]["protocol_version"]) != "1.1":
+        raise RuntimeError("U1 data generation requires its frozen protocol v1.1")
     historical_paths = _tracked_text_sources()
     historical = scan_historical_identities(historical_paths, relative_to=ROOT)
     manifest = build_u1_manifest(config, order_seed=int(config["u1"]["order_seed"]))

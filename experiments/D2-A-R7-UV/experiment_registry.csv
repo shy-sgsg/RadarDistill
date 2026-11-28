@@ -1,7 +1,7 @@
 phase,stage,status,principal_outputs,predecessor,gate_or_decision
 U,U0,complete,master_protocol+lineage+readiness,R7-T,branch and protocol freeze
 U,U1,complete,manifest+split_audit+distribution,U0,independent identities and generator audit
-U,U2,planned,RawDense+FFTDense+truth_loss,U1,source and shape parity
+U,U2,complete,RawDense+FFTDense+truth_loss,U1,source and shape parity
 U,U3,planned,physics+gradient+overfit tests,U2,all engineering gates
 U,U4,blocked_on_AISAR_GPU,two checkpoints+logs,U3,actual CUDA 0 required
 U,U5,planned,H0/H1 metrics+paired estimates,U4,independent evaluation

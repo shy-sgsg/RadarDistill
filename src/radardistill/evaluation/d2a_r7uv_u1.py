@@ -168,7 +168,9 @@ def build_u1_manifest(config: dict[str, Any], *, order_seed: int) -> dict[str, A
         raise ValueError("U1 split plan must define exactly the five registered splits")
     output: dict[str, Any] = {
         "experiment_id": str(config.get("experiment", {}).get("id", "D2-A-R7-UV")),
-        "protocol_version": str(config.get("experiment", {}).get("protocol_version", "1.0")),
+        "protocol_version": str(
+            config.get("u1", {}).get("protocol_version", config.get("experiment", {}).get("protocol_version", "1.0"))
+        ),
         "snr_db": snr_values,
         "generation_batch_size": batch_size,
         "seed_step_by_chunk": seed_step,

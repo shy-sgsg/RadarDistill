@@ -1,7 +1,7 @@
 experiment:
   id: D2-A-R7-UV
-  protocol_version: "1.1"
-  status: u1_complete_u2_u3_in_progress
+  protocol_version: "1.2"
+  status: u2_complete_u3_in_progress
   freeze_date: "2026-11-28"
   charter_version: "1.4"
   source_commit: "6942b3d5eefcd73cce496ca831f4bf19d1f90ac2"
@@ -23,6 +23,7 @@ physics:
   cfar_valid_cuts_per_cpi: 3120
   cfar_reference_cells: 144
 u1:
+  protocol_version: "1.1"
   generation_batch_size: 32
   seed_step_by_chunk: 1009
   order_seed: 2026112802
@@ -43,18 +44,34 @@ models:
     model_id: U-RawDense
     width: 32
     input: "[B,6,130,32]"
+    input_channel_order: [real_ch0, real_ch1, real_ch2, imag_ch0, imag_ch1, imag_ch2]
+    input_conv: "per-range temporal Conv1d 6-to-32, kernel=3, padding=1"
     temporal_kernel: 3
     temporal_dilations: [1, 2, 4, 8, 16, 32]
-    temporal_projection: "learned 130-to-130; no mean"
-    output: "[B,130,32]"
+    temporal_convolutions_per_residual_block: 1
+    temporal_activation: GELU
+    temporal_padding: symmetric_zero
+    range_convolution: false
+    temporal_receptive_field_pulses: 129
+    temporal_projection: "shared bias-free 130-to-130 over time; no mean"
+    head: "Conv1d 32-to-1 kernel=1"
+    expected_trainable_parameters: 36165
+    output: "[B,130,32] raw_logits"
   fft_dense:
     model_id: U-FFTDense
     width: 32
-    frontend: "fftshift; log1p(sum channel power)"
-    doppler_padding: periodic
-    range_padding: constant_zero
+    input: "complex [B,3,130,32]"
+    frontend: "native unnormalized FFT, fftshift, noncoherent sum channel power, log1p"
+    fft_length: 130
+    stem: "Conv2d 1-to-32 kernel=3x3"
+    activation: GELU
+    doppler_padding: periodic_manual
+    range_padding: constant_zero_manual
     residual_blocks: 2
-    output: "[B,130,32]"
+    convolutions_per_residual_block: 2
+    head: "Conv2d 32-to-1 kernel=1x1"
+    expected_trainable_parameters: 37345
+    output: "[B,130,32] raw_logits"
 training:
   device_required: "AISAR RTX 3050 Laptop cuda:0"
   precision: FP32
@@ -72,6 +89,9 @@ training:
   torch_seed: 2026112801
   order_seed: 2026112802
   loss_weights: {h0_background: 0.5, h1_target_positive: 0.25, h1_background: 0.25}
+  loss_target_method: nearest_native_cut
+  loss_valid_cuts_per_cpi: 4160
+  loss_average: per_cpi_then_batch
   extension_previous_updates: [9200, 9600, 10000, 10400, 10800]
   extension_recent_updates: [11200, 11600, 12000, 12400, 12800]
   extension_relative_median_improvement: 0.01

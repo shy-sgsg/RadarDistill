@@ -1,7 +1,7 @@
 # D2-A-R7-U/V 总体实验协议
 
 **实验 ID：** D2-A-R7-UV
-**协议版本：** 1.1，U1正式数据生成前冻结
+**协议版本：** 1.2，U2实现和训练前冻结
 **冻结日期：** 2026-11-28
 **研究总纲：** docs/RESEARCH_CHARTER.md v1.4，只读
 **授权目标 SHA-256：** c50e80085d5b05fe5038ee496b7fb7367d57c2e7e615e7e8b71e49750e90ae65
@@ -43,13 +43,19 @@ Train/Validation 每批 32 对基础场景，同一组同时提供32 H0和32 H1�
 
 ### U-RawDense
 
-实虚拆分输入 [B,6,130,32]。width=32，1×3 输入卷积，时间核长3的残差 TCN，dilation=[1,2,4,8,16,32]，range 方向不卷积。局部时间感受野127。后接可学习 130→130 时间投影到输出 Doppler index，再用1×1 head 输出 [B,130,32] raw logits。禁止时间均值池化；不输入 SNR、目标位置、教师响应；不加参数头。相位不变/频移等变只作实测属性。
+输入为 `[B,6,130,32]`，通道顺序固定为 `[Re(ch0),Re(ch1),Re(ch2),Im(ch0),Im(ch1),Im(ch2)]`。对每个 range cell 独立处理，先将轴视为 `[range, slow_time]` 并用一个 `1×3` 输入卷积作用于 slow-time；等价实现是将 range 展开到 batch 后使用 `Conv1d(6,32,kernel_size=3,padding=1)`。不得在 range 轴混合。其后为 width=32 的六个单卷积残差块，temporal dilation `[1,2,4,8,16,32]`；每块执行 `GELU(x + Conv1d(x,kernel=3,padding=dilation))`，不使用归一化或dropout，边界为对称零填充。输入卷积加六块的名义时间感受野为129个pulse（v1.1中的127未计入输入卷积，现更正）。
+
+TCN 后沿 slow-time 应用一张共享、无偏置的可学习 `130×130` 线性矩阵，将样本位置映射到原生 Doppler index；该矩阵跨特征通道与range共享。不得时间均值池化。最后用 `1×1` feature head 输出 `[B,130,32]` raw logits。仅输入复IQ实虚分量，不输入SNR、目标位置、教师响应或参数头。公共相位/频移响应只作诊断，不作结构假设。
 
 ### U-FFTDense
 
-固定慢时间 FFT 与 fftshift，沿用 R7-T 通道内功率求和，形成 log1p(sum_c |Z|²)；FFT不参与训练。width=32 二维残差 CNN，2个残差块，Doppler 周期 padding、range 常数零 padding，输出 [B,130,32] raw logits。参数数目尽量匹配 RawDense，实际参数量、前端和成本如实报告。logit 是检测分数，不是校准概率。
+输入为复数 `[B,3,130,32]` IQ。沿 slow-time 轴做长度130的未归一化DFT并 `fftshift`，通道功率非相干求和，严格对应R7-T B1的 `sum_c |FFT(X_c)|²`，再计算 `log1p(power)`。FFT不参与训练，前端不做幅度归一化。
 
-连续 H1 真值映射到距离与 PRF 周期 Doppler 最近 native CUT，同距 tie 取低索引。BCEWithLogits 每 CPI 内分别对有效 CUT 求均值，损失固定为 0.5×H0 background + 0.25×H1 target-positive + 0.25×H1 non-target-background。不搜索大量权重，不在看 H1 后改目标标签邻域。
+width=32 CNN：输入 `Conv2d(1,32,3×3)`；两个残差块，每块两层 `Conv2d(32,32,3×3)`，使用GELU并以identity skip连接；末端 `1×1` head 输出 `[B,130,32]` raw logits。所有3×3卷积在Doppler轴周期填充、range轴常数零填充；两轴显式手工填充，不允许range回绕。logit是检测分数，不是校准概率。
+
+按上述固定层数，预期可训练参数量为 U-RawDense 36,165、U-FFTDense 37,345；实现中仍须计算并记录实值参数量、前端和完整成本。比较的是完整系统，差异不能单独归因于架构。
+
+连续 H1 真值映射到最近native CUT；Doppler按PRF周期距离映射，range按线性距离，argmin平手取低索引。学生全图4,160个native CUT均有效。每一损失分项先在各CPI的对应CUT内取均值，再跨CPI平均。BCEWithLogits损失固定为 `0.5×H0_background + 0.25×H1_target_positive + 0.25×H1_non_target_background`；H1每CPI恰有一个正CUT，其余为背景。不搜索权重，也不在查看H1评价后改标签邻域。
 
 ## 5. U3 工程门
 
@@ -85,6 +91,8 @@ H1算法输出为过阈最高分local-peak候选，无候选则null；额外top-
 ## 9. 协议版本记录
 
 v1.0 在任何U1样本生成前完成冻结。工程审阅发现目标速度虽已限定独立 `SeedSequence` 子流，但未固定子流编号，且历史身份扫描与真值清单范围未写成可复现规则。因此在不查看模型或检测结果、且未生成任何U1正式样本时，发布v1.1固定上述子流、扫描范围、真值字段与轻量丢弃杂波配置。研究问题、样本量、分割、模型、训练预算、阈值及成功门均未变化。若身份扫描有碰撞或noise/H1配对不一致，停止U1生成并记录，不自动重选seed。
+
+v1.2 在U1完成、模型未训练时冻结U2实现细节。工程审阅发现Raw-IQ六通道顺序、输入卷积轴、TCN每块卷积数和padding、FFT前端归一化及残差块层数尚未完全写明，且v1.1的时间感受野漏计stem。本修订固定这些细节及对应参数预算，感受野更正为129；不改变假设、样本量、split、训练日程、统计阈值或门控。具体证据、选项和停止条件见 `U2/protocol_amendment.md`。
 
 ## 10. 综合交付与停止
 

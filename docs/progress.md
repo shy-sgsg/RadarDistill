@@ -17,6 +17,14 @@
 - **实际生成：** 51,200 train、5,000 validation和6,144 H1 Development scene完成可重放H1真值元数据生成；每批验证H0=noise、H1=同noise+target及scene ID/SNR一致。H0 CAL/VER只保存H0身份，不在manifest暴露潜在目标真值。未保存完整IQ。
 - **产物与结论：** [`U1/analysis.md`](../experiments/D2-A-R7-UV/U1/analysis.md)、scene manifest、split audit、distribution CSV；U1身份与数据字段门通过。此结果不含训练或性能证据，H-U1/H-U2保持PROPOSED，继续U2/U3；U4仍要求AISAR RTX 3050 `cuda:0`。
 
+
+## 2026-11-28：完成 D2-A-R7-U/V U2 Dense 学生实现
+
+- **协议：** U1后、模型训练前将U2实现细节冻结为总体protocol v1.2，固定Raw-IQ通道顺序、时间轴/卷积层数、padding、FFT定义、loss标签和参数预算；修正此前漏算stem的时间感受野127→129。U1数据仍按子协议v1.1生成，未改变任何样本或阶段门。
+- **实现：** U-RawDense输入`[B,6,130,32]`、36,165参数；U-FFTDense固定R7-T native FFT功率前端、37,345参数。训练入口按seed回放 paired H0/H1并验证共同noise；truth-only BCE三项loss按冻结权重实现。
+- **工程检查：** U1/U2定向测试14项通过，覆盖模型形状/参数、FFT数值与相位、loss值与梯度方向、配对回放及协议版本隔离。详细结构和限制见[`U2/implementation_report.md`](../experiments/D2-A-R7-UV/U2/implementation_report.md)。
+- **边界与下一步：** 未训练模型、未运行U3过拟合门、无检测/参数性能结果。下一步执行U3的物理坐标、梯度、checkpoint和16场景工程学习检查；U4仍必须连接AISAR RTX 3050 `cuda:0`。
+
 ## 2026-11-27：提交 D2-A-R7-T 唯一综合 ChatGPT 审查请求
 
 - 请求固定结果基准提交 `a00ca0ba58bc0a2d2056873e9533fa10f3e65edf` 和该提交中的研究总纲 v1.4，要求审查者先读总纲，再按工程、实验科学性、研究主线和战略调整四层评估。

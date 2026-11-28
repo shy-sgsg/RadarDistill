@@ -8,3 +8,9 @@
 - **证据：** [`U1/analysis.md`](../../experiments/D2-A-R7-UV/U1/analysis.md)、[`scene_manifest.json`](../../experiments/D2-A-R7-UV/U1/scene_manifest.json)、[`split_audit.json`](../../experiments/D2-A-R7-UV/U1/split_audit.json) 和 [`data_distribution.csv`](../../experiments/D2-A-R7-UV/U1/data_distribution.csv)；258,952 个唯一 ID，历史文本 692 文件/445,854,061 bytes，86,679 个种子值与1,562,616个历史 scene ID 均零碰撞。
 - **协议修订：** v1.0 在任何正式样本生成前修订为 v1.1，固定独立速度子流索引、扫描范围、真值字段和丢弃杂波的内存配置；不改样本量、模型、预算、阈值或决策门。依据与停止条件见 [`U1/protocol_amendment.md`](../../experiments/D2-A-R7-UV/U1/protocol_amendment.md)。
 - **当前影响：** 只确认数据身份、truth 元数据和共同噪声生成接口；没有模型/性能证据，因此 H-U1/H-U2 仍为 PROPOSED。下一步按冻结接口实现 Raw-IQ/FFT Dense 与 truth-only loss，再执行 U3。
+
+## U2 执行证据
+
+- **实现：** [`U2/implementation_report.md`](../../experiments/D2-A-R7-UV/U2/implementation_report.md)及`src/radardistill/students/d2a_r7uv.py`、`src/radardistill/training/d2a_r7uv.py`。RawDense/FFTDense分别36,165/37,345可训练参数，结构、输入通道顺序、FFT边界和损失已按v1.2固定。
+- **真值隔离：** 模型只接收IQ或其固定FFT功率；连续range/Doppler真值只生成离散CUT标签并进入loss。没有教师、SNR或Oracle目标位置输入。
+- **验证状态：** U1/U2针对测试14项通过；这是实现证据，不是模型学习结果。继续U3物理、梯度、checkpoint及16场景过拟合门；仍无研究性能结论。

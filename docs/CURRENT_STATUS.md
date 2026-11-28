@@ -2,7 +2,7 @@
 
 **更新日期：** 2026-11-28
 **工作分支：** codex/d2-a-r7-uv
-**当前执行任务：** 用户已授权完整 D2-A-R7-U/V 路线。U0/U1 已完成；U1 建立 258,952 个唯一 scene ID、复扫 692 个历史实验文本文件且零 seed/ID 碰撞，train/validation/H1 Development 真值元数据已回放。当前推进 U2/U3。正式 CUDA 训练是 U4 必须门，当前环境无可用 CUDA，AISAR 连接方式已询问用户；不回退 CPU，也不提前报告训练结果。路线和门槛见 experiments/D2-A-R7-UV/master_protocol.md。
+**当前执行任务：** 用户已授权完整 D2-A-R7-U/V 路线。U0/U1/U2 已完成；U1建立258,952个唯一scene ID并复扫692个历史实验文本文件，seed/ID零碰撞；U2实现RawDense（36,165参数）与FFTDense（37,345参数）及truth-only loss。当前执行U3工程门，尚无模型性能结果。正式 CUDA 训练是 U4 必须门，当前环境无可用 CUDA，AISAR 连接方式已询问用户；不回退 CPU，也不提前报告训练结果。路线和门槛见 experiments/D2-A-R7-UV/master_protocol.md。
 **最新科研结果：** 仍为 R7-T：CA-CFAR 在 L1 pooled cell-Pfa 1e-2/1e-3 分别为 0.0100051/0.000995206；-10 dB Pd=0.992676、Joint=0.820801。fixed-CUT familywise 上界高于 nominal；Pfa_cell=1e-6 仍 NOT_VERIFIED。R7-T 历史结果保持不变。
 **当前资源边界：** AISAR Python 有 PyTorch 2.8.0+cu128，但 torch.cuda.is_available() 为 false，nvidia-smi 无法连接 driver；没有已发现的远端 SSH 或挂载。U4 等待 GPU 连接，独立工作继续。
 

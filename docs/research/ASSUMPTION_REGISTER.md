@@ -70,8 +70,8 @@
 | H-R7T-003 | CA-CFAR 本地归一化能抑制当前 L1 SNR/尺度 nuisance 对 cell-Pfa 的影响 | CUT 与邻域参考能形成尺度归一化统计量 | global threshold 的分层 cell-Pfa 在1e-2/1e-3均接近 nominal，pooled CPI-cluster 区间见 R7-T metrics | fixed-CUT 家族同时 upper 为0.01720/0.004109，高于 nominal；无杂波之外未知 | 异质杂波、参考窗污染、通道误差、1e-6 | 在新复杂条件上按冻结门限与 fixed-CUT 家族规则验证 | SUPPORTED（仅当前 L1） | 2026-11-26 |
 | H-R7T-004 | truth-only 学习式 Dense CUT/候选关联可在相同 cell-Pfa 下改善低 SNR Joint 任务 | CA-CFAR 低SNR Pd高但 target-near/Joint较低，暴露可测的候选关联缺口 | — | 尚未训练或评价学习模型；不能推断网络会改善 | 增益、虚警跨SNR稳定性、多种子与复杂条件 | 新 protocol matched CA-CFAR/FFT、独立H0和truth-only学生比较 | PROPOSED | 2026-11-26 |
 
-| H-U1 | L1无杂波复AWGN中，保留慢时间信息的Raw-IQ Dense TCN可学得有任务价值的Dense CUT检测统计 | 时间感受野与可学习130→130投影保留脉冲信息并映射到物理Doppler CUT | U1身份/分割审计通过并生成训练真值元数据；尚未训练 | 同一新场景/预算下对照B0、B1与FFT学生 | 独立H0 cell/CPI虚警、-10 dB正确关联Pd、参数与Joint护栏 | U阶段truth-only RawDense pilot；按冻结门转V | PROPOSED | 2026-11-28 |
-| H-U2 | 固定FFT物理频率表示在同数据和更新预算下可能比Raw-IQ更易学习有效Dense CUT分数 | 频率坐标提供归纳偏置，但不预设收益 | U1身份/分割审计通过；U2结构已预注册，尚未训练 | 配对比较U-FFTDense−B1及两学生差异，区分固定前端贡献 | H0阈值迁移、分层Pd、参数精度、成本 | truth-only U-FFTDense pilot及同场景传统baseline | PROPOSED | 2026-11-28 |
+| H-U1 | L1无杂波复AWGN中，保留慢时间信息的Raw-IQ Dense TCN可学得有任务价值的Dense CUT检测统计 | 时间感受野与可学习130→130投影保留脉冲信息并映射到物理Doppler CUT | U1身份/分割审计通过；U2模型实现36,165参数，尚未训练 | 同一新场景/预算下对照B0、B1与FFT学生 | 独立H0 cell/CPI虚警、-10 dB正确关联Pd、参数与Joint护栏 | U阶段truth-only RawDense pilot；按冻结门转V | PROPOSED | 2026-11-28 |
+| H-U2 | 固定FFT物理频率表示在同数据和更新预算下可能比Raw-IQ更易学习有效Dense CUT分数 | 频率坐标提供归纳偏置，但不预设收益 | U1身份/分割审计通过；U2 FFTDense实现37,345参数，尚未训练 | 配对比较U-FFTDense−B1及两学生差异，区分固定前端贡献 | H0阈值迁移、分层Pd、参数精度、成本 | truth-only U-FFTDense pilot及同场景传统baseline | PROPOSED | 2026-11-28 |
 | H-V1 | 学习式Dense检测与传统连续参数精估计组合可在参数护栏下改善联合任务 | 若学习器改善候选选择，物理精估计可保留精度 | 尚未检验；U模型无参数头 | 新独立V场景、相同IQ和候选流程 | Pd/关联增益、Range/Doppler RMSE和Joint | 仅当U结果触发V-B或适用分支时运行 | PROPOSED | 2026-11-28 |
 | H-V2 | 学习检测增益可能向L2/L3静止杂波迁移，也可能因背景统计与谱重叠失稳 | L1 AWGN与静止杂波统计不同；可辨识条件限制上限 | 尚未检验 | L2独立H0、L3 separated/near_clutter_edge/partial_overlap；L1阈值迁移与L3重校准分开 | 独立H0虚警、低SNR检测、连续估计、Joint与成本 | 单一V分支的L2/L3受限验证 | PROPOSED | 2026-11-28 |
 

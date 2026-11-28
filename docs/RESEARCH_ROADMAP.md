@@ -5,7 +5,7 @@
 
 ## 当前阶段
 
-**D2-A-R7-U/V 整体路线已由用户授权并进入执行。** U0/U1 已完成：以 R7-T final-review 提交为基点创建隔离分支，核实 R7-S/T 并冻结协议 v1.1；U1 完成 258,952 个新 scene ID 的零碰撞审计及 train/validation/H1 Development 真值元数据回放，无完整 IQ 缓存。当前推进 U2/U3 的两个 truth-only Dense 模型和工程门。U4 必须在 AISAR RTX 3050 Laptop cuda:0 实际训练两个匹配候选；当前容器没有可用 CUDA，且没有已发现的 SSH/挂载接口，已向用户询问连接方式。此资源门不改变研究协议，也不阻塞独立的 U1–U3 实现。
+**D2-A-R7-U/V 整体路线已由用户授权并进入执行。** U0/U1/U2 已完成：R7-S/T继承核查、U1身份/真值数据回放以及两个truth-only Dense模型和损失实现均已完成；协议v1.2固定模型实现。U-RawDense/FFTDense分别有36,165/37,345可训练参数，U3工程门正在执行；U4仍需AISAR RTX 3050 Laptop cuda:0。U4 必须在 AISAR RTX 3050 Laptop cuda:0 实际训练两个匹配候选；当前容器没有可用 CUDA，且没有已发现的 SSH/挂载接口，已向用户询问连接方式。此资源门不改变研究协议，也不阻塞独立的 U1–U3 实现。
 
 **最近完成的科学阶段仍为 D2-A-R7-T。** 其 CA-CFAR 在 L1 的 pooled cell-Pfa 有限工作点已测量，低 SNR Pd 与目标关联/Joint 的差距为可检验问题；raw FFT 全局阈值存在 SNR 分层失配。R7-T 的 G0–G4 PASS、G5 CHARACTERIZED、G6 MEASURED；Pfa_cell=1e-6 仍 NOT_VERIFIED。旧结果和协议保持冻结。
 
