@@ -2,9 +2,8 @@
 
 **更新日期：** 2026-11-29
 **工作分支：** codex/d2-a-r7-uv
-**当前执行任务：** 用户授权的 D2-A-R7-U/V 路线仍在执行。U0–U6、V0、V1和V2已完成。V3首轮独立评价在H0-CAL exact-score memmap写入阶段以exit 135（SIGBUS）退出；最后一条进度为1,300/1,536 batches（41,600/49,152 CPI），没有完成CAL阈值拟合，也未开始H0-VER/H1。原始run manifest和scratch元数据保存在 experiments/D2-A-R7-UV/V3/failed_attempt_01/；不可续用的task-owned部分分数文件已在归档后清理。/tmp为启用usrquota的tmpfs；结合退出信号及后续EDQUOT报错，资源诊断强烈怀疑per-user tmpfs quota耗尽，但未测得quota hard limit。第一次重启调用还曾在CUDA预检/数据生成前被V1 frozen-file hash guard拒绝，见 experiments/D2-A-R7-UV/V3/preflight_rejection_01.json；guard现仅接受implementation amendment 01绑定的精确runner hash。V3将从batch 1按同一身份、checkpoint、protocol和门重放；科学设置没有变化。V2 pilot结果和边界见 experiments/D2-A-R7-UV/V2/analysis.md。
-**U阶段迁移依据：** U-FFTDense−B1在L1 pooled CPI-Pfa 0.01、−10 dB的正确关联Pd差为+0.11377（paired 95% CI [+0.09862,+0.12891]）；pooled H0 exact mixture 95% CI [0.008657,0.010579]覆盖0.01。−10 dB条件H0 CPI-Pfa为0.02609，仍是V3需显式检验的分层稳健性限制。U-RawDense−B0未改善；L1 all-H1参数和Joint护栏通过。Pfa_cell=1e-6仍NOT_VERIFIED。
-**当前资源边界：** U4/U5均在AISAR RTX 3050 Laptop cuda:0完成；U5确定性CUDA运行设置为 CUBLAS_WORKSPACE_CONFIG=:4096:8。U4/U5峰值资源与运行边界见 experiments/D2-A-R7-UV/U4/ 和 U5/runtime.json。V2最多新增一个候选和一个匹配学习控制，各一个seed、12,800 updates、有效batch64；不管理或终止其他GPU进程。
+**当前执行任务：** 用户授权的 D2-A-R7-U/V 路线 U0–U6、V0–V4 与综合报告均已完成；唯一最终 ChatGPT 审查请求按 protocol 在单独提交中绑定本结果提交 SHA。U-FFTDense 在 L1 pooled CPI-Pfa 0.01、−10 dB 相对 B1 的正确关联 Pd 差为 +0.11377（paired 95% CI [+0.09862,+0.12891]），但 V3 独立 L3 migration gate 未过：主端点差 +0.000326（CI [0,0.000814]），Range RMSE ratio 上界 1.10866 超过 1.10。V-DPCA-Dense 在 L3 的次级关联检测比较有显著增益，但 −10 dB Joint 仅 0.00016，partial-overlap 关联 Pd 为 0；不提升为完整合格检测器。第一次 V3 H0-CAL memmap SIGBUS 与资源/quota 诊断、第一次 hash guard 拒绝均保留原记录；amendment 01 只把 scratch 移至 ext4，按同一身份、checkpoint、protocol 和 gate 从 batch 1 重放。实际结果与边界见 [`V3/analysis.md`](../experiments/D2-A-R7-UV/V3/analysis.md) 和[综合报告](stage_reviews/D2-A-R7-UV_COMPREHENSIVE_REVIEW.md)。
+**训练与资源边界：** U 两臂在 AISAR RTX 3050 Laptop `cuda:0` 各完成 12,800 updates；V 两臂各完成 12,800 匹配更新，V3 独立评价完成 H0-CAL/H0-VER/H1-DEV，峰值 CUDA allocated/reserved 为 75,174,912/100,663,296 bytes。U/V 详细训练、split 和 stage-specific runtime 见各自 `training_summary.json`、`runtime.json` 与 V4 表 D。没有新增训练、KD、final blind、真实回波或 `Pfa_cell=1e-6` 资格实验。
 
 **R6-I阶段结果：** R6-I单斜率可观测尺度校正未通过P7准入：C3 pooled Pfa只下降`0.00905`（未达到0.01门），overall Pd差`−0.01921`（95% CI `[-0.02230,-0.01611]`，未通过非劣门），C3六格familywise虚警仍失败。校正使C3 pooled Pfa从`0.09985`降至`0.09080`，但SNR=10 dB三格Pfa升至`0.1742–0.1836`；因此总体改善掩盖逐格失稳。重算的13个指标组与保存值完全一致。详见[R6-I分析](../experiments/D2-A-R6/R6-I/analysis.md)与[阶段报告](stage_reviews/D2-A-R6I_review.md)。
 **R6-H背景结果：** 三臂均在seed808下完成25,600次FP32 CUDA更新及独立开发评价。CNN-SSM相对CE-TCN的C2+C3 joint差为`+0.03016`（97.5%配对CI `[+0.02214,+0.03798]`），通过主端点，但Range RMSE比为`1.070`（区间上界`1.165`），未过1.05保护；三臂均未通过C3六格familywise Pfa门，CNN-SSM在最难C3 partial-overlap/SNR0格Pfa点值为`0.1048`。详见[R6-H分析](../experiments/D2-A-R6/R6-H/analysis.md)和[阶段报告](stage_reviews/D2-A-R6H_review.md)。
@@ -14,13 +13,13 @@
 **R6-G训练与评价：** 三臂均在RTX 3050 Laptop `cuda:0`完成冻结的51,200 updates，FP32、有效batch64、microbatch4，无OOM。最佳验证checkpoint分别为43,200、43,200、46,400；训练曲线未证明51,200步之外的收敛极限。独立评价的H0 calibration/verification各120,000、H1 development 6,144，指标记录与配对预测已完成。owner-scoped清理移除14,641,188,309 bytes（13.636 GiB）的R6-G训练IQ与辅助响应缓存；整个项目目录现约1.3 GB（1.26 GiB），低于20 GiB。训练记录、checkpoint、scene manifest、预测、指标和分析保留；未触碰用户未跟踪源码包或其他阶段数据。
 **R6-H训练与评价：** G0/G1均通过。三臂使用51,200对训练场景、5,000对验证场景、有效batch64、microbatch4，每臂25,600 updates；各presence暴露819,200次、训练集平均重访16次。训练在AISAR环境RTX 3050 Laptop `cuda:0`顺序完成；训练耗时15.93/9.25/17.46小时。独立H0校准/验证各120,000、H1开发6,144。owner清理删除可重建缓存11,233,318,401 bytes（约10.46 GiB）；工作区实测约1,359,208,153 bytes（1.27 GiB）。训练记录、曲线、checkpoint、scene manifest、指标与分析保留，清理明细见[`cleanup.json`](../experiments/D2-A-R6/R6-H/cleanup.json)。
 **R6-I执行记录：** 固定seed808检查点和四个独立split按AISAR RTX 3050 Laptop `cuda:0` FP32推理；60,000 H0拟合、60,000 H0阈值校准、120,000 H0验证、6,144 H1开发，未训练、未生成final blind。预测文件完整，恢复指标时未重生成数据。汇总字段与分析字段问题已修复，12项定向测试通过；从缓存复算与保存的13组指标逐项完全一致。恢复细节见[`runtime_recovery.json`](../experiments/D2-A-R6/R6-I/runtime_recovery.json)。
-**当前与下一步：** D2-A-R7-T 的 G0–G4 通过、G5 有限工作点已刻画、G6 H1 任务已测量。下一项建议是制定独立的 truth-only 学习式 Dense CUT/候选关联 protocol，并匹配 CA-CFAR、FFT 的同 cell-Pfa 参考；本任务没有训练、蒸馏、final blind 或 1e-6 资格运行。
+**当前与下一步：** D2-A-R7-U/V 结果包已完成，冻结 V3 UFFT migration gate 失败并停止当前迁移候选。唯一建议的后续研究工作是先为 B1、B3 或其他候选输出做独立教师正确性/知识价值审计；只有任务、分层虚警和连续参数保护通过后，再另行讨论 matched truth-only、teacher-knowledge 与 truth-assisted 对照。该建议尚未形成新协议或授权；`Pfa_cell=1e-6`、final blind、真实回波及完整系统时延仍NOT_VERIFIED/NOT_RUN。
 
 **R5-D 预备：** 已准备 teacher/student 分层错误矩阵与 Doppler 响应评价及组件干预输入构造器；这些仍是诊断工具，没有开展同场景匹配模型机制比较。R5-C教学结果不构成开展教师可靠性/时机搜索的依据。
 
 ## 当前结论
 
-RadarDistill 的长期目标仍是通过物理模型和渐进式知识迁移实现可靠 GMTI 检测与参数估计，并在满足任务质量后评估完整链效率。D2-A-R7-T 建立了有限 L1 cell-level 测量链；当前唯一新研究建议是检验 truth-only 学生能否在固定 cell-Pfa 下改善候选关联和 Joint 任务。
+RadarDistill 的长期目标仍是通过物理模型和渐进式知识迁移实现可靠 GMTI 检测与参数估计，并在满足任务质量后评估完整链效率。D2-A-R7-U/V 完成了 L1 Dense CUT 学生训练、L2/L3 静止杂波独立评估和受限物理–学习协同对照。证据支持保留任务级混合路线，但当前 UFFT clutter migration 未过门，DPCA-Dense 的低 SNR Joint 与部分重叠场景仍是瓶颈。下一阶段优先建议为教师输出可靠度与知识价值审计；不得将此建议写作已开展的蒸馏结果。
 
 ### D2-A-R6-H 复数 SSM 与 CNN-SSM 架构筛选
 

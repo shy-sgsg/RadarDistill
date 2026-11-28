@@ -60,3 +60,18 @@
 - **实现证据：** protocol/config、模型与runner及直接依赖均冻结哈希；训练候选、source physics parity、matched initialization、H0/H1独立split、CAL-only阈值与V3迁移/参数/Joint门已绑定。AISAR RTX 3050 Laptop `cuda:0` no-data preflight通过，实际GPU forward输出shape正确且matched initialization parity成立。首次runner bookkeeping failure在无数据时被发现、修复并保留；完整报告与preflight evidence见[`V1/implementation_report.md`](../../experiments/D2-A-R7-UV/V1/implementation_report.md)。
 - **成功/失败含义：** V1只表示身份和协议工程门通过，不是性能结果。未来V3通过仅支持本冻结方法、数据和条件下的迁移；未通过则停止当前V-A，不否定所有物理学习架构，也不追加第二机制。
 - **决策影响/替代方案/停止条件：** 保留B0/B1和独立校准的B3参考，执行V2两臂匹配pilot，再按V1执行V3一次；不重开V-B/C/D，不改变U5阈值或保护门。CUDA、pair、身份、parity、checkpoint SHA或count错误时停止正式评分，留存故障证据。
+
+## V3 独立 L2/L3 gate 与停止决定
+
+- **目标与预注册问题：** 用新scene IDs、独立 H0-CAL/H0-VER/H1-DEV 判断 L1 U-FFTDense 迁移至 L3 static clutter，并报告匹配 V-DPCA/V-FFT mechanism 对照。沿用 V1 protocol 的 L3 recalibrated CPI-Pfa 0.01 primary gate、paired H1 scene bootstrap、all-H1 参数 ratio 与 0/+10 dB Joint 保护；不改变门槛。
+- **工程证据：** V3 attempt 01 在 `/tmp` exact-score memmap 写入时 SIGBUS 中断，原始 owner metadata 保存且未形成阈值/VER/H1结果；存储 amendment 01 改用 ext4 scratch 后按相同身份/checkpoint/protocol 从 CAL batch 1 重放。summary validation 记录 H0-CAL 49,152、H0-VER 49,152、H1-DEV 18,432；B0/B3 map parity、B0/B1基线和样本计数通过。IQ未持久化，scratch owner-scoped清理。
+- **主要证据与门：** UFFT−B1在L3 recalibrated −10 dB correct-associated Pd差`+0.000326`（95% CI `[0,+0.000814]`），低于`+0.02`且CI下界未大于0；all-H1 Range RMSE ratio `1.09740`（95% CI上界`1.10866`）超过1.10。H0 exact pooled interval包含0.01、Doppler ratio保护通过、其他SNR Joint保护点差为0，但不补偿主端点与range guard失败。按冻结规则 V3 migration gate **FAIL**，停止当前UFFT→clutter路线。
+- **次级机制证据/替代解释：** V-DPCA-Dense相对B3和同预算V-FFT Dense的正确关联Pd有正paired差；−10 dB宏平均 association为0.07145而Joint仅0.000163，partial-overlap association为0，separated场景贡献主要优势。该次级比较无独立promotion cutoff，报告为部分机制证据，不改写为通过未定义的总体gate。
+- **决策影响与停止：** 保留 V-DPCA 的有限检测增益与低SNR参数/Joint失败；不追加 V-A 模型、seed、阈值、KD或blind，不改变总纲。完整层级数据和解读见[`V3/analysis.md`](../../experiments/D2-A-R7-UV/V3/analysis.md)。
+
+## V4 综合报告与整条路线收尾
+
+- **目标：** 合并 U/V 的实际训练、H0/H1、连续参数、配对区间和成本证据，形成可审查的五张表、15幅真实数据图和十章综合科研报告。
+- **结果与可复核性：** [`V4/summary_validation.json`](../../experiments/D2-A-R7-UV/V4/summary_validation.json)状态passed，表A/B/C/D/E分别22/522/522/10/4行；V3 scene表110,592行。表C按all-H1/detected/near/associated/Joint区分分母，所有图都有明确阈值/工作负载/示例选择边界。正式报告见[`D2-A-R7-UV综合报告`](../../docs/stage_reviews/D2-A-R7-UV_COMPREHENSIVE_REVIEW.md)。
+- **研究决策：** 内部建议REFINE总体路线；R7-U/V结果不证明蒸馏收益。下一建议工作为pre-KD teacher-output correctness/knowledge-value audit，须另行授权与冻结协议；报告明确不存在外部审查裁决、final blind、真实回波或`Pfa_cell=10⁻⁶`结论。
+- **停止条件与范围：** 完成结果提交、再生成唯一最终ChatGPT请求并单独提交到用户授权分支。除该请求封装外，本路线不启动新的训练/实验；保持`docs/RESEARCH_CHARTER.md` v1.4不变，保留失败尝试与历史负结果。

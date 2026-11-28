@@ -1,3 +1,10 @@
+## 2026-11-29：完成 D2-A-R7-U/V V3 独立评价与 V4 综合归档
+
+- **冻结门与结果：** V3 按 V1.0 的新身份、CAL/VER/H1 分割、checkpoint、阈值规则和统计门完成 L2/L3 评价。U-FFTDense−B1 在 L3 recalibrated CPI-Pfa 0.01、−10 dB correct-associated Pd 差 `+0.000326`（paired 95% CI `[0,+0.000814]`），未过 `+0.02` 主门；all-H1 Range RMSE ratio `1.09740`，CI上界`1.10866`超1.10保护。pooled H0 exact区间覆盖0.01不改变迁移失败结论。
+- **次级机制证据：** V-DPCA-Dense−B3 association差在−10/0/+10 dB为`+0.07096/+0.57259/+0.93587`，但对应Joint差为`+0.00016/+0.02620/+0.22770`；−10 dB增益主要来自separated，partial-overlap正确关联Pd为0。次级比较无独立promotion cutoff，不当作未定义gate“通过”。停止当前UFFT→clutter迁移候选和本协议V-A路线；不追加训练/seed、蒸馏、blind或阈值调整。
+- **技术失败保留：** 首轮V3 H0-CAL memmap SIGBUS、强烈但未直接量得的tmpfs quota/resource原因、V1 hash guard的无数据preflight拒绝、amendment 01及从batch1重放均保留。amendment只变更scratch位置，未改变科学合同。
+- **最终证据与建议：** V4表A/B/C/D/E共22/522/522/10/4行，15幅图，汇总核验passed；V3 scene table 110,592行。综合报告见[`D2-A-R7-UV_COMPREHENSIVE_REVIEW.md`](stage_reviews/D2-A-R7-UV_COMPREHENSIVE_REVIEW.md)。总纲v1.4保持只读。内部建议REFINE；下一建议优先任务为pre-KD教师输出正确性/知识价值审计，属于待授权路线，不是本轮已执行实验。只在结果包提交后生成并单独提交唯一ChatGPT综合审查请求。
+
 ## 2026-11-28：完成 D2-A-R7-U/V V2 pilot，按冻结协议进入V3
 
 - **证据：** V2匹配FFT/DPCA读出各完成12,800次CUDA更新；H0-CAL/H0-VER各36,864 CPI和H1-DEV 4,608 CPI完成。L3重校准CPI-Pfa 0.01工作点的全部H0 exact mixture 95%区间覆盖0.01。V-DPCA在L3正确关联Pd上相对B3及V-FFT有正的paired pilot差，但低SNR Joint近零，all-H1 Doppler RMSE仍约266Hz；U-FFTDense相对B1在−10dB V2差为+0.0013（95% CI `[0,+0.0033]`），range RMSE ratio上界1.1215。明细见[`V2/analysis.md`](../experiments/D2-A-R7-UV/V2/analysis.md)。

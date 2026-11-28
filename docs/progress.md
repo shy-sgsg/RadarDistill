@@ -1,5 +1,12 @@
 # 研究进度
 
+## 2026-11-29：完成 D2-A-R7-U/V 全路线与综合结果包
+
+- **完整性：** U0–U6、V0–V4均完成。U4 Raw-IQ/FFT Dense两臂各完成12,800次truth-only FP32 CUDA更新；V2 matched V-FFT/V-DPCA两臂各完成12,800次；独立U5、V2和V3 H0/H1评价均留有实际运行结果。未进行KD、final blind、真实回波、L4+或`Pfa_cell=1e-6`资格实验。
+- **V3 gate：** 第一轮H0-CAL exact memmap以SIGBUS停止，原始失败/资源诊断与无数据hash guard拒绝均归档。V3 amendment 01仅改用ext4 score scratch，保持冻结身份、checkpoint、protocol、门和样本，从batch1重放。H0-CAL/H0-VER各49,152 CPI、H1-DEV18,432 CPI全部完成，B0/B3 parity、split/sample validation通过。UFFT−B1在L3 recalibrated CPI-Pfa0.01、−10dB正确关联Pd差`+0.000326`（95%CI `[0,+0.000814]`），主门失败；all-H1 Range RMSE ratio`1.09740`、区间上界`1.10866`超1.10，故冻结migration gate **FAIL**。
+- **DPCA结果：** V-DPCA Dense−B3 association差−10/0/+10dB为`+0.07096/+0.57259/+0.93587`，低SNR Joint差仅`+0.000163`；低SNR优势来自separated，partial-overlap无正确关联。保留次级机制证据，不宣称全任务通过，也不追加该V-A候选搜索。
+- **综合产物：** 五表A/B/C/D/E为22/522/522/10/4行，15幅真实数据图；V4 summary validation passed。V3分析、十章正式综合报告、CURRENT_STATUS/ROADMAP/ASSUMPTION_REGISTER/decisions/task alignment/registry均已更新。内部建议REFINE，下一建议是待授权的pre-KD教师输出质量审计；总纲v1.4未改。结果提交后生成唯一最终ChatGPT review request，单独提交并按用户授权推送分支。
+
 ## 2026-11-28：启动 D2-A-R7-U/V 完整授权路线并完成 U0
 
 - **授权与隔离：** 已读取授权目标文件（SHA-256 c50e80085d5b05fe5038ee496b7fb7367d57c2e7e615e7e8b71e49750e90ae65），在 R7-T final-review 提交 6942b3d5eefcd73cce496ca831f4bf19d1f90ac2 上创建隔离分支 codex/d2-a-r7-uv。原 main 的已跟踪修改及未跟踪用户数据未触碰。

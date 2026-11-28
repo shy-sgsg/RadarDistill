@@ -1,0 +1,166 @@
+{
+  "data_identities": {
+    "U": "d3b58bfa20176d016a43842b633eaa04c695e2bb093141f1e17ea14386f7b823",
+    "V": "3080c324ac5153e0c2bc452a23a59172eac72bb912564b4cb0ea816e788a2725"
+  },
+  "experiment_id": "D2-A-R7-UV",
+  "figures": [
+    "figure_01_overall_pipeline.png",
+    "figure_02_raw_iq_dense_architecture.png",
+    "figure_03_fft_dense_architecture.png",
+    "figure_04_dense_cut_grid.png",
+    "figure_05_h0_cal_ver.png",
+    "figure_06_pd_by_snr.png",
+    "figure_07_range_rmse_by_snr.png",
+    "figure_08_doppler_rmse_by_snr.png",
+    "figure_09_joint_success_by_snr.png",
+    "figure_10_h0_false_candidate_distribution.png",
+    "figure_11_l1_rd_detection_examples.png",
+    "figure_12_l3_clutter_examples.png",
+    "figure_13_v3_paired_comparisons.png",
+    "figure_14_cost_vs_detection.png",
+    "figure_15_evidence_route.png"
+  ],
+  "l3_examples": [
+    {
+      "label": "separated, \u221210 dB: DPCA hit; B3 comparison",
+      "scene_id": "d2a-scene-202611354010000-0",
+      "selection": "first registered DPCA correct-associated scene in the saved first batch; prefer B3 miss"
+    },
+    {
+      "label": "separated, \u221210 dB: typical DPCA miss",
+      "scene_id": "d2a-scene-202611354010000-13",
+      "selection": "miss nearest median DPCA top-score within saved first batch"
+    },
+    {
+      "label": "partial overlap, \u221210 dB: DPCA miss",
+      "scene_id": "d2a-scene-202611354397456-0",
+      "selection": "miss nearest median continuous-error magnitude in saved first batch"
+    }
+  ],
+  "no_iq_persisted": true,
+  "protocol_versions": {
+    "U": "master v1.6; U5 amendments",
+    "V": "V1.0; V3 implementation amendment 01"
+  },
+  "registered_table_rows": {
+    "A": 22,
+    "B": 522,
+    "C": 522,
+    "D": 10,
+    "E": 4
+  },
+  "source_sha256": {
+    "experiments/D2-A-R7-UV/U5/h1_scene_results.csv": "bc4060e44b4ecf016a2c94ebb296106aaab90e0b039684a0150b15bc1612ad31",
+    "experiments/D2-A-R7-UV/U6/continuous_parameter_capability.csv": "9c2d0fbf9fad6f99463a10ccfc0ad3173819453336cbd208aab23b2bfa10c50d",
+    "experiments/D2-A-R7-UV/U6/detection_capability.csv": "04886a47e117d1bc751485b5ec9e608f27e8da0245b0eda27bb14a870acec1c2",
+    "experiments/D2-A-R7-UV/U6/h0_false_alarm_capability.csv": "61ef7c2fe0cf164ac8bdd5311b28d26452de88f16348fc078e81dca20b9fa719",
+    "experiments/D2-A-R7-UV/U6/inference_cost.csv": "5f7985f547c3d409e3d085e8211624de3bfb26eba6dca9e2276b359f60babde8",
+    "experiments/D2-A-R7-UV/U6/model_training_information.csv": "33dd28c3ced61e61d9a516f42a5778d1706f4cd17314735ae16e889f1212ca99",
+    "experiments/D2-A-R7-UV/V3/evaluation_run.json": "997ffe480ebda752de29b368dc7bd3476442998ad373221e78649995f1b736a8",
+    "experiments/D2-A-R7-UV/V3/h0_verification.json": "838882d13c2294514c3515ca06a97f038b154fceb5904673c9dc9b08da5c523b",
+    "experiments/D2-A-R7-UV/V3/h1_development_metrics.json": "e14680b5e3cd9dfa3448736939a5ecfb542f4057b32c8930f70a40507e689be3",
+    "experiments/D2-A-R7-UV/V3/h1_scene_results.csv": "2f62d21ae789e93a8ce309ccda265b701b00c118101e201249cc8bc5aa164701",
+    "experiments/D2-A-R7-UV/V3/summary_validation.json": "e4d56283d9891c09fd3223e46b86aeccfc5d3db7fb888550dd3c77dd1f9af549",
+    "experiments/D2-A-R7-UV/V3/thresholds.json": "4e7f939b5d06ed7c6ed9ae203e1c238930bf1c328df114582e821c2e2f081930"
+  },
+  "stage": "V4",
+  "status": "passed",
+  "table_sha256": {
+    "figure_manifest.csv": "c70b7eb7b3271ff38c9b797ebd2e5a467de4d744980d6ee160c079bec5511d00",
+    "table_A_method_training_and_key_metrics.csv": "2d2b45ce876e2c8b0ce2c0406b9fe15b1224e80cf32c10c894ccf021336a5ffe",
+    "table_B_detection_by_method_workpoint_snr_scenario.csv": "9ab392baa8f4d93cd7040c6ffcd3deece7cdb5aad5e7080f3228230c19b446d1",
+    "table_C_continuous_parameter_errors_by_subset.csv": "821d3712c702805417d3703198d9213588836ed8b5233bc13e71c9176faa7fc9",
+    "table_D_training_and_full_chain_costs.csv": "56a4e554532bf6c22da32a03985e0911bb909ad29f9f2b79f234dfa181b5cbcc",
+    "table_E_hypothesis_evidence_matrix.csv": "4a4b47150c21e96659fb30e5859a045dbdca74f3ecac3bc11b2c3a5f2c2eb6bf"
+  },
+  "u5_code_git_sha": "766f76ce565daf38dcc6780c7b40ba52f705a7dd",
+  "u6_all_and_detected_parameter_rmse_crosschecked": true,
+  "u6_selected_candidate_matches_top_score_detected_rows": true,
+  "v3_detection_rows_crosschecked": 486,
+  "v3_frozen_migration_gate": {
+    "gates": {
+      "all_h1_parameter_rmse_ratio": {
+        "passed": false,
+        "ratios": {
+          "doppler": {
+            "ci95": [
+              0.9871661428477628,
+              0.997517506609885
+            ],
+            "point_ratio": 0.9921185149410054,
+            "upper_limit": 1.1
+          },
+          "range": {
+            "ci95": [
+              1.0859642365278617,
+              1.1086585873523813
+            ],
+            "point_ratio": 1.0974007624496462,
+            "upper_limit": 1.1
+          }
+        }
+      },
+      "joint_protection": {
+        "by_snr_db": {
+          "0": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "lower_limit": -0.02,
+            "passed": true,
+            "point_difference": 0.0
+          },
+          "10": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "lower_limit": -0.02,
+            "passed": true,
+            "point_difference": 0.0
+          }
+        },
+        "passed": true
+      },
+      "pooled_l3_h0_cpi_pfa_exact_interval_contains_0.01": {
+        "intervals": {
+          "B1": [
+            0.005160982172199632,
+            0.013453181333680557
+          ],
+          "U-FFTDense": [
+            0.006728566119360729,
+            0.013585070265238343
+          ]
+        },
+        "passed": true,
+        "passed_by_method": {
+          "B1": true,
+          "U-FFTDense": true
+        }
+      },
+      "primary_correct_associated_pd_minus_b1_at_minus10": {
+        "ci95": [
+          0.0,
+          0.0008138020833333334
+        ],
+        "minimum_point_difference": 0.02,
+        "mode": "L3_RECALIBRATED",
+        "passed": false,
+        "point_difference": 0.0003255208333333333,
+        "workpoint": "cpi_pfa_0.01"
+      }
+    },
+    "interpretation": "V3 did not pass the frozen UFFT-to-L3 migration gate; preserve the registered result and stop this route.",
+    "no_threshold_or_checkpoint_adjustment": true,
+    "passed": false,
+    "protocol_version": "1.0",
+    "status": "FAIL"
+  },
+  "v3_parameter_rows_crosschecked": 486,
+  "v3_run_git_commit": "3cadd427a1b991efe8a2c8a57cd6d2275b8ca83b",
+  "v3_scene_rows": 110592,
+  "v3_selected_candidate_matches_top_score_asserted_by_runner": true
+}

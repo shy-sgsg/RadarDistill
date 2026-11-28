@@ -1,0 +1,130 @@
+{
+  "checkpoint_sha256": {
+    "U-FFTDense": "98c34e6664fcd1b8cac60b6b648d65c76c06d80a30857b8627a4a094ffd422c9",
+    "V-DPCA-Dense": "84cadeea401173d6f316aebbbc2daf65292a2658e4bf973550a3a5756ba2743f",
+    "V-FFT-Dense": "97fb26c8e6a328204c042b78e620265d7e3c9f38cc9dcf2fb696a5e5a4e2ff0c"
+  },
+  "completed_stages": [
+    "H0-CAL threshold fit",
+    "H0-VER verification",
+    "H1-DEV evaluation"
+  ],
+  "cuda_peak_allocated_bytes": 75174912,
+  "cuda_peak_reserved_bytes": 100663296,
+  "device": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "compute_capability": [
+      8,
+      6
+    ],
+    "cuda_free_memory_bytes_before_probe": 2483355648,
+    "cuda_total_memory_bytes": 3942383616,
+    "device": "cuda:0",
+    "device_total_memory_bytes": 3942383616,
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "nvidia_smi": "NVIDIA GeForce RTX 3050 Laptop GPU, 580.178.04, 4096, 1404, 19",
+    "torch_cuda_build": "12.8",
+    "torch_version": "2.8.0+cu128"
+  },
+  "experiment_id": "D2-A-R7-UV",
+  "finished_at_local": "2026-11-29T00:37:51+0800",
+  "git_commit": "3cadd427a1b991efe8a2c8a57cd6d2275b8ca83b",
+  "h0_verification_sha256": "838882d13c2294514c3515ca06a97f038b154fceb5904673c9dc9b08da5c523b",
+  "h1_development_metrics_sha256": "e14680b5e3cd9dfa3448736939a5ecfb542f4057b32c8930f70a40507e689be3",
+  "identity_manifest_sha256": "3080c324ac5153e0c2bc452a23a59172eac72bb912564b4cb0ea816e788a2725",
+  "implementation_amendment": {
+    "path": "experiments/D2-A-R7-UV/V3/implementation_amendment_01.json",
+    "sha256": "4ac4fd1793de0c7593e1445b00cc8b8831a7cb47d788c8ec20dbd54360cdbc92"
+  },
+  "implementation_manifest_sha256": "6511f150722c2c4543a70836bac98ac0c63a1dab60e3ff532c270a9a35d0a647",
+  "iq_persisted": false,
+  "migration_gate": {
+    "gates": {
+      "all_h1_parameter_rmse_ratio": {
+        "passed": false,
+        "ratios": {
+          "doppler": {
+            "ci95": [
+              0.9871661428477628,
+              0.997517506609885
+            ],
+            "point_ratio": 0.9921185149410054,
+            "upper_limit": 1.1
+          },
+          "range": {
+            "ci95": [
+              1.0859642365278617,
+              1.1086585873523813
+            ],
+            "point_ratio": 1.0974007624496462,
+            "upper_limit": 1.1
+          }
+        }
+      },
+      "joint_protection": {
+        "by_snr_db": {
+          "0": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "lower_limit": -0.02,
+            "passed": true,
+            "point_difference": 0.0
+          },
+          "10": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "lower_limit": -0.02,
+            "passed": true,
+            "point_difference": 0.0
+          }
+        },
+        "passed": true
+      },
+      "pooled_l3_h0_cpi_pfa_exact_interval_contains_0.01": {
+        "intervals": {
+          "B1": [
+            0.005160982172199632,
+            0.013453181333680557
+          ],
+          "U-FFTDense": [
+            0.006728566119360729,
+            0.013585070265238343
+          ]
+        },
+        "passed": true,
+        "passed_by_method": {
+          "B1": true,
+          "U-FFTDense": true
+        }
+      },
+      "primary_correct_associated_pd_minus_b1_at_minus10": {
+        "ci95": [
+          0.0,
+          0.0008138020833333334
+        ],
+        "minimum_point_difference": 0.02,
+        "mode": "L3_RECALIBRATED",
+        "passed": false,
+        "point_difference": 0.0003255208333333333,
+        "workpoint": "cpi_pfa_0.01"
+      }
+    },
+    "interpretation": "V3 did not pass the frozen UFFT-to-L3 migration gate; preserve the registered result and stop this route.",
+    "no_threshold_or_checkpoint_adjustment": true,
+    "passed": false,
+    "protocol_version": "1.0",
+    "status": "FAIL"
+  },
+  "protocol_version": "1.0",
+  "score_scratch_root": "/home/shy/.codex/worktrees/35b3/RadarDistill/experiments/D2-A-R7-UV/V3/runtime_scratch",
+  "stage": "V3_EVALUATION",
+  "started_at_local": "2026-11-29T00:12:04+0800",
+  "status": "complete",
+  "thresholds_sha256": "4e7f939b5d06ed7c6ed9ae203e1c238930bf1c328df114582e821c2e2f081930",
+  "v2_training_run_sha256": "073e304bfdf068f529fde62006310ed8052361d7fc923dbb2fe24b321be207cb",
+  "wall_seconds": 1547.0371468350058
+}

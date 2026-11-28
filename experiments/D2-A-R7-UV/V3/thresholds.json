@@ -1,0 +1,910 @@
+{
+  "calibration": {
+    "fitted_on_split": "H0-CAL only",
+    "frontend_parity_gate": {
+      "B0_feature_map_exact_parity": true,
+      "B3_feature_map_exact_parity": true,
+      "R7T_B0_B1_maps_generated": true,
+      "cfar_valid_cuts": 3120,
+      "fft_valid_cuts": 4160,
+      "scene_count_checked": 1,
+      "status": "PASS"
+    },
+    "generator_seconds": 363.03289624510217,
+    "iq_persisted": false,
+    "method_valid_cut_counts": {
+      "B0": 4160,
+      "B1": 3120,
+      "B3": 4160,
+      "U-FFTDense": 4160,
+      "V-DPCA-Dense": 4160,
+      "V-FFT-Dense": 4160
+    },
+    "sample_count_by_level": {
+      "L2": 12288,
+      "L3": 36864
+    },
+    "sample_count_by_stratum": {
+      "L2|snr=-10": 4096,
+      "L2|snr=0": 4096,
+      "L2|snr=10": 4096,
+      "L3|near_clutter_edge|snr=-10": 4096,
+      "L3|near_clutter_edge|snr=0": 4096,
+      "L3|near_clutter_edge|snr=10": 4096,
+      "L3|partial_overlap|snr=-10": 4096,
+      "L3|partial_overlap|snr=0": 4096,
+      "L3|partial_overlap|snr=10": 4096,
+      "L3|separated|snr=-10": 4096,
+      "L3|separated|snr=0": 4096,
+      "L3|separated|snr=10": 4096
+    },
+    "score_scratch_bytes": 6952058880,
+    "score_scratch_removed": true,
+    "score_seconds": {
+      "B0": 6.266133787576109,
+      "B1": 39.099285774165764,
+      "B3": 6.3642583440523595,
+      "U-FFTDense": 40.678530401870375,
+      "V-DPCA-Dense": 45.99763423859258,
+      "V-FFT-Dense": 47.15388954791706
+    },
+    "stage": "V3",
+    "thresholds_by_level": {
+      "L2": {
+        "B0": {
+          "cell_pfa_1e-2": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 51118080,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 50606899,
+            "target_pfa_cell": 0.01,
+            "threshold": 1887584.151102701,
+            "valid_cuts_per_cpi": 4160
+          },
+          "cell_pfa_1e-3": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 51118080,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 51066961,
+            "target_pfa_cell": 0.001,
+            "threshold": 39717855.46236126,
+            "valid_cuts_per_cpi": 4160
+          },
+          "cpi_pfa_0.01": {
+            "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+            "calibration_statistic_count": 12288,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 12165,
+            "target_pfa_cpi": 0.01,
+            "threshold": 643848423.0124006,
+            "valid_cuts_per_cpi": 4160
+          }
+        },
+        "B1": {
+          "cell_pfa_1e-2": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 38338560,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 37955174,
+            "target_pfa_cell": 0.01,
+            "threshold": 5.645790400174097,
+            "valid_cuts_per_cpi": 3120
+          },
+          "cell_pfa_1e-3": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 38338560,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 38300221,
+            "target_pfa_cell": 0.001,
+            "threshold": 64.07429173257401,
+            "valid_cuts_per_cpi": 3120
+          },
+          "cpi_pfa_0.01": {
+            "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+            "calibration_statistic_count": 12288,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 12165,
+            "target_pfa_cpi": 0.01,
+            "threshold": 1208.0198198413982,
+            "valid_cuts_per_cpi": 3120
+          }
+        },
+        "B3": {
+          "cell_pfa_1e-2": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 51118080,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 50606899,
+            "target_pfa_cell": 0.01,
+            "threshold": 46964.833078240525,
+            "valid_cuts_per_cpi": 4160
+          },
+          "cell_pfa_1e-3": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 51118080,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 51066961,
+            "target_pfa_cell": 0.001,
+            "threshold": 132726.20485078223,
+            "valid_cuts_per_cpi": 4160
+          },
+          "cpi_pfa_0.01": {
+            "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+            "calibration_statistic_count": 12288,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 12165,
+            "target_pfa_cpi": 0.01,
+            "threshold": 374513.0283022239,
+            "valid_cuts_per_cpi": 4160
+          }
+        },
+        "U-FFTDense": {
+          "cell_pfa_1e-2": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 51118080,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 50606899,
+            "target_pfa_cell": 0.01,
+            "threshold": 5.113564491271973,
+            "valid_cuts_per_cpi": 4160
+          },
+          "cell_pfa_1e-3": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 51118080,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 51066961,
+            "target_pfa_cell": 0.001,
+            "threshold": 13.46557903289795,
+            "valid_cuts_per_cpi": 4160
+          },
+          "cpi_pfa_0.01": {
+            "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+            "calibration_statistic_count": 12288,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 12165,
+            "target_pfa_cpi": 0.01,
+            "threshold": 22.283456802368164,
+            "valid_cuts_per_cpi": 4160
+          }
+        },
+        "V-DPCA-Dense": {
+          "cell_pfa_1e-2": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 51118080,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 50606899,
+            "target_pfa_cell": 0.01,
+            "threshold": 0.352356880903244,
+            "valid_cuts_per_cpi": 4160
+          },
+          "cell_pfa_1e-3": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 51118080,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 51066961,
+            "target_pfa_cell": 0.001,
+            "threshold": 2.011441707611084,
+            "valid_cuts_per_cpi": 4160
+          },
+          "cpi_pfa_0.01": {
+            "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+            "calibration_statistic_count": 12288,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 12165,
+            "target_pfa_cpi": 0.01,
+            "threshold": 6.044877052307129,
+            "valid_cuts_per_cpi": 4160
+          }
+        },
+        "V-FFT-Dense": {
+          "cell_pfa_1e-2": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 51118080,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 50606899,
+            "target_pfa_cell": 0.01,
+            "threshold": 0.8304442167282104,
+            "valid_cuts_per_cpi": 4160
+          },
+          "cell_pfa_1e-3": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 51118080,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 51066961,
+            "target_pfa_cell": 0.001,
+            "threshold": 3.000108480453491,
+            "valid_cuts_per_cpi": 4160
+          },
+          "cpi_pfa_0.01": {
+            "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+            "calibration_statistic_count": 12288,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 12165,
+            "target_pfa_cpi": 0.01,
+            "threshold": 10.238659858703613,
+            "valid_cuts_per_cpi": 4160
+          }
+        }
+      },
+      "L3": {
+        "B0": {
+          "cell_pfa_1e-2": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 153354240,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 151820697,
+            "target_pfa_cell": 0.01,
+            "threshold": 1863554.2201713282,
+            "valid_cuts_per_cpi": 4160
+          },
+          "cell_pfa_1e-3": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 153354240,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 153200885,
+            "target_pfa_cell": 0.001,
+            "threshold": 38728993.31952711,
+            "valid_cuts_per_cpi": 4160
+          },
+          "cpi_pfa_0.01": {
+            "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+            "calibration_statistic_count": 36864,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 36495,
+            "target_pfa_cpi": 0.01,
+            "threshold": 648190481.7337794,
+            "valid_cuts_per_cpi": 4160
+          }
+        },
+        "B1": {
+          "cell_pfa_1e-2": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 115015680,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 113865523,
+            "target_pfa_cell": 0.01,
+            "threshold": 5.6352259960059685,
+            "valid_cuts_per_cpi": 3120
+          },
+          "cell_pfa_1e-3": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 115015680,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 114900664,
+            "target_pfa_cell": 0.001,
+            "threshold": 64.19683448554724,
+            "valid_cuts_per_cpi": 3120
+          },
+          "cpi_pfa_0.01": {
+            "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+            "calibration_statistic_count": 36864,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 36495,
+            "target_pfa_cpi": 0.01,
+            "threshold": 1225.4915933686557,
+            "valid_cuts_per_cpi": 3120
+          }
+        },
+        "B3": {
+          "cell_pfa_1e-2": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 153354240,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 151820697,
+            "target_pfa_cell": 0.01,
+            "threshold": 46146.14008325239,
+            "valid_cuts_per_cpi": 4160
+          },
+          "cell_pfa_1e-3": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 153354240,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 153200885,
+            "target_pfa_cell": 0.001,
+            "threshold": 131110.0103185711,
+            "valid_cuts_per_cpi": 4160
+          },
+          "cpi_pfa_0.01": {
+            "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+            "calibration_statistic_count": 36864,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 36495,
+            "target_pfa_cpi": 0.01,
+            "threshold": 375132.3454194273,
+            "valid_cuts_per_cpi": 4160
+          }
+        },
+        "U-FFTDense": {
+          "cell_pfa_1e-2": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 153354240,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 151820697,
+            "target_pfa_cell": 0.01,
+            "threshold": 5.081930637359619,
+            "valid_cuts_per_cpi": 4160
+          },
+          "cell_pfa_1e-3": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 153354240,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 153200885,
+            "target_pfa_cell": 0.001,
+            "threshold": 13.44583797454834,
+            "valid_cuts_per_cpi": 4160
+          },
+          "cpi_pfa_0.01": {
+            "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+            "calibration_statistic_count": 36864,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 36495,
+            "target_pfa_cpi": 0.01,
+            "threshold": 22.268529891967773,
+            "valid_cuts_per_cpi": 4160
+          }
+        },
+        "V-DPCA-Dense": {
+          "cell_pfa_1e-2": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 153354240,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 151820697,
+            "target_pfa_cell": 0.01,
+            "threshold": 0.34672218561172485,
+            "valid_cuts_per_cpi": 4160
+          },
+          "cell_pfa_1e-3": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 153354240,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 153200885,
+            "target_pfa_cell": 0.001,
+            "threshold": 2.0003015995025635,
+            "valid_cuts_per_cpi": 4160
+          },
+          "cpi_pfa_0.01": {
+            "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+            "calibration_statistic_count": 36864,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 36495,
+            "target_pfa_cpi": 0.01,
+            "threshold": 6.04754638671875,
+            "valid_cuts_per_cpi": 4160
+          }
+        },
+        "V-FFT-Dense": {
+          "cell_pfa_1e-2": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 153354240,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 151820697,
+            "target_pfa_cell": 0.01,
+            "threshold": 0.8326586484909058,
+            "valid_cuts_per_cpi": 4160
+          },
+          "cell_pfa_1e-3": {
+            "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+            "calibration_statistic_count": 153354240,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 153200885,
+            "target_pfa_cell": 0.001,
+            "threshold": 3.0039122104644775,
+            "valid_cuts_per_cpi": 4160
+          },
+          "cpi_pfa_0.01": {
+            "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+            "calibration_statistic_count": 36864,
+            "calibration_threshold_tie_count": 1,
+            "higher_quantile_order_index_zero_based": 36495,
+            "target_pfa_cpi": 0.01,
+            "threshold": 10.333879470825195,
+            "valid_cuts_per_cpi": 4160
+          }
+        }
+      }
+    },
+    "wall_seconds": 591.7669736750249
+  },
+  "checkpoint_sha256": {
+    "U-FFTDense": "98c34e6664fcd1b8cac60b6b648d65c76c06d80a30857b8627a4a094ffd422c9",
+    "V-DPCA-Dense": "84cadeea401173d6f316aebbbc2daf65292a2658e4bf973550a3a5756ba2743f",
+    "V-FFT-Dense": "97fb26c8e6a328204c042b78e620265d7e3c9f38cc9dcf2fb696a5e5a4e2ff0c"
+  },
+  "experiment_id": "D2-A-R7-UV",
+  "identity_manifest_sha256": "3080c324ac5153e0c2bc452a23a59172eac72bb912564b4cb0ea816e788a2725",
+  "implementation_manifest_sha256": "6511f150722c2c4543a70836bac98ac0c63a1dab60e3ff532c270a9a35d0a647",
+  "protocol_version": "1.0",
+  "score_definition": "native valid CUT scores; CPI workpoint is one maximum valid CUT per H0 CPI",
+  "stage": "V3",
+  "status": "FROZEN_FROM_H0_CAL_ONLY",
+  "threshold_comparison": "strictly greater than",
+  "threshold_modes": {
+    "L1_TRANSFER": {
+      "methods": {
+        "B0": {
+          "cell_pfa_1e-2": 19426.534152142736,
+          "cell_pfa_1e-3": 32850.20362455503,
+          "cpi_pfa_0.01": 65163.91540477951
+        },
+        "B1": {
+          "cell_pfa_1e-2": 2.8230496245237724,
+          "cell_pfa_1e-3": 3.781924691901368,
+          "cpi_pfa_0.01": 6.054853112765974
+        },
+        "B3": {
+          "cell_pfa_1e-2": 17160.57722545404,
+          "cell_pfa_1e-3": 35120.34057714993,
+          "cpi_pfa_0.01": 86099.84455709904
+        },
+        "U-FFTDense": {
+          "cell_pfa_1e-2": -1.7846131324768066,
+          "cell_pfa_1e-3": 1.3491759300231934,
+          "cpi_pfa_0.01": 7.4319682121276855
+        },
+        "V-DPCA-Dense": {
+          "cell_pfa_1e-2": -0.4035147726535797,
+          "cell_pfa_1e-3": 1.6826733350753784,
+          "cpi_pfa_0.01": 6.1641082763671875
+        },
+        "V-FFT-Dense": {
+          "cell_pfa_1e-2": -1.909112572669983,
+          "cell_pfa_1e-3": 1.3746118545532227,
+          "cpi_pfa_0.01": 7.033524513244629
+        }
+      },
+      "source_by_method": {
+        "B0": "U5 frozen thresholds.json",
+        "B1": "U5 frozen thresholds.json",
+        "B3": "V2 H0-CAL L1",
+        "U-FFTDense": "U5 frozen thresholds.json",
+        "V-DPCA-Dense": "V2 H0-CAL L1",
+        "V-FFT-Dense": "V2 H0-CAL L1"
+      },
+      "source_level": "L1"
+    },
+    "L2_RECALIBRATED": {
+      "methods": {
+        "B0": {
+          "cell_pfa_1e-2": 1887584.151102701,
+          "cell_pfa_1e-3": 39717855.46236126,
+          "cpi_pfa_0.01": 643848423.0124006
+        },
+        "B1": {
+          "cell_pfa_1e-2": 5.645790400174097,
+          "cell_pfa_1e-3": 64.07429173257401,
+          "cpi_pfa_0.01": 1208.0198198413982
+        },
+        "B3": {
+          "cell_pfa_1e-2": 46964.833078240525,
+          "cell_pfa_1e-3": 132726.20485078223,
+          "cpi_pfa_0.01": 374513.0283022239
+        },
+        "U-FFTDense": {
+          "cell_pfa_1e-2": 5.113564491271973,
+          "cell_pfa_1e-3": 13.46557903289795,
+          "cpi_pfa_0.01": 22.283456802368164
+        },
+        "V-DPCA-Dense": {
+          "cell_pfa_1e-2": 0.352356880903244,
+          "cell_pfa_1e-3": 2.011441707611084,
+          "cpi_pfa_0.01": 6.044877052307129
+        },
+        "V-FFT-Dense": {
+          "cell_pfa_1e-2": 0.8304442167282104,
+          "cell_pfa_1e-3": 3.000108480453491,
+          "cpi_pfa_0.01": 10.238659858703613
+        }
+      },
+      "source_by_method": {
+        "B0": "V3 pooled L2 H0-CAL",
+        "B1": "V3 pooled L2 H0-CAL",
+        "B3": "V3 pooled L2 H0-CAL",
+        "U-FFTDense": "V3 pooled L2 H0-CAL",
+        "V-DPCA-Dense": "V3 pooled L2 H0-CAL",
+        "V-FFT-Dense": "V3 pooled L2 H0-CAL"
+      },
+      "source_level": "V3_L2_H0-CAL"
+    },
+    "L3_RECALIBRATED": {
+      "methods": {
+        "B0": {
+          "cell_pfa_1e-2": 1863554.2201713282,
+          "cell_pfa_1e-3": 38728993.31952711,
+          "cpi_pfa_0.01": 648190481.7337794
+        },
+        "B1": {
+          "cell_pfa_1e-2": 5.6352259960059685,
+          "cell_pfa_1e-3": 64.19683448554724,
+          "cpi_pfa_0.01": 1225.4915933686557
+        },
+        "B3": {
+          "cell_pfa_1e-2": 46146.14008325239,
+          "cell_pfa_1e-3": 131110.0103185711,
+          "cpi_pfa_0.01": 375132.3454194273
+        },
+        "U-FFTDense": {
+          "cell_pfa_1e-2": 5.081930637359619,
+          "cell_pfa_1e-3": 13.44583797454834,
+          "cpi_pfa_0.01": 22.268529891967773
+        },
+        "V-DPCA-Dense": {
+          "cell_pfa_1e-2": 0.34672218561172485,
+          "cell_pfa_1e-3": 2.0003015995025635,
+          "cpi_pfa_0.01": 6.04754638671875
+        },
+        "V-FFT-Dense": {
+          "cell_pfa_1e-2": 0.8326586484909058,
+          "cell_pfa_1e-3": 3.0039122104644775,
+          "cpi_pfa_0.01": 10.333879470825195
+        }
+      },
+      "source_by_method": {
+        "B0": "V3 pooled L3 H0-CAL",
+        "B1": "V3 pooled L3 H0-CAL",
+        "B3": "V3 pooled L3 H0-CAL",
+        "U-FFTDense": "V3 pooled L3 H0-CAL",
+        "V-DPCA-Dense": "V3 pooled L3 H0-CAL",
+        "V-FFT-Dense": "V3 pooled L3 H0-CAL"
+      },
+      "source_level": "V3_L3_H0-CAL"
+    }
+  },
+  "threshold_quantile": "higher",
+  "thresholds_by_source": {
+    "L2": {
+      "B0": {
+        "cell_pfa_1e-2": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 51118080,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 50606899,
+          "target_pfa_cell": 0.01,
+          "threshold": 1887584.151102701,
+          "valid_cuts_per_cpi": 4160
+        },
+        "cell_pfa_1e-3": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 51118080,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 51066961,
+          "target_pfa_cell": 0.001,
+          "threshold": 39717855.46236126,
+          "valid_cuts_per_cpi": 4160
+        },
+        "cpi_pfa_0.01": {
+          "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+          "calibration_statistic_count": 12288,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 12165,
+          "target_pfa_cpi": 0.01,
+          "threshold": 643848423.0124006,
+          "valid_cuts_per_cpi": 4160
+        }
+      },
+      "B1": {
+        "cell_pfa_1e-2": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 38338560,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 37955174,
+          "target_pfa_cell": 0.01,
+          "threshold": 5.645790400174097,
+          "valid_cuts_per_cpi": 3120
+        },
+        "cell_pfa_1e-3": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 38338560,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 38300221,
+          "target_pfa_cell": 0.001,
+          "threshold": 64.07429173257401,
+          "valid_cuts_per_cpi": 3120
+        },
+        "cpi_pfa_0.01": {
+          "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+          "calibration_statistic_count": 12288,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 12165,
+          "target_pfa_cpi": 0.01,
+          "threshold": 1208.0198198413982,
+          "valid_cuts_per_cpi": 3120
+        }
+      },
+      "B3": {
+        "cell_pfa_1e-2": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 51118080,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 50606899,
+          "target_pfa_cell": 0.01,
+          "threshold": 46964.833078240525,
+          "valid_cuts_per_cpi": 4160
+        },
+        "cell_pfa_1e-3": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 51118080,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 51066961,
+          "target_pfa_cell": 0.001,
+          "threshold": 132726.20485078223,
+          "valid_cuts_per_cpi": 4160
+        },
+        "cpi_pfa_0.01": {
+          "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+          "calibration_statistic_count": 12288,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 12165,
+          "target_pfa_cpi": 0.01,
+          "threshold": 374513.0283022239,
+          "valid_cuts_per_cpi": 4160
+        }
+      },
+      "U-FFTDense": {
+        "cell_pfa_1e-2": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 51118080,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 50606899,
+          "target_pfa_cell": 0.01,
+          "threshold": 5.113564491271973,
+          "valid_cuts_per_cpi": 4160
+        },
+        "cell_pfa_1e-3": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 51118080,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 51066961,
+          "target_pfa_cell": 0.001,
+          "threshold": 13.46557903289795,
+          "valid_cuts_per_cpi": 4160
+        },
+        "cpi_pfa_0.01": {
+          "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+          "calibration_statistic_count": 12288,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 12165,
+          "target_pfa_cpi": 0.01,
+          "threshold": 22.283456802368164,
+          "valid_cuts_per_cpi": 4160
+        }
+      },
+      "V-DPCA-Dense": {
+        "cell_pfa_1e-2": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 51118080,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 50606899,
+          "target_pfa_cell": 0.01,
+          "threshold": 0.352356880903244,
+          "valid_cuts_per_cpi": 4160
+        },
+        "cell_pfa_1e-3": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 51118080,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 51066961,
+          "target_pfa_cell": 0.001,
+          "threshold": 2.011441707611084,
+          "valid_cuts_per_cpi": 4160
+        },
+        "cpi_pfa_0.01": {
+          "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+          "calibration_statistic_count": 12288,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 12165,
+          "target_pfa_cpi": 0.01,
+          "threshold": 6.044877052307129,
+          "valid_cuts_per_cpi": 4160
+        }
+      },
+      "V-FFT-Dense": {
+        "cell_pfa_1e-2": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 51118080,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 50606899,
+          "target_pfa_cell": 0.01,
+          "threshold": 0.8304442167282104,
+          "valid_cuts_per_cpi": 4160
+        },
+        "cell_pfa_1e-3": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 51118080,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 51066961,
+          "target_pfa_cell": 0.001,
+          "threshold": 3.000108480453491,
+          "valid_cuts_per_cpi": 4160
+        },
+        "cpi_pfa_0.01": {
+          "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+          "calibration_statistic_count": 12288,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 12165,
+          "target_pfa_cpi": 0.01,
+          "threshold": 10.238659858703613,
+          "valid_cuts_per_cpi": 4160
+        }
+      }
+    },
+    "L3": {
+      "B0": {
+        "cell_pfa_1e-2": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 153354240,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 151820697,
+          "target_pfa_cell": 0.01,
+          "threshold": 1863554.2201713282,
+          "valid_cuts_per_cpi": 4160
+        },
+        "cell_pfa_1e-3": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 153354240,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 153200885,
+          "target_pfa_cell": 0.001,
+          "threshold": 38728993.31952711,
+          "valid_cuts_per_cpi": 4160
+        },
+        "cpi_pfa_0.01": {
+          "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+          "calibration_statistic_count": 36864,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 36495,
+          "target_pfa_cpi": 0.01,
+          "threshold": 648190481.7337794,
+          "valid_cuts_per_cpi": 4160
+        }
+      },
+      "B1": {
+        "cell_pfa_1e-2": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 115015680,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 113865523,
+          "target_pfa_cell": 0.01,
+          "threshold": 5.6352259960059685,
+          "valid_cuts_per_cpi": 3120
+        },
+        "cell_pfa_1e-3": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 115015680,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 114900664,
+          "target_pfa_cell": 0.001,
+          "threshold": 64.19683448554724,
+          "valid_cuts_per_cpi": 3120
+        },
+        "cpi_pfa_0.01": {
+          "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+          "calibration_statistic_count": 36864,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 36495,
+          "target_pfa_cpi": 0.01,
+          "threshold": 1225.4915933686557,
+          "valid_cuts_per_cpi": 3120
+        }
+      },
+      "B3": {
+        "cell_pfa_1e-2": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 153354240,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 151820697,
+          "target_pfa_cell": 0.01,
+          "threshold": 46146.14008325239,
+          "valid_cuts_per_cpi": 4160
+        },
+        "cell_pfa_1e-3": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 153354240,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 153200885,
+          "target_pfa_cell": 0.001,
+          "threshold": 131110.0103185711,
+          "valid_cuts_per_cpi": 4160
+        },
+        "cpi_pfa_0.01": {
+          "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+          "calibration_statistic_count": 36864,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 36495,
+          "target_pfa_cpi": 0.01,
+          "threshold": 375132.3454194273,
+          "valid_cuts_per_cpi": 4160
+        }
+      },
+      "U-FFTDense": {
+        "cell_pfa_1e-2": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 153354240,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 151820697,
+          "target_pfa_cell": 0.01,
+          "threshold": 5.081930637359619,
+          "valid_cuts_per_cpi": 4160
+        },
+        "cell_pfa_1e-3": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 153354240,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 153200885,
+          "target_pfa_cell": 0.001,
+          "threshold": 13.44583797454834,
+          "valid_cuts_per_cpi": 4160
+        },
+        "cpi_pfa_0.01": {
+          "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+          "calibration_statistic_count": 36864,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 36495,
+          "target_pfa_cpi": 0.01,
+          "threshold": 22.268529891967773,
+          "valid_cuts_per_cpi": 4160
+        }
+      },
+      "V-DPCA-Dense": {
+        "cell_pfa_1e-2": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 153354240,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 151820697,
+          "target_pfa_cell": 0.01,
+          "threshold": 0.34672218561172485,
+          "valid_cuts_per_cpi": 4160
+        },
+        "cell_pfa_1e-3": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 153354240,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 153200885,
+          "target_pfa_cell": 0.001,
+          "threshold": 2.0003015995025635,
+          "valid_cuts_per_cpi": 4160
+        },
+        "cpi_pfa_0.01": {
+          "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+          "calibration_statistic_count": 36864,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 36495,
+          "target_pfa_cpi": 0.01,
+          "threshold": 6.04754638671875,
+          "valid_cuts_per_cpi": 4160
+        }
+      },
+      "V-FFT-Dense": {
+        "cell_pfa_1e-2": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 153354240,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 151820697,
+          "target_pfa_cell": 0.01,
+          "threshold": 0.8326586484909058,
+          "valid_cuts_per_cpi": 4160
+        },
+        "cell_pfa_1e-3": {
+          "calibration_statistic": "all valid CUT scores equally pooled over registered equal-size strata",
+          "calibration_statistic_count": 153354240,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 153200885,
+          "target_pfa_cell": 0.001,
+          "threshold": 3.0039122104644775,
+          "valid_cuts_per_cpi": 4160
+        },
+        "cpi_pfa_0.01": {
+          "calibration_statistic": "one maximum valid CUT score per H0-CAL CPI, equal-weight strata pooled",
+          "calibration_statistic_count": 36864,
+          "calibration_threshold_tie_count": 1,
+          "higher_quantile_order_index_zero_based": 36495,
+          "target_pfa_cpi": 0.01,
+          "threshold": 10.333879470825195,
+          "valid_cuts_per_cpi": 4160
+        }
+      }
+    }
+  },
+  "u5_thresholds_sha256": "787efa8682b1f8f5b5e8848457446df73e85ec2c21ffbfec0505c4b9f66a15b6",
+  "v2_thresholds_sha256": "ebe4e46f6f1849c33c072bfcbc6b06aaf5984fc89149e502d067923c62362ab2",
+  "v2_training_run_sha256": "073e304bfdf068f529fde62006310ed8052361d7fc923dbb2fe24b321be207cb"
+}

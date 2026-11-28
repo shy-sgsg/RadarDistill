@@ -5,7 +5,19 @@
 
 ## 当前阶段
 
-**D2-A-R7-U U6与V0已完成，唯一选择V-A；V1.0协议、实现和新seed/scene身份已冻结，整体R7-U/V路线仍在执行。** U-FFTDense在pooled CPI-Pfa 0.01、−10 dB下较B1的正确关联Pd提高+0.11377（paired 95% CI [+0.09862,+0.12891]），pooled H0 exact区间覆盖0.01，并通过all-H1参数和Joint保护。其−10 dB条件H0 CPI-Pfa为0.02609，不能宣称SNR条件Pfa等于nominal。V-A检查L2静止杂波和L3分离/边缘/部分重叠场景的迁移，并将R7-B DPCA作为需独立校准/验证的物理参考；匹配的DPCA前端学习读出用于区分物理算子与学习增量。identity audit检查251,272个planned scene ID、7,853个generator batch seed与历史扫描，碰撞和跨split重叠均为0；no-data AISAR RTX 3050 Laptop `cuda:0` preflight通过。V2的51,200对训练和5,000对验证特征cache已生成；首次训练在零优化更新时因range/Doppler索引顺序缺陷失败，runner与标签按证据修正并保留失败记录。匹配CUDA训练和V2独立H0-CAL/H0-VER/H1-DEV评价均已完成，详细结果见experiments/D2-A-R7-UV/V2/analysis.md。V2中V-DPCA的L3 CPI-Pfa 0.01 pilot检测优于B3和V-FFT，但低SNR Joint及连续Doppler误差仍受限；U-FFTDense迁移pilot未显示决定性低SNR增益。按V1冻结规则执行全新V3独立迁移gate，不据V2 H1改checkpoint、阈值或架构；V3首轮在H0-CAL写入exact-score memmap时以exit 135（SIGBUS）中断，最后报告1,300/1,536 batches；没有阈值或VER/H1结果。tmpfs启用usrquota，per-user quota/resource exhaustion是强烈怀疑但未测得hard limit。已归档attempt 01并清理不可续用scratch；V3 implementation amendment 01只切换到ext4 scratch，保持冻结身份、checkpoint、protocol和统计门，从batch 1重放。
+**D2-A-R7-U/V（U0–U6、V0–V4）已完成。** U-FFTDense在L1 pooled CPI-Pfa 0.01、−10 dB较B1的正确关联Pd差为+0.11377（paired 95% CI [+0.09862,+0.12891]）；但−10 dB条件H0 CPI-Pfa为0.02609。V3独立L3 recalibrated migration主差仅+0.000326（95% CI [0,0.000814]），未达+0.02；Range RMSE ratio区间上界1.10866也超1.10保护，冻结UFFT clutter migration gate **FAIL**。V-DPCA-Dense在L3对B3和匹配V-FFT-Dense有配对 association 增益，但−10 dB Joint约0.00016，partial_overlap正确关联Pd为0，不能晋级为完整任务合格检测器。V3技术失败、amendment、阈值与保护门均保留原始记录；没有重训或改科学设置。完整综合证据见[`D2-A-R7-UV报告`](stage_reviews/D2-A-R7-UV_COMPREHENSIVE_REVIEW.md)及`experiments/D2-A-R7-UV/V4/`。研究总纲v1.4只读。
+
+## D2-A-R7-U/V 证据与后续优先级
+
+| 证据 | 结果 | 路线影响 |
+|---|---|---|
+| U-FFTDense L1 pooled CPI-Pfa 0.01 | −10 dB correct-associated Pd比B1高+0.11377；pooled H0区间覆盖目标；但条件−10 dB H0 CPI-Pfa=0.02609 | 支持当前L1任务；不等于分层Pfa稳定 |
+| U-RawDense L1 | 相对B0正确关联Pd差−0.15283，CI完全低于0 | 停止当前RawDense候选，不外推所有Raw-IQ架构 |
+| V3 UFFT clutter migration | Pd差+0.000326、低于+0.02门；Range ratio上界1.10866>1.10 | 冻结迁移gate FAIL；停止当前UFFT→L3路线 |
+| V3 matched DPCA-Dense mechanism | L3 association比B3/V-FFT高，低SNR Joint≈0.00016；partial-overlap association=0 | 保留受限机制证据，不将检测增益当完整任务成功 |
+| 工程/统计范围 | 独立H0-CAL/VER与H1-DEV、paired 2,000-scene bootstrap完成；CUDA资源和完整系统成本边界留档 | 无KD、final blind、真实回波或`10⁻⁶`资格结论 |
+
+**当前唯一建议优先任务（待新授权）：** 对 B1、B3 及候选 Dense 输出开展独立的 pre-KD teacher correctness/knowledge-value audit，分层检查 H0 虚警、target-near/关联、Range/Doppler、Joint 和软图与物理真值的对齐；只有存在同时满足预注册任务/分层保护的知识来源，才提出 matched truth-only、teacher-knowledge 与必要 truth-assisted 学生对照。该建议不是已冻结实验；当前不执行新训练或蒸馏。
 
 **研究总纲 v1.4保持只读。** U/V总协议见 experiments/D2-A-R7-UV/master_protocol.md；U6/V0证据见 experiments/D2-A-R7-UV/U6/RESEARCH_REVIEW.md 与 V0/DECISION.json。
 
@@ -140,7 +152,7 @@ R6-F v1.0.2已在新独立场景上完成六链开发评价。B（CE-TCN原生�
 
 ## 当前唯一优先任务
 
-**D2-A-R7-T之后：** 新 protocol 预注册一个 truth-only 学习式 Dense CUT score/候选关联实验，以 CA-CFAR 和 FFT 为匹配物理参考；在同一 cell-level Pfa 下同时评估 target-near candidate、range/Doppler、Joint，并使用独立 H0-FIT/CAL/VER。冻结 SNR nuisance、fixed-CUT family 指标、训练暴露、模型选择、资源和停止条件。先不加入教师蒸馏。若同 Pfa 下 target-near/Joint 不超过物理基线，或 SNR/fixed-CUT 虚警不稳，则停止该候选。开始训练须有独立协议与授权；本次 `Pfa_cell=1e-6` 未验证。
+**D2-A-R7-U/V 完成后：** 先审计候选教师输出的任务正确性和知识价值，再决定是否值得进行新的知识迁移实验。R7-U/V 的现有证据不支持直接开展 KD：UFFT L3 migration gate失败，V-DPCA低SNR Joint接近零且partial-overlap association为0。新 audit 应在生成数据前冻结独立 H0 CAL/VER 与 H1、truth/teacher输出分离、分层门槛和停止规则；若没有教师同时满足虚警、困难组任务和连续参数保护，则停止当前候选教师分支。audit及后续学生训练均需单独授权；本轮 `Pfa_cell=1e-6` 未验证。
 
 ## 后续依赖和阶段决策
 

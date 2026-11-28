@@ -1,0 +1,16 @@
+figure_id,figure_path,purpose,evidence_source,interpretation
+01,experiments/D2-A-R7-UV/V4/figures/figure_01_overall_pipeline.png,Overall method and evaluation pipeline,"U/V protocol, evaluation runner",Synthetic method flow and independent CAL/VER/H1 separation
+02,experiments/D2-A-R7-UV/V4/figures/figure_02_raw_iq_dense_architecture.png,U-RawDense architecture,src/radardistill/students/d2a_r7uv.py,"Registered 36,165-parameter Raw-IQ TCN"
+03,experiments/D2-A-R7-UV/V4/figures/figure_03_fft_dense_architecture.png,FFT Dense architecture,src/radardistill/students/d2a_r7uv.py; V1 config,Registered fixed FFT map and width-32 readout
+04,experiments/D2-A-R7-UV/V4/figures/figure_04_dense_cut_grid.png,Dense CUT physical grid,U/V model output definition,Coordinate illustration for 130 Doppler × 32 range map
+05,experiments/D2-A-R7-UV/V4/figures/figure_05_h0_cal_ver.png,H0 calibration and independent verification,V3 thresholds.json; h0_verification.json,L3 CPI-Pfa 0.01 pooled interval and nine-stratum Pfa
+06,experiments/D2-A-R7-UV/V4/figures/figure_06_pd_by_snr.png,L1 Pd by SNR,U6 figure_01_pd_by_snr.png,Actual U5 H1-DEV results
+07,experiments/D2-A-R7-UV/V4/figures/figure_07_range_rmse_by_snr.png,L1 range RMSE by SNR,U6 figure_04_range_rmse_by_snr.png,Actual continuous parameter results and denominators
+08,experiments/D2-A-R7-UV/V4/figures/figure_08_doppler_rmse_by_snr.png,L1 wrapped Doppler RMSE by SNR,U6 figure_05_doppler_rmse_by_snr.png,Actual continuous parameter results and denominators
+09,experiments/D2-A-R7-UV/V4/figures/figure_09_joint_success_by_snr.png,L1 Joint by SNR,U6 figure_06_joint_by_snr.png,Actual U5 H1-DEV results
+10,experiments/D2-A-R7-UV/V4/figures/figure_10_h0_false_candidate_distribution.png,L1 H0 false-candidate distribution,U6 figure_09_h0_false_candidate_distribution.png,Actual U5 H0-VER candidate counts
+11,experiments/D2-A-R7-UV/V4/figures/figure_11_l1_rd_detection_examples.png,L1 representative score maps,U6 figure_08_representative_score_maps.png,Fixed U5 representative H1 scenes
+12,experiments/D2-A-R7-UV/V4/figures/figure_12_l3_clutter_examples.png,L3 paired clutter examples,V3 h1_representative_scores.npz; h1_scene_results.csv,Outcome-selected examples from the saved first batch; not a prevalence sample
+13,experiments/D2-A-R7-UV/V4/figures/figure_13_v3_paired_comparisons.png,V3 paired differences and intervals,V3 h1_development_metrics.json,"Actual 2,000-replicate matched-scene bootstrap"
+14,experiments/D2-A-R7-UV/V4/figures/figure_14_cost_vs_detection.png,Measured cost against detection,U6/V3 runtime tables and detection tables,Separate panels for L1 and L3 workloads; within-panel comparisons only
+15,experiments/D2-A-R7-UV/V4/figures/figure_15_evidence_route.png,Evidence route and closure,U6/V0/V2/V3 results,V3 frozen gate and proposed next work

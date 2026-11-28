@@ -1,0 +1,160 @@
+{
+  "calibration_score_scratch_bytes": 6952058880,
+  "calibration_score_scratch_removed": true,
+  "completed_stages": [
+    "H0-CAL threshold fit",
+    "H0-VER verification",
+    "H1-DEV evaluation"
+  ],
+  "h0_calibration_counts_by_level": {
+    "L2": 12288,
+    "L3": 36864
+  },
+  "h0_calibration_parity": {
+    "B0_feature_map_exact_parity": true,
+    "B3_feature_map_exact_parity": true,
+    "R7T_B0_B1_maps_generated": true,
+    "cfar_valid_cuts": 3120,
+    "fft_valid_cuts": 4160,
+    "scene_count_checked": 1,
+    "status": "PASS"
+  },
+  "h0_parity": {
+    "B0_feature_map_exact_parity": true,
+    "B3_feature_map_exact_parity": true,
+    "R7T_B0_B1_maps_generated": true,
+    "cfar_valid_cuts": 3120,
+    "fft_valid_cuts": 4160,
+    "scene_count_checked": 1,
+    "status": "PASS"
+  },
+  "h0_summary_rows": 504,
+  "h1_counts_and_top_score_parameter_rmse_crosschecked_against_summary": true,
+  "h1_detection_summary_rows": 486,
+  "h1_development_cpi_count": 18432,
+  "h1_parameter_summary_rows": 486,
+  "h1_parity": {
+    "B0_feature_map_exact_parity": true,
+    "B3_feature_map_exact_parity": true,
+    "R7T_B0_B1_maps_generated": true,
+    "cfar_valid_cuts": 3120,
+    "fft_valid_cuts": 4160,
+    "scene_count_checked": 1,
+    "status": "PASS"
+  },
+  "h1_per_scene_table_rows": 110592,
+  "identity_manifest_sha256": "3080c324ac5153e0c2bc452a23a59172eac72bb912564b4cb0ea816e788a2725",
+  "implementation_amendment": {
+    "path": "experiments/D2-A-R7-UV/V3/implementation_amendment_01.json",
+    "sha256": "4ac4fd1793de0c7593e1445b00cc8b8831a7cb47d788c8ec20dbd54360cdbc92"
+  },
+  "implementation_manifest_sha256": "6511f150722c2c4543a70836bac98ac0c63a1dab60e3ff532c270a9a35d0a647",
+  "iq_persisted": false,
+  "migration_gate": {
+    "gates": {
+      "all_h1_parameter_rmse_ratio": {
+        "passed": false,
+        "ratios": {
+          "doppler": {
+            "ci95": [
+              0.9871661428477628,
+              0.997517506609885
+            ],
+            "point_ratio": 0.9921185149410054,
+            "upper_limit": 1.1
+          },
+          "range": {
+            "ci95": [
+              1.0859642365278617,
+              1.1086585873523813
+            ],
+            "point_ratio": 1.0974007624496462,
+            "upper_limit": 1.1
+          }
+        }
+      },
+      "joint_protection": {
+        "by_snr_db": {
+          "0": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "lower_limit": -0.02,
+            "passed": true,
+            "point_difference": 0.0
+          },
+          "10": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "lower_limit": -0.02,
+            "passed": true,
+            "point_difference": 0.0
+          }
+        },
+        "passed": true
+      },
+      "pooled_l3_h0_cpi_pfa_exact_interval_contains_0.01": {
+        "intervals": {
+          "B1": [
+            0.005160982172199632,
+            0.013453181333680557
+          ],
+          "U-FFTDense": [
+            0.006728566119360729,
+            0.013585070265238343
+          ]
+        },
+        "passed": true,
+        "passed_by_method": {
+          "B1": true,
+          "U-FFTDense": true
+        }
+      },
+      "primary_correct_associated_pd_minus_b1_at_minus10": {
+        "ci95": [
+          0.0,
+          0.0008138020833333334
+        ],
+        "minimum_point_difference": 0.02,
+        "mode": "L3_RECALIBRATED",
+        "passed": false,
+        "point_difference": 0.0003255208333333333,
+        "workpoint": "cpi_pfa_0.01"
+      }
+    },
+    "interpretation": "V3 did not pass the frozen UFFT-to-L3 migration gate; preserve the registered result and stop this route.",
+    "no_threshold_or_checkpoint_adjustment": true,
+    "passed": false,
+    "protocol_version": "1.0",
+    "status": "FAIL"
+  },
+  "paired_comparison_rows": 38,
+  "protocol_version": "1.0",
+  "run_git_commit": "3cadd427a1b991efe8a2c8a57cd6d2275b8ca83b",
+  "source_sha256": {
+    "evaluation_run.json": "997ffe480ebda752de29b368dc7bd3476442998ad373221e78649995f1b736a8",
+    "h0_verification.json": "838882d13c2294514c3515ca06a97f038b154fceb5904673c9dc9b08da5c523b",
+    "h1_development_metrics.json": "e14680b5e3cd9dfa3448736939a5ecfb542f4057b32c8930f70a40507e689be3",
+    "h1_scene_results.csv": "2f62d21ae789e93a8ce309ccda265b701b00c118101e201249cc8bc5aa164701",
+    "thresholds.json": "4e7f939b5d06ed7c6ed9ae203e1c238930bf1c328df114582e821c2e2f081930"
+  },
+  "stage": "V3",
+  "status": "passed",
+  "table_rows": {
+    "h0_verification_table.csv": 504,
+    "h1_detection_table.csv": 486,
+    "h1_parameter_table.csv": 486,
+    "paired_comparisons_table.csv": 38,
+    "runtime_cost_table.csv": 6
+  },
+  "table_sha256": {
+    "h0_verification_table.csv": "1a6e7bd7b1945611619141c1d4991697c33114033cf6a55b72002dd734395a7d",
+    "h1_detection_table.csv": "628714fc313c56b0e00ef037f335d560a82bcb1fd104698fbf43b837632c1bab",
+    "h1_parameter_table.csv": "8a44a9bf9bf513ca4005b43470b47c739cad1c700b6647b45209937b4654fa0f",
+    "paired_comparisons_table.csv": "3be0a659f82001f2510ef325e36303d12cd5654b3d3ac6e955ea9abb09f59b09",
+    "runtime_cost_table.csv": "ac89cdfafa2ec534bb79f794e7ff51725234da5ffe591c824baa793bfb03f9a1"
+  }
+}
