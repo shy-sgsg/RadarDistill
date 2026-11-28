@@ -1,0 +1,31 @@
+{
+  "cuda_peak_allocated_bytes": 5863936,
+  "cuda_peak_reserved_bytes": 23068672,
+  "device": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "compute_capability": [
+      8,
+      6
+    ],
+    "cuda_free_memory_bytes_before_probe": 2430992384,
+    "cuda_total_memory_bytes": 3942383616,
+    "device": "cuda:0",
+    "device_total_memory_bytes": 3942383616,
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "nvidia_smi": "NVIDIA GeForce RTX 3050 Laptop GPU, 580.178.04, 4096, 1454, 5",
+    "torch_cuda_build": "12.8",
+    "torch_version": "2.8.0+cu128"
+  },
+  "generator_invoked": false,
+  "iq_generated": false,
+  "matched_initialization_to_U_FFTDense": true,
+  "model_forward_device": "cuda:0",
+  "output_shape": [
+    2,
+    130,
+    32
+  ],
+  "parameter_count": 37345,
+  "status": "PASS",
+  "zero_input_cuda_forward_parity_with_U_FFTDense": true
+}

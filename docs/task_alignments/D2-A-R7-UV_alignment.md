@@ -52,3 +52,11 @@
 - **重要替代解释/限制：** U-FFTDense的−10dB条件H0 CPI-Pfa 0.02609，说明pooled qualification掩盖SNR条件偏移；all-H1 top-score参数误差不是thresholded detection subset误差。仅单训练seed和一个L1开发集，不构成blind、跨seed或普遍架构结论。
 - **优先理由与V0：** 冻结决策树进入情况A，唯一选择V-A；在保留B0/B1的同时把R7-B审计过的DPCA+FFT作为需要新校准的物理参考，并测试相同DPCA输入下的学习dense读出。R7-B不提供detector threshold/Pd资格。
 - **V1成功/失败含义及停止：** 用全新V2/V3 seed/scene身份与独立H0 CAL/VER/H1，覆盖L2静止杂波、L3 separated/near_clutter_edge/partial_overlap；分别报告U1 L1阈值迁移和L3重新校准。若收益、虚警或参数/Joint保护失败，则停止该候选并保留负结果；不改U5门、不扩第二机制。V数据生成前完成身份重扫及protocol冻结。
+
+## V1 冻结记录
+
+- **研究问题/假设：** V-A检验已支持的L1 U-FFTDense收益能否迁移至独立静止杂波L2/L3，并分辨DPCA物理算子与匹配学习读出的任务增量；H-V2仍是待验证假设。
+- **依据与优先理由：** U6/V0冻结规则唯一选中V-A。identity builder扫描base commit下740个tracked文本文件，审计95,049个历史seed和1,821,568个历史scene ID；251,272个planned ID、7,853个generator batch seeds与历史及split之间均零冲突。
+- **实现证据：** protocol/config、模型与runner及直接依赖均冻结哈希；训练候选、source physics parity、matched initialization、H0/H1独立split、CAL-only阈值与V3迁移/参数/Joint门已绑定。AISAR RTX 3050 Laptop `cuda:0` no-data preflight通过，实际GPU forward输出shape正确且matched initialization parity成立。首次runner bookkeeping failure在无数据时被发现、修复并保留；完整报告与preflight evidence见[`V1/implementation_report.md`](../../experiments/D2-A-R7-UV/V1/implementation_report.md)。
+- **成功/失败含义：** V1只表示身份和协议工程门通过，不是性能结果。未来V3通过仅支持本冻结方法、数据和条件下的迁移；未通过则停止当前V-A，不否定所有物理学习架构，也不追加第二机制。
+- **决策影响/替代方案/停止条件：** 保留B0/B1和独立校准的B3参考，执行V2两臂匹配pilot，再按V1执行V3一次；不重开V-B/C/D，不改变U5阈值或保护门。CUDA、pair、身份、parity、checkpoint SHA或count错误时停止正式评分，留存故障证据。

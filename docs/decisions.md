@@ -1,3 +1,10 @@
+## 2026-11-28：冻结 D2-A-R7-U/V V1.0，开放唯一 V-A 数据前置门
+
+- **目标与证据：** 执行U6/V0唯一选择的V-A，用独立L2/L3数据检验U-FFTDense迁移和DPCA/FFT固定前端配对学习读出的机制差异。V1身份builder在基准提交`6f85e17b7f8a4e8472bfc0d84aac534d14f8c8b4`扫描740个tracked文本文件，共519,906,008 bytes、95,049个历史seed和1,821,568个scene ID；冻结V2/V3计划含251,272个scene ID与7,853个generator batch seed，历史seed/ID冲突和split间重叠均为0。
+- **冻结内容：** V1 protocol/config、实现源码与直接依赖、身份和seed清单SHA均记录在`experiments/D2-A-R7-UV/V1/implementation_manifest.json`；训练只允许两种匹配读出，各12,800步。checkpoint仅在800步间隔候选中选择，400步其他validation只监控。具体实现和工程检查见`experiments/D2-A-R7-UV/V1/implementation_report.md`。
+- **优先理由与影响：** 身份审计和实现检查通过，故保持V0选定分支；B3仅作为需独立校准/验证的V阶段物理基线。研究总纲、历史U协议、U5阈值、blind和1e-6范围不变。V2/V3数据尚未生成，V-A没有性能结论。
+- **入口条件与停止：** no-data/model preflight已在AISAR RTX 3050 Laptop `cuda:0`通过，`CUBLAS_WORKSPACE_CONFIG=:4096:8`，实际GPU forward输出`[2,130,32]`并匹配U-FFTDense初始化；generator未调用。首次preflight bookkeeping failure保留在V1/cuda_preflight_failure.json，修复后的通过证据在V1/cuda_preflight.json。任何身份、common-pair、R7-T/B3 parity、checkpoint或样本计数错误都停止正式评分并保留技术失败；冻结V3门失败则停止当前V-A，不追加模型、seed或训练预算。
+
 ## 2026-11-28：完成 R7-U U6/V0，选择 V-A 静止杂波协同验证
 
 - **证据：** U5在新L1 split完成98,304 H0-CAL、98,304 H0-VER和6,144 H1-DEV CPI；R7-T batch score/local-peak parity为零分数差、零mask不匹配。U6从同一提交 ac82c3b 的冻结输出生成六张能力/配对表和十张图，分析见 experiments/D2-A-R7-UV/U6/RESEARCH_REVIEW.md。

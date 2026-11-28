@@ -1,0 +1,161 @@
+experiment:
+  id: D2-A-R7-UV
+  stage: V1
+  selected_branch: V-A
+  protocol_version: "1.0"
+  status: frozen
+  freeze_date: "2026-11-28"
+  no_v_data_generated: true
+  source_config: experiments/D2-A-E001/config.yaml
+  source_config_sha256: b97f2b1125ed15ff8ee782d8fa1ee4228529411ed300beabadffff9fcb3aa9ce
+
+identity:
+  scene_id_template: "d2a-scene-{batch_seed}-{index_within_batch}"
+  generation_batch_size: 32
+  seed_step: 1009
+  v2_reserved_seed_range: [202611300000000, 202611349999999]
+  v3_reserved_seed_range: [202611350000000, 202611399999999]
+  scan_base_commit: "6f85e17"
+
+physics:
+  channels: 3
+  pulses: 130
+  range_cells: 32
+  prf_hz: 1300.0
+  cnr_db: 20.0
+  clutter_scatterer_count: 32
+  clutter_scene: stationary iid complex-Gaussian point scatterers
+  snr_db: [-10.0, 0.0, 10.0]
+  l3_scenarios: [separated, near_clutter_edge, partial_overlap]
+  scenario_target_radial_velocity_mps:
+    separated: 4.0
+    near_clutter_edge: 1.2
+    partial_overlap: 0.4
+  l2_h0_generator_scenario_id: separated
+  l1_generation: no-clutter paired-noise path
+
+methods:
+  b0: channel-0 native FFT power dense map; R7-T implementation
+  b1: three-channel native FFT power plus CA-CFAR dense map; R7-T implementation
+  b3: geometry-derived fractional shift of channels 0/1, difference, native FFT power; R7-B audited run_b3 frontend, fresh V thresholds
+  u_fft_dense: frozen U4 best update-9600 checkpoint; U5 score definition and L1 thresholds for transfer
+  v_fft_dense: new width-32 dense readout on log1p(sum_channel(abs(FFT(IQ))^2))
+  v_dpca_dense: matched width-32 dense readout on log1p(abs(FFT(DPCA_difference(IQ)))^2)
+  v_dense_readout:
+    stem: Conv2d 1-to-32, kernel 3x3
+    residual_blocks: 2
+    convolutions_per_block: 2
+    activation: GELU
+    doppler_boundary: periodic
+    range_boundary: constant_zero
+    head: Conv2d 32-to-1, kernel 1x1
+    trainable_parameter_count: 37345
+  student_loss: U truth_only_dense_loss; 0.5 H0 background + 0.25 H1 target + 0.25 H1 background
+  target_label: nearest native Doppler/range CUT; PRF-wrapped Doppler
+  parameter_estimator: R7-T estimate_dense_peak_parameters; same IQ for all methods
+  threshold_candidate: strict greater-than pooled threshold intersect R7-T 3x3 local-peak mask
+  h1_output: highest-scoring thresholded local peak; null if none
+
+training:
+  training_scenes: 51200 paired base scenes
+  training_snr_per_scenario:
+    separated: [-10.0: 5686, 0.0: 5685, 10.0: 5685]
+    near_clutter_edge: [-10.0: 5685, 0.0: 5686, 10.0: 5685]
+    partial_overlap: [-10.0: 5696, 0.0: 5696, 10.0: 5696]
+  validation_scenes: 5000 paired base scenes
+  validation_snr_per_scenario:
+    separated: [-10.0: 555, 0.0: 555, 10.0: 554]
+    near_clutter_edge: [-10.0: 555, 0.0: 554, 10.0: 555]
+    partial_overlap: [-10.0: 557, 0.0: 558, 10.0: 557]
+  optimizer: AdamW
+  precision: FP32
+  device_required: AISAR RTX 3050 Laptop cuda:0
+  learning_rate: [0.001, 0.00001]
+  schedule: cosine; fixed horizon 12800 updates
+  weight_decay: 0.0001
+  gradient_clip_norm: 1.0
+  paired_scenes_per_update: 32
+  effective_batch_cpi: 64
+  microbatch_pairs: 32
+  updates: 12800
+  validation_interval: 400
+  checkpoint_interval: 800
+  selection: minimum truth-only validation loss among 800-update checkpoints; validation observations at other updates monitor only; ties select earlier checkpoint
+  mixed_precision: false
+  extension: none
+  training_seed: 202611309000001
+  batch_order_seed: 202611309000002
+  snr_assignment_seed: 202611309000003
+
+v2:
+  purpose: matched training and engineering/development pilot; not route confirmation
+  l1_h0_calibration_per_snr: 4096
+  l1_h0_verification_per_snr: 4096
+  l2_l3_h0_calibration_per_stratum: 2048
+  l2_l3_h0_verification_per_stratum: 2048
+  l3_h1_development_per_scenario_snr: 512
+  seed_streams:
+    training: {base: 202611300010000, chunks: 1600}
+    validation: {base: 202611302010000, chunks: 157}
+    l1_h0_calibration: {base: 202611303010000, chunks: 384}
+    l1_h0_verification: {base: 202611303510000, chunks: 384}
+    l2_l3_h0_calibration: {base: 202611304010000, chunks: 768}
+    l2_l3_h0_verification: {base: 202611305010000, chunks: 768}
+    l3_h1_development: {base: 202611306010000, chunks: 144}
+  statistics:
+    h0_cluster_bootstrap_seed: 202611309000004
+    h1_paired_bootstrap_seed: 202611309000005
+    random_cut_seed: 202611309000006
+
+v3:
+  purpose: independent limited L2/L3 development evaluation
+  l2_l3_h0_calibration_per_stratum: 4096
+  l2_l3_h0_verification_per_stratum: 4096
+  l3_h1_development_per_scenario_snr: 2048
+  seed_streams:
+    l2_l3_h0_calibration: {base: 202611350010000, chunks: 1536}
+    l2_l3_h0_verification: {base: 202611352010000, chunks: 1536}
+    l3_h1_development: {base: 202611354010000, chunks: 576}
+  statistics:
+    h0_cluster_bootstrap_seed: 202611359000001
+    h1_paired_bootstrap_seed: 202611359000002
+    random_cut_seed: 202611359000003
+
+evaluation:
+  primary_workpoint: pooled CPI-Pfa 0.01
+  cell_workpoints: [0.01, 0.001]
+  threshold_quantile: higher
+  threshold_comparison: strictly greater than
+  pooled_l2_threshold: equal-weight SNR mixture
+  pooled_l3_threshold: equal-weight scenario-by-SNR mixture
+  report_conditional_pfa: [cell, CPI, local_peak_candidate_rate]
+  h1_correct_association: range_error_abs_cells_le_1 and wrapped_doppler_error_abs_hz_le_20
+  report_parameter_errors_separately: [all_h1_unthresholded_top_score, threshold_detected_h1]
+  bootstrap_replicates: 2000
+  confidence: 0.95
+  seed_sampling_unit: paired scene within each scenario-by-SNR stratum
+  l1_transfer_thresholds:
+    B0_B1_U-FFTDense: U5 thresholds.json frozen values
+    B3_V-FFT-Dense_V-DPCA-Dense: V2 independent L1 H0-CAL values, frozen before V2 L1 H0-VER
+  v2_l2_l3_recalibration: separate pooled L2 and pooled L3 thresholds from V2 H0-CAL
+  v3_l2_l3_recalibration: separate pooled L2 and pooled L3 thresholds from fresh V3 H0-CAL
+  threshold_modes: [L1_transfer, L2_recalibrated, L3_recalibrated]
+  v3_primary:
+    comparison: U-FFTDense minus B1
+    endpoint: equal-scenario macro-average correct-associated Pd
+    condition: L3, SNR -10 dB, after each method's independent pooled L3 CPI-Pfa 0.01 calibration
+    point_gain_minimum: 0.02
+    paired_ci_lower_gt: 0.0
+  v3_guards:
+    pooled_h0_cpi_exact_mixture_interval_contains: 0.01
+    all_h1_range_rmse_ratio_ci_upper_max: 1.10
+    all_h1_wrapped_doppler_rmse_ratio_ci_upper_max: 1.10
+    other_snr_macro_joint_ci_lower_min: -0.02
+  secondary_mechanism_comparisons:
+    - V-DPCA-Dense minus B3: same DPCA feature map, learned readout increment
+    - V-DPCA-Dense minus V-FFT-Dense: matched architecture/training; physical-front-end contrast
+  final_blind: false
+  pfa_cell_1e_6_qualification: false
+  distillation: false
+  real_echo: false
+  production_gmti_changes: false

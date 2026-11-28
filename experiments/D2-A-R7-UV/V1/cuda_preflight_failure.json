@@ -1,0 +1,9 @@
+{
+  "experiment_id": "D2-A-R7-UV",
+  "identity_manifest_sha256": "3080c324ac5153e0c2bc452a23a59172eac72bb912564b4cb0ea816e788a2725",
+  "message": "cannot access local variable 'v_model' where it is not associated with a value",
+  "stage": "V2_PREFLIGHT",
+  "status": "failed",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/shy/.codex/worktrees/35b3/RadarDistill/scripts/run_d2a_r7uv_v2.py\", line 804, in main\n    _preflight(config, identity)\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/home/shy/.codex/worktrees/35b3/RadarDistill/scripts/run_d2a_r7uv_v2.py\", line 781, in _preflight\n    \"parameter_count\": trainable_parameter_count(v_model),\n                                                 ^^^^^^^\nUnboundLocalError: cannot access local variable 'v_model' where it is not associated with a value\n",
+  "type": "UnboundLocalError"
+}

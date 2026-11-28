@@ -1,7 +1,7 @@
 experiment:
   id: D2-A-R7-UV
   protocol_version: "1.6"
-  status: v1_design_in_progress
+  status: v1_frozen_v2_authorized
   freeze_date: "2026-11-28"
   charter_version: "1.4"
   source_commit: "6942b3d5eefcd73cce496ca831f4bf19d1f90ac2"
@@ -135,7 +135,7 @@ u5:
 v_reserved_seed_ranges:
   v2: [202611300000000, 202611349999999]
   v3: [202611350000000, 202611399999999]
-  note: "Re-scan all manifests and freeze exact sub-blocks in selected V1 protocol before V data generation."
+  note: "V1 identity_manifest.json contains the frozen exact seed/scene allocation; no V data before the no-data CUDA/model preflight passes."
 scope_limits:
   distillation: false
   final_blind: false

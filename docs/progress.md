@@ -821,3 +821,11 @@ P0-E005 已执行，继续价值门仍未通过，**P1 不启动**。显式相�
 ## 2026-11-28：D2-A-R7-U U6完成，V0选择V-A
 
 R7-U能力分析由 scripts/build_d2a_r7uv_u6.py 从U5冻结输出生成六张表、十张图和 experiments/D2-A-R7-UV/U6/RESEARCH_REVIEW.md。pooled CPI-Pfa 0.01、−10dB下，U-FFTDense−B1正确关联Pd差+0.11377（paired 95% CI [+0.09862,+0.12891]），pooled exact H0区间[0.008657,0.010579]覆盖nominal；all-H1 Range/Doppler RMSE ratio上界为0.86393/0.90118，其他SNR Joint门通过。U-RawDense−B0没有收益。U-FFTDense的−10dB条件H0 CPI-Pfa=0.02609仍为主要稳健性限制，不能将pooled qualification表述为分层equal-Pfa。按冻结decision tree，V0唯一选择V-A，验证静止杂波迁移及DPCA/FFT前端学习读出增量；DPCA须在V中独立校准/验证检测门限。下一步冻结V1和全新V seed/scene身份后再生成数据。
+
+## 2026-11-28：冻结 D2-A-R7-U/V V1.0 身份、实现与 V-A 协议
+
+- **科研目标：** 按U6/V0已选唯一V-A路线，检验U-FFTDense在静止杂波L2/L3上的迁移，并以同架构、同初始化、同配对数据与训练预算比较FFT功率和DPCA功率特征读出。研究总纲和历史U协议保持不变。
+- **身份证据：** frozen base commit `6f85e17b7f8a4e8472bfc0d84aac534d14f8c8b4`下扫描740个tracked文本文件（519,906,008 bytes）、95,049个seed和1,821,568个scene ID。V2/V3清单扩展为251,272个planned scene ID、7,853个batch seeds；历史与split间seed/ID冲突均为0。身份builder没有调用生成器，V阶段无IQ/score/checkpoint。
+- **实现冻结：** V1 protocol/config与运行源码及直接依赖SHA记录在实现manifest。配对训练固定两种37,345参数readout、每模型12,800次FP32 AdamW更新、有效batch64；阈值/CAL/VER/H1数据身份和V3主门、参数/Joint护栏已固定。详细范围及工程证据见[`V1/implementation_report.md`](../experiments/D2-A-R7-UV/V1/implementation_report.md)。
+- **工程核查与入口门：** Python compile、AISAR入口导入、source physics/hash一致性、readout参数/形状/初始化、synthetic H0 summary、paired H1 bootstrap及V3迁移门分支检查通过。AISAR RTX 3050 Laptop `cuda:0` no-data preflight实际GPU forward通过，输出`[2,130,32]`且matched initialization parity成立；CUBLAS确定性环境正确，generator未调用。首次bookkeeping failure及修复被分别保留。以上实现检查不是科研性能结果。下一步才允许V2特征cache与训练。
+- **停止/解释：** V1只冻结方法和身份，不支持L2/L3检测/虚警/参数或KD结论。数据重放、配对、B0/B1和B3 parity、checkpoint SHA、样本量或CUDA任一失败则停止正式评分并保留故障记录；V3主门失败时按协议停止当前V-A，不放宽阈值或扩模型/预算。
