@@ -797,3 +797,8 @@ P0-E005 已执行，继续价值门仍未通过，**P1 不启动**。显式相�
 - **目标与决策影响：** 在同一独立L1数据上比较B0 FFT Dense、B1 FFT+CA-CFAR、U-RawDense和U-FFTDense；U5结果直接进入预注册U6能力表和V0唯一分支选择。
 - **冻结细则：** U4完成且未读取U5分数时，冻结全局cell-Pfa 1e-2/1e-3及CPI-Pfa 0.01阈值、strict exceedance/local-peak/最高候选输出、R7-T连续估计器、统计种子、分层exact/cluster CI、全六组配对bootstrap和代表图scene选择。详见[`U5/protocol_amendment_v1.6.md`](../experiments/D2-A-R7-UV/U5/protocol_amendment_v1.6.md)。
 - **实现状态：** streaming runner已提交前的CLI加载、语法和config解析检查通过，使用U4 best update9600 checkpoints并核hash；执行前将对注册Train批次校验向量化B0/B1与R7-T score/candidate parity。正式CAL/VER/H1-DEV尚未开始，H-U1/H-U2仍PROPOSED。
+
+## 2026-11-28：修正 U5 正式运行前的入口问题
+
+- **触发与范围：** 第一次U5命令在CUDA名称guard立即停止；定位到runner文件有重复拼接的早期main入口，实际执行了尚未包含H1阶段的部分副本。未运行R7-T parity gate，未生成或查看H0-CAL、H0-VER、H1-DEV分数或阈值。
+- **修复：** 删除重复入口，保留完整的单一U5 runner入口，CUDA guard直接匹配冻结U4设备名。修复后AISAR Python CLI import/help与语法解析通过；正式CAL仍未开始。

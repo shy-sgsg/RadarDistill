@@ -19,3 +19,7 @@ The runner imports and its CLI help/syntax and frozen master-config settings wer
 ## Timing boundary
 
 Score timing includes baseline FFT/CFAR operations and student IQ transfer plus model frontend/forward work; postprocessing timing includes local-peak thresholding and H1 FFT parameter refinement. Shared simulation generation and disk I/O are excluded. These workload timings will be reported with the machine/device and will not be described as general speedups or complete-system latency.
+
+## Pre-CAL startup correction
+
+The first formal invocation stopped at the CUDA device-name guard. Source inspection found a duplicated earlier entrypoint in the assembled script, so Python called that partial copy before reaching the complete U5 implementation. The invocation exited before the R7-T parity gate and before any H0-CAL/VER or H1-DEV score generation. The duplicate block was removed; the runner now has one final entrypoint with the exact frozen `NVIDIA GeForce RTX 3050 Laptop GPU` guard. The CLI import/help check succeeds after this correction.
