@@ -102,8 +102,9 @@ def test_historical_identity_scan_reads_json_and_csv(tmp_path):
         encoding="utf-8",
     )
 
-    result = scan_historical_identities([json_path, csv_path])
+    result = scan_historical_identities([json_path, csv_path], relative_to=tmp_path)
 
     assert result["seed_values"] == [12345, 67890]
     assert result["scene_ids"] == ["d2a-scene-12345-0", "d2a-scene-67890-1"]
     assert result["files_scanned"] == 2
+    assert result["source_files"] == ["old_manifest.csv", "old_manifest.json"]

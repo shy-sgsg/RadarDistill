@@ -229,17 +229,27 @@ def _collect_seed_values(value: Any, seeds: set[int], key: str = "") -> None:
                 seeds.update(int(token) for token in _INTEGER_PATTERN.findall(stripped))
 
 
-def scan_historical_identities(paths: list[str | Path] | tuple[str | Path, ...]) -> dict[str, Any]:
+def scan_historical_identities(
+    paths: list[str | Path] | tuple[str | Path, ...], *, relative_to: str | Path | None = None
+) -> dict[str, Any]:
     """Scan historical text artifacts for exact D2-A scene IDs and registered seed values."""
     seeds: set[int] = set()
     scene_ids: set[str] = set()
     scanned_files: set[str] = set()
     bytes_scanned = 0
+    base_path = Path(relative_to).resolve() if relative_to is not None else None
     for candidate in sorted({Path(path) for path in paths}, key=lambda item: item.as_posix()):
         if not candidate.is_file():
             raise FileNotFoundError(f"historical identity source is missing: {candidate}")
         source = candidate.read_text(encoding="utf-8", errors="replace")
-        scanned_files.add(candidate.as_posix())
+        if base_path is None:
+            display_path = candidate.as_posix()
+        else:
+            try:
+                display_path = candidate.resolve().relative_to(base_path).as_posix()
+            except ValueError:
+                display_path = candidate.as_posix()
+        scanned_files.add(display_path)
         bytes_scanned += candidate.stat().st_size
         scene_ids.update(_SCENE_ID_PATTERN.findall(source))
         suffix = candidate.suffix.casefold()
