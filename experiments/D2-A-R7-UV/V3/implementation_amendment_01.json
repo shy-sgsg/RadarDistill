@@ -11,8 +11,18 @@
     "red": "Before the patch, the evaluator rejected --score-scratch-root with argparse exit 2.",
     "test_artifact": "Temporary regression harness outside the repository; removed after the check."
   },
+  "focused_hash_guard_check": {
+    "green": "Passed: the V1 integrity check accepted the amended evaluator hash only after checking the amendment ID and both frozen and amended digests.",
+    "red": "Before the guard change, _v1_identity rejected scripts/run_d2a_r7uv_v_eval.py as changed."
+  },
+  "frozen_manifest_guard_followup": {
+    "guard_change": "Accept the evaluator source only when the V3 amendment ID, V1 baseline source hash, V1 implementation-manifest hash and amended source hash all match. Every other manifest file mismatch still raises.",
+    "preflight_failure": "The first retry invocation was stopped by _v1_identity before CUDA preflight or scene generation because the V1 frozen file list still expected the baseline runner hash.",
+    "preflight_rejection_file": "experiments/D2-A-R7-UV/V3/preflight_rejection_01.json",
+    "scientific_effect": "None; the rejected invocation created no evaluation_run.json, thresholds or scores and generated no scene."
+  },
   "implementation_change": {
-    "amended_source_sha256": "e3b69a721c639c84ac95b78a258bbecc3c4fbd9b3c3f4e274f04518baa3cb211",
+    "amended_source_sha256": "fa45c1e60485a3ee51fdf7d1fa8aca84e57cc150197b8664e18ce67f7a6c36b9",
     "file": "scripts/run_d2a_r7uv_v_eval.py",
     "frozen_v1_implementation_manifest_sha256": "6511f150722c2c4543a70836bac98ac0c63a1dab60e3ff532c270a9a35d0a647",
     "frozen_v1_source_sha256": "384440b9afe3552afa97780c7003ac903ba806e4acedd2484b64ce94a94ba1f8",

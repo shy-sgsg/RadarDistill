@@ -1,0 +1,13 @@
+{
+  "error": "RuntimeError: frozen V1 implementation file changed: scripts/run_d2a_r7uv_v_eval.py",
+  "exit_code": 1,
+  "experiment_id": "D2-A-R7-UV",
+  "failure_point": "_v1_identity; before CUDA preflight, run-manifest creation, generator invocation or score-scratch creation",
+  "identity_manifest_sha256": "3080c324ac5153e0c2bc452a23a59172eac72bb912564b4cb0ea816e788a2725",
+  "invocation": "first retry after scratch-storage amendment",
+  "resolution": "Extend V1 source verification to permit only the exact evaluator hash tied to implementation_amendment_01.json; all other mismatches remain rejected.",
+  "runner_sha256_at_rejection": "e3b69a721c639c84ac95b78a258bbecc3c4fbd9b3c3f4e274f04518baa3cb211",
+  "scientific_data_generated": false,
+  "scientific_outputs_created": false,
+  "stage": "V3 preflight"
+}

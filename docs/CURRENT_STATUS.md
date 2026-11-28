@@ -2,7 +2,7 @@
 
 **更新日期：** 2026-11-29
 **工作分支：** codex/d2-a-r7-uv
-**当前执行任务：** 用户授权的 D2-A-R7-U/V 路线仍在执行。U0–U6、V0、V1和V2已完成。V3首轮独立评价在H0-CAL exact-score memmap写入阶段以exit 135（SIGBUS）退出；最后一条进度为1,300/1,536 batches（41,600/49,152 CPI），没有完成CAL阈值拟合，也未开始H0-VER/H1。原始run manifest和scratch元数据保存在 experiments/D2-A-R7-UV/V3/failed_attempt_01/；不可续用的task-owned部分分数文件已在归档后清理。/tmp为启用usrquota的tmpfs；结合退出信号及后续EDQUOT报错，资源诊断强烈怀疑per-user tmpfs quota耗尽，但未测得quota hard limit。V3 implementation amendment 01仅为exact-score scratch增加可选disk-backed根目录，V3将从batch 1按同一身份、checkpoint、protocol和门重放；科学设置没有变化。V2 pilot结果和边界见 experiments/D2-A-R7-UV/V2/analysis.md。
+**当前执行任务：** 用户授权的 D2-A-R7-U/V 路线仍在执行。U0–U6、V0、V1和V2已完成。V3首轮独立评价在H0-CAL exact-score memmap写入阶段以exit 135（SIGBUS）退出；最后一条进度为1,300/1,536 batches（41,600/49,152 CPI），没有完成CAL阈值拟合，也未开始H0-VER/H1。原始run manifest和scratch元数据保存在 experiments/D2-A-R7-UV/V3/failed_attempt_01/；不可续用的task-owned部分分数文件已在归档后清理。/tmp为启用usrquota的tmpfs；结合退出信号及后续EDQUOT报错，资源诊断强烈怀疑per-user tmpfs quota耗尽，但未测得quota hard limit。第一次重启调用还曾在CUDA预检/数据生成前被V1 frozen-file hash guard拒绝，见 experiments/D2-A-R7-UV/V3/preflight_rejection_01.json；guard现仅接受implementation amendment 01绑定的精确runner hash。V3将从batch 1按同一身份、checkpoint、protocol和门重放；科学设置没有变化。V2 pilot结果和边界见 experiments/D2-A-R7-UV/V2/analysis.md。
 **U阶段迁移依据：** U-FFTDense−B1在L1 pooled CPI-Pfa 0.01、−10 dB的正确关联Pd差为+0.11377（paired 95% CI [+0.09862,+0.12891]）；pooled H0 exact mixture 95% CI [0.008657,0.010579]覆盖0.01。−10 dB条件H0 CPI-Pfa为0.02609，仍是V3需显式检验的分层稳健性限制。U-RawDense−B0未改善；L1 all-H1参数和Joint护栏通过。Pfa_cell=1e-6仍NOT_VERIFIED。
 **当前资源边界：** U4/U5均在AISAR RTX 3050 Laptop cuda:0完成；U5确定性CUDA运行设置为 CUBLAS_WORKSPACE_CONFIG=:4096:8。U4/U5峰值资源与运行边界见 experiments/D2-A-R7-UV/U4/ 和 U5/runtime.json。V2最多新增一个候选和一个匹配学习控制，各一个seed、12,800 updates、有效batch64；不管理或终止其他GPU进程。
 

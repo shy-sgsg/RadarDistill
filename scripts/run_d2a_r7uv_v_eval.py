@@ -141,8 +141,24 @@ def _v1_identity(config: dict[str, Any]) -> dict[str, Any]:
         raise RuntimeError("V2/V3 evaluation requires the frozen V1 implementation manifest")
     for relative, expected in implementation.get("files_sha256", {}).items():
         path = ROOT / relative
-        if not path.is_file() or _sha256(path) != expected:
-            raise RuntimeError(f"frozen V1 implementation file changed: {relative}")
+        if not path.is_file():
+            raise RuntimeError(f"frozen V1 implementation file is missing: {relative}")
+        actual = _sha256(path)
+        if actual == expected:
+            continue
+        amendment_path = V3_DIR / "implementation_amendment_01.json"
+        amendment = _read_json(amendment_path) if amendment_path.is_file() else {}
+        change = amendment.get("implementation_change", {})
+        amendment_matches = (
+            relative == "scripts/run_d2a_r7uv_v_eval.py"
+            and amendment.get("amendment_id") == "D2-A-R7-UV-V3-IMPL-01"
+            and change.get("file") == relative
+            and change.get("frozen_v1_source_sha256") == expected
+            and change.get("amended_source_sha256") == actual
+            and change.get("frozen_v1_implementation_manifest_sha256") == _sha256(IMPLEMENTATION_PATH)
+        )
+        if not amendment_matches:
+            raise RuntimeError(f"frozen V1 implementation file changed without a matching V3 amendment: {relative}")
     return manifest
 
 
