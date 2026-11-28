@@ -23,3 +23,7 @@ Score timing includes baseline FFT/CFAR operations and student IQ transfer plus 
 ## Pre-CAL startup correction
 
 The first formal invocation stopped at the CUDA device-name guard. Source inspection found a duplicated earlier entrypoint in the assembled script, so Python called that partial copy before reaching the complete U5 implementation. The invocation exited before the R7-T parity gate and before any H0-CAL/VER or H1-DEV score generation. The duplicate block was removed; the runner now has one final entrypoint with the exact frozen `NVIDIA GeForce RTX 3050 Laptop GPU` guard. The CLI import/help check succeeds after this correction.
+
+## Deterministic CUDA launch setting
+
+The next invocation passed the device guard and the registered-train R7-T fidelity gate, then stopped on the first H0-CAL batch when the U-RawDense cuBLAS matrix multiply rejected deterministic-algorithm mode. PyTorch reported that CUDA 10.2+ requires `CUBLAS_WORKSPACE_CONFIG=:4096:8` (or `:16:8`) to be set before process start. The error occurred inside `score_all_methods` before any CAL batch scores were copied into the calibration memmaps; no H0-CAL thresholds, H0-VER results, or H1-DEV results were produced. The next CAL start recreates the scratch directory, so no partial scores will be reused. The resume invocation sets `CUBLAS_WORKSPACE_CONFIG=:4096:8` in the launch environment; the frozen protocol, thresholds, estimators, and data splits remain unchanged.

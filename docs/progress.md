@@ -802,3 +802,9 @@ P0-E005 已执行，继续价值门仍未通过，**P1 不启动**。显式相�
 
 - **触发与范围：** 第一次U5命令在CUDA名称guard立即停止；定位到runner文件有重复拼接的早期main入口，实际执行了尚未包含H1阶段的部分副本。未运行R7-T parity gate，未生成或查看H0-CAL、H0-VER、H1-DEV分数或阈值。
 - **修复：** 删除重复入口，保留完整的单一U5 runner入口，CUDA guard直接匹配冻结U4设备名。修复后AISAR Python CLI import/help与语法解析通过；正式CAL仍未开始。
+
+## 2026-11-28：处理 U5 确定性 CUDA 启动设置
+
+- **触发与定位：** U5 已通过 RTX 3050 Laptop 设备检查及注册 Train 批次 R7-T B0/B1 parity；首个 H0-CAL batch 在 U-RawDense 的 cuBLAS 矩阵乘法处因 PyTorch deterministic mode 缺少进程启动前的`CUBLAS_WORKSPACE_CONFIG`而停止。
+- **数据边界：** 异常发生在`score_all_methods`返回前，尚未将任何CAL batch分数写入memmap；阈值和VER/H1结果均未生成。重启CAL会删除并重建临时scratch，不复用中断状态。
+- **处理：** 下一次启动设置`CUBLAS_WORKSPACE_CONFIG=:4096:8`，满足CUDA确定性运行要求；冻结的protocol、阈值定义、模型、数据划分和指标不变。
