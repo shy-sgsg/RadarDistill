@@ -1,0 +1,38 @@
+{
+  "amendment_id": "D2-A-R7-UV-V3-IMPL-01",
+  "date": "2026-11-29",
+  "failure_evidence": {
+    "initial_run_manifest_sha256": "e882d6da28cbfa473e3097149a07d98ff0ed017b1142cea9f877437daf335afd",
+    "path": "experiments/D2-A-R7-UV/V3/failed_attempt_01/failure_observation.json",
+    "sha256": "b6281dff6d2bee33f98a84f9c0013db5ca7ea7e59c3e94d81578476e277d10cc"
+  },
+  "focused_cli_check": {
+    "green": "After the patch, an explicit path was forwarded and the no-argument default remained Path(/tmp).",
+    "red": "Before the patch, the evaluator rejected --score-scratch-root with argparse exit 2.",
+    "test_artifact": "Temporary regression harness outside the repository; removed after the check."
+  },
+  "implementation_change": {
+    "amended_source_sha256": "e3b69a721c639c84ac95b78a258bbecc3c4fbd9b3c3f4e274f04518baa3cb211",
+    "file": "scripts/run_d2a_r7uv_v_eval.py",
+    "frozen_v1_implementation_manifest_sha256": "6511f150722c2c4543a70836bac98ac0c63a1dab60e3ff532c270a9a35d0a647",
+    "frozen_v1_source_sha256": "384440b9afe3552afa97780c7003ac903ba806e4acedd2484b64ce94a94ba1f8",
+    "scope": "Add --score-scratch-root for H0-CAL score memmaps, use the selected filesystem for its free-space check, and record the root and this amendment in the V3 run manifest. The default remains /tmp."
+  },
+  "protocol_amendment": "None; this is a runtime storage-location change only.",
+  "reason": "V3 attempt 01 exited with code 135 (SIGBUS) while writing exact H0-CAL score memmaps under /tmp. The /tmp tmpfs mount has usrquota enabled; a sandbox startup immediately after the failure reported EDQUOT although the global tmpfs still had 1,607,000,064 bytes free. The per-user hard limit was not directly readable, so the quota diagnosis is strongly suspected rather than asserted as a measured limit.",
+  "recovery": {
+    "additional_capacity_buffer_bytes": 268435456,
+    "filesystem": "ext4 worktree filesystem (/dev/nvme0n1p4)",
+    "free_bytes_at_recording": 58092150784,
+    "replay": "Restart V3 H0-CAL from batch 1 using the frozen V1 identity manifest and the existing V2 checkpoints; refit thresholds from V3 H0-CAL only. Do not reuse partial attempt-01 arrays.",
+    "required_score_bytes": 6952058880,
+    "scratch_root": "/home/shy/.codex/worktrees/35b3/RadarDistill/experiments/D2-A-R7-UV/V3/runtime_scratch"
+  },
+  "unchanged_scientific_contract": [
+    "V3 protocol version 1.0 and all frozen sample counts and identities",
+    "V2 checkpoints, model weights, methods, frontends and valid CUT masks",
+    "threshold quantile/comparison rules and V2/L1 threshold-transfer sources",
+    "H0-CAL, H0-VER and H1-DEV separation, statistics and migration/protection gates",
+    "no IQ persistence and no additional training or model selection"
+  ]
+}

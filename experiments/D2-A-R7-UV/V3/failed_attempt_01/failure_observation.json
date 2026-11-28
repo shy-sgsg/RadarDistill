@@ -1,0 +1,123 @@
+{
+  "attempt": "01",
+  "cleanup": {
+    "partial_scratch_removed_after_metadata_archive": true,
+    "reason": "task-owned incomplete derived-score scratch was not resumable and occupied the quota needed by the sandbox"
+  },
+  "experiment_id": "D2-A-R7-UV",
+  "frozen_route_recovery": {
+    "action": "replay all V3 H0-CAL batches from the beginning using the same frozen identity manifest, models, thresholds procedure and V3 protocol",
+    "planned_scratch_root": "experiments/D2-A-R7-UV/V3/runtime_scratch on the ext4 worktree filesystem",
+    "reason_partial_scores_cannot_be_resumed": "runner persisted no per-batch completion offsets; partial arrays are not eligible for threshold fitting",
+    "scientific_changes": []
+  },
+  "initial_evaluation_run": {
+    "checkpoint_sha256": {
+      "U-FFTDense": "98c34e6664fcd1b8cac60b6b648d65c76c06d80a30857b8627a4a094ffd422c9",
+      "V-DPCA-Dense": "84cadeea401173d6f316aebbbc2daf65292a2658e4bf973550a3a5756ba2743f",
+      "V-FFT-Dense": "97fb26c8e6a328204c042b78e620265d7e3c9f38cc9dcf2fb696a5e5a4e2ff0c"
+    },
+    "completed_stages": [],
+    "file": "evaluation_run_initial.json",
+    "git_commit": "f984dea0b794ef05a3801a2c21fa6bb10d6757bc",
+    "identity_manifest_sha256": "3080c324ac5153e0c2bc452a23a59172eac72bb912564b4cb0ea816e788a2725",
+    "implementation_manifest_sha256": "6511f150722c2c4543a70836bac98ac0c63a1dab60e3ff532c270a9a35d0a647",
+    "sha256": "e882d6da28cbfa473e3097149a07d98ff0ed017b1142cea9f877437daf335afd",
+    "status": "running"
+  },
+  "process": {
+    "exact_failure_batch": "unknown; progress was printed every 100 batches",
+    "exit_code": 135,
+    "last_reported_batch": 1300,
+    "last_reported_cpis": 41600,
+    "planned_batches": 1536,
+    "planned_cpis": 49152,
+    "signal": "SIGBUS (exit encoding 128+7)"
+  },
+  "resource_observations": {
+    "assessment": "SIGBUS occurred while writing file-backed H0-CAL memmaps. With usrquota active and a separate EDQUOT report, per-user tmpfs quota/resource exhaustion is strongly suspected; the exact quota limit and kernel fault record were unavailable, so this is not recorded as a proven hard-limit value.",
+    "disk_backed_worktree_filesystem_free_bytes": 58092744704,
+    "post_failure_sandbox_error": "failed to register synthetic /tmp/.git mount target: Quota exceeded",
+    "tmpfs_free_bytes_at_diagnosis": 1607000064,
+    "tmpfs_mount": "/tmp is tmpfs with usrquota; mount option observed: size=7846668k,nr_inodes=1048576,usrquota",
+    "tmpfs_task_scratch_allocated_bytes": 6075473920,
+    "tmpfs_total_bytes": 8034988032,
+    "tmpfs_used_bytes": 6427987968
+  },
+  "scratch": {
+    "allocated_bytes_total": 6075473920,
+    "files": [
+      {
+        "allocated_bytes": 1430249472,
+        "dtype": "float64",
+        "file": "b0.npy",
+        "logical_bytes": 1635778688,
+        "shape": [
+          49152,
+          4160
+        ]
+      },
+      {
+        "allocated_bytes": 1072246784,
+        "dtype": "float64",
+        "file": "b1.npy",
+        "logical_bytes": 1226834048,
+        "shape": [
+          49152,
+          3120
+        ]
+      },
+      {
+        "allocated_bytes": 1429184512,
+        "dtype": "float64",
+        "file": "b3.npy",
+        "logical_bytes": 1635778688,
+        "shape": [
+          49152,
+          4160
+        ]
+      },
+      {
+        "allocated_bytes": 714596352,
+        "dtype": "float32",
+        "file": "u_fftdense.npy",
+        "logical_bytes": 817889408,
+        "shape": [
+          49152,
+          4160
+        ]
+      },
+      {
+        "allocated_bytes": 714596352,
+        "dtype": "float32",
+        "file": "v_dpca_dense.npy",
+        "logical_bytes": 817889408,
+        "shape": [
+          49152,
+          4160
+        ]
+      },
+      {
+        "allocated_bytes": 714596352,
+        "dtype": "float32",
+        "file": "v_fft_dense.npy",
+        "logical_bytes": 817889408,
+        "shape": [
+          49152,
+          4160
+        ]
+      }
+    ],
+    "iq_persisted": false,
+    "logical_bytes_total": 6952059855,
+    "owner": {
+      "identity_manifest_sha256": "3080c324ac5153e0c2bc452a23a59172eac72bb912564b4cb0ea816e788a2725",
+      "iq_persisted": false,
+      "owner": "D2-A-R7-UV V3 exact H0-CAL score scratch",
+      "state": "in_progress"
+    },
+    "path": "/tmp/d2a_r7uv_v3_h0_calibration_scores"
+  },
+  "stage": "V3 H0-CAL",
+  "status": "incomplete; no threshold was fitted and no H0-VER/H1 stage began"
+}

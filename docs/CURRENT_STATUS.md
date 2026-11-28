@@ -1,8 +1,8 @@
 # 当前研究状态
 
-**更新日期：** 2026-11-28
+**更新日期：** 2026-11-29
 **工作分支：** codex/d2-a-r7-uv
-**当前执行任务：** 用户授权的 D2-A-R7-U/V 路线仍在执行。U0–U6、V0和V1已完成；V2的51,200对训练场景和5,000对验证场景已生成四组前端特征，task-owned cache共3,740,898,336 bytes，未保存复数IQ。首个训练尝试因目标range/Doppler索引的调用顺序错误，在反向传播和优化更新前失败；原始失败记录已保留。runner与缓存标签已按证据修正，V1实现指纹登记了技术修订，样本、特征、split、protocol和训练预算未变。匹配V2 CUDA训练已完成，两模型各12,800次更新；checkpoint/history核验通过且训练cache按协议清理。V2独立H0-CAL/H0-VER/H1-DEV评价已完成；V3使用全新身份的L2/L3 H0-CAL/H0-VER与H1-DEV CUDA评价正在AISAR RTX 3050 Laptop `cuda:0`执行。V2 L3独立CPI-Pfa 0.01工作点的H0 exact mixture intervals均覆盖0.01；V-DPCA在L3 recalibrated下的正确关联Pd pilot高于B3/V-FFT，但−10dB Joint接近0且Doppler RMSE仍高。U-FFTDense相对B1的−10dB V2 pilot差仅+0.0013（95% CI [0,+0.0033]），range RMSE ratio上界1.1215。V2是pilot，冻结的V3独立迁移gate不变；完整分层结论见 experiments/D2-A-R7-UV/V2/analysis.md。总协议见 experiments/D2-A-R7-UV/master_protocol.md，V-A实现修订见V1/及V2/failed_attempt_01/。
+**当前执行任务：** 用户授权的 D2-A-R7-U/V 路线仍在执行。U0–U6、V0、V1和V2已完成。V3首轮独立评价在H0-CAL exact-score memmap写入阶段以exit 135（SIGBUS）退出；最后一条进度为1,300/1,536 batches（41,600/49,152 CPI），没有完成CAL阈值拟合，也未开始H0-VER/H1。原始run manifest和scratch元数据保存在 experiments/D2-A-R7-UV/V3/failed_attempt_01/；不可续用的task-owned部分分数文件已在归档后清理。/tmp为启用usrquota的tmpfs；结合退出信号及后续EDQUOT报错，资源诊断强烈怀疑per-user tmpfs quota耗尽，但未测得quota hard limit。V3 implementation amendment 01仅为exact-score scratch增加可选disk-backed根目录，V3将从batch 1按同一身份、checkpoint、protocol和门重放；科学设置没有变化。V2 pilot结果和边界见 experiments/D2-A-R7-UV/V2/analysis.md。
 **U阶段迁移依据：** U-FFTDense−B1在L1 pooled CPI-Pfa 0.01、−10 dB的正确关联Pd差为+0.11377（paired 95% CI [+0.09862,+0.12891]）；pooled H0 exact mixture 95% CI [0.008657,0.010579]覆盖0.01。−10 dB条件H0 CPI-Pfa为0.02609，仍是V3需显式检验的分层稳健性限制。U-RawDense−B0未改善；L1 all-H1参数和Joint护栏通过。Pfa_cell=1e-6仍NOT_VERIFIED。
 **当前资源边界：** U4/U5均在AISAR RTX 3050 Laptop cuda:0完成；U5确定性CUDA运行设置为 CUBLAS_WORKSPACE_CONFIG=:4096:8。U4/U5峰值资源与运行边界见 experiments/D2-A-R7-UV/U4/ 和 U5/runtime.json。V2最多新增一个候选和一个匹配学习控制，各一个seed、12,800 updates、有效batch64；不管理或终止其他GPU进程。
 

@@ -420,18 +420,24 @@ def _fit_calibration_thresholds(
     no_clutter_config: dict[str, Any],
     models: dict[str, torch.nn.Module],
     output_dir: Path,
+    score_scratch_root: Path,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     entries, level_ranges = _stratum_layout(stage, identity, calibration=True)
     total_scenes = sum(int(entry["count"]) for entry in entries)
     masks = method_valid_masks_v(source_config)
     n_valid = {method: int(np.count_nonzero(masks[method])) for method in METHODS_VA}
     required_bytes = sum(total_scenes * n_valid[method] * SCORE_DTYPES[method].itemsize for method in METHODS_VA)
-    scratch = Path(f"/tmp/d2a_r7uv_{stage}_h0_calibration_scores")
+    score_scratch_root = score_scratch_root.expanduser().resolve()
+    score_scratch_root.mkdir(parents=True, exist_ok=True)
+    scratch = score_scratch_root / f"d2a_r7uv_{stage}_h0_calibration_scores"
     if scratch.exists():
         raise FileExistsError(f"calibration scratch already exists; preserving it: {scratch}")
-    free_bytes = shutil.disk_usage(scratch.parent).free
+    free_bytes = shutil.disk_usage(score_scratch_root).free
     if free_bytes < required_bytes + (256 << 20):
-        raise OSError(f"insufficient /tmp space for exact calibration scores: need {required_bytes:,}, have {free_bytes:,}")
+        raise OSError(
+            f"insufficient score scratch space on {score_scratch_root}: "
+            f"need {required_bytes:,}, have {free_bytes:,}"
+        )
     scratch.mkdir()
     owner = {
         "owner": f"D2-A-R7-UV {stage.upper()} exact H0-CAL score scratch",
@@ -597,6 +603,7 @@ def _calibrate_stage(
     no_clutter_config: dict[str, Any],
     models: dict[str, torch.nn.Module],
     checkpoint_hashes: dict[str, str],
+    score_scratch_root: Path,
 ) -> dict[str, Any]:
     output_dir = V2_DIR if stage == "v2" else V3_DIR
     threshold_path = output_dir / "thresholds.json"
@@ -610,6 +617,7 @@ def _calibrate_stage(
         no_clutter_config,
         models,
         output_dir,
+        score_scratch_root,
     )
     u5_thresholds = _read_json(U5_THRESHOLDS_PATH)
     v2_thresholds = _read_json(V2_DIR / "thresholds.json") if stage == "v3" else None
@@ -1539,7 +1547,8 @@ def _migration_gate(h1: dict[str, Any], h0: dict[str, Any], config: dict[str, An
     return result
 
 
-def _run_stage(stage: str) -> dict[str, Any]:
+def _run_stage(stage: str, score_scratch_root: Path = Path("/tmp")) -> dict[str, Any]:
+    score_scratch_root = score_scratch_root.expanduser().resolve()
     config = _load_config()
     identity = _v1_identity(config)
     source_config, no_clutter_config = _source_config(config)
@@ -1576,15 +1585,24 @@ def _run_stage(stage: str) -> dict[str, Any]:
         "checkpoint_sha256": checkpoint_hashes,
         "device": device_info,
         "iq_persisted": False,
+        "score_scratch_root": str(score_scratch_root),
         "completed_stages": [],
         "started_at_local": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
     }
+    if stage == "v3":
+        amendment_path = V3_DIR / "implementation_amendment_01.json"
+        if not amendment_path.is_file():
+            raise FileNotFoundError(f"V3 requires its implementation amendment record: {amendment_path}")
+        run_payload["implementation_amendment"] = {
+            "path": str(amendment_path.relative_to(ROOT)),
+            "sha256": _sha256(amendment_path),
+        }
     _write_json(run_manifest_path, run_payload)
 
     started = time.perf_counter()
     try:
         thresholds = _calibrate_stage(
-            stage, config, identity, source_config, no_clutter_config, models, checkpoint_hashes
+            stage, config, identity, source_config, no_clutter_config, models, checkpoint_hashes, score_scratch_root
         )
         run_payload["completed_stages"].append("H0-CAL threshold fit")
         run_payload["thresholds_sha256"] = _sha256(output_dir / "thresholds.json")
@@ -1638,8 +1656,14 @@ def _run_stage(stage: str) -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", choices=("v2", "v3"), required=True)
+    parser.add_argument(
+        "--score-scratch-root",
+        type=Path,
+        default=Path("/tmp"),
+        help="parent directory for exact H0-CAL score memmaps (default: /tmp)",
+    )
     args = parser.parse_args(argv)
-    result = _run_stage(args.stage)
+    result = _run_stage(args.stage, args.score_scratch_root)
     print(
         f"{args.stage.upper()} evaluation {result['status']}; stages={', '.join(result['completed_stages'])}; "
         f"elapsed={result['wall_seconds']:.1f}s",

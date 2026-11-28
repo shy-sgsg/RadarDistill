@@ -1,11 +1,11 @@
 # RadarDistill 动态研究路线图
 
-**更新时间：** 2026-11-28
+**更新时间：** 2026-11-29
 **权威关系：** 长期使命见 [`RESEARCH_CHARTER.md`](RESEARCH_CHARTER.md)；简要状态见 [`CURRENT_STATUS.md`](CURRENT_STATUS.md)；历史指标和冻结门以对应 protocol、metrics 与阶段审查为准。
 
 ## 当前阶段
 
-**D2-A-R7-U U6与V0已完成，唯一选择V-A；V1.0协议、实现和新seed/scene身份已冻结，整体R7-U/V路线仍在执行。** U-FFTDense在pooled CPI-Pfa 0.01、−10 dB下较B1的正确关联Pd提高+0.11377（paired 95% CI [+0.09862,+0.12891]），pooled H0 exact区间覆盖0.01，并通过all-H1参数和Joint保护。其−10 dB条件H0 CPI-Pfa为0.02609，不能宣称SNR条件Pfa等于nominal。V-A检查L2静止杂波和L3分离/边缘/部分重叠场景的迁移，并将R7-B DPCA作为需独立校准/验证的物理参考；匹配的DPCA前端学习读出用于区分物理算子与学习增量。identity audit检查251,272个planned scene ID、7,853个generator batch seed与历史扫描，碰撞和跨split重叠均为0；no-data AISAR RTX 3050 Laptop `cuda:0` preflight通过。V2的51,200对训练和5,000对验证特征cache已生成；首次训练在零优化更新时因range/Doppler索引顺序缺陷失败，runner与标签按证据修正并保留失败记录。匹配CUDA训练和V2独立H0-CAL/H0-VER/H1-DEV评价均已完成，详细结果见experiments/D2-A-R7-UV/V2/analysis.md。V2中V-DPCA的L3 CPI-Pfa 0.01 pilot检测优于B3和V-FFT，但低SNR Joint及连续Doppler误差仍受限；U-FFTDense迁移pilot未显示决定性低SNR增益。按V1冻结规则执行全新V3独立迁移gate，不据V2 H1改checkpoint、阈值或架构；V3 CUDA评价已启动。
+**D2-A-R7-U U6与V0已完成，唯一选择V-A；V1.0协议、实现和新seed/scene身份已冻结，整体R7-U/V路线仍在执行。** U-FFTDense在pooled CPI-Pfa 0.01、−10 dB下较B1的正确关联Pd提高+0.11377（paired 95% CI [+0.09862,+0.12891]），pooled H0 exact区间覆盖0.01，并通过all-H1参数和Joint保护。其−10 dB条件H0 CPI-Pfa为0.02609，不能宣称SNR条件Pfa等于nominal。V-A检查L2静止杂波和L3分离/边缘/部分重叠场景的迁移，并将R7-B DPCA作为需独立校准/验证的物理参考；匹配的DPCA前端学习读出用于区分物理算子与学习增量。identity audit检查251,272个planned scene ID、7,853个generator batch seed与历史扫描，碰撞和跨split重叠均为0；no-data AISAR RTX 3050 Laptop `cuda:0` preflight通过。V2的51,200对训练和5,000对验证特征cache已生成；首次训练在零优化更新时因range/Doppler索引顺序缺陷失败，runner与标签按证据修正并保留失败记录。匹配CUDA训练和V2独立H0-CAL/H0-VER/H1-DEV评价均已完成，详细结果见experiments/D2-A-R7-UV/V2/analysis.md。V2中V-DPCA的L3 CPI-Pfa 0.01 pilot检测优于B3和V-FFT，但低SNR Joint及连续Doppler误差仍受限；U-FFTDense迁移pilot未显示决定性低SNR增益。按V1冻结规则执行全新V3独立迁移gate，不据V2 H1改checkpoint、阈值或架构；V3首轮在H0-CAL写入exact-score memmap时以exit 135（SIGBUS）中断，最后报告1,300/1,536 batches；没有阈值或VER/H1结果。tmpfs启用usrquota，per-user quota/resource exhaustion是强烈怀疑但未测得hard limit。已归档attempt 01并清理不可续用scratch；V3 implementation amendment 01只切换到ext4 scratch，保持冻结身份、checkpoint、protocol和统计门，从batch 1重放。
 
 **研究总纲 v1.4保持只读。** U/V总协议见 experiments/D2-A-R7-UV/master_protocol.md；U6/V0证据见 experiments/D2-A-R7-UV/U6/RESEARCH_REVIEW.md 与 V0/DECISION.json。
 
