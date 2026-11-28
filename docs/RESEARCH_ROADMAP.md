@@ -5,13 +5,9 @@
 
 ## 当前阶段
 
-**D2-A-R7-U/V 整体路线已由用户授权并进入执行。** U0–U5已完成：U4两模型在AISAR RTX 3050 Laptop `cuda:0`以FP32完成各12,800 updates、8次固定训练集遍历；U5正式完成独立CAL/VER/H1-DEV评价。U6正在按冻结门生成能力表、配对分析和图。U5初步证据显示U-FFTDense在pooled CPI-Pfa 0.01下改善−10 dB正确关联Pd，但同一全局阈值的−10 dB H0分层Pfa高于B1；完整门控与解释见U6阶段报告。
+**D2-A-R7-U U6与V0已完成，唯一选择V-A；整体R7-U/V路线仍在执行。** U-FFTDense在pooled CPI-Pfa 0.01、−10 dB下较B1的正确关联Pd提高+0.11377（paired 95% CI [+0.09862,+0.12891]），pooled H0 exact区间覆盖0.01，并通过all-H1参数和Joint保护。其−10 dB条件H0 CPI-Pfa为0.02609，不能宣称SNR条件Pfa等于nominal。V-A将检查L2静止杂波和L3分离/边缘/部分重叠场景的迁移，并将R7-B DPCA作为需独立校准/验证的物理参考；匹配的DPCA前端学习读出用于区分物理算子与学习增量。V1 protocol和新seed/scene身份冻结前不生成V数据。
 
-**最近完成的科学阶段仍为 D2-A-R7-T。** 其 CA-CFAR 在 L1 的 pooled cell-Pfa 有限工作点已测量，低 SNR Pd 与目标关联/Joint 的差距为可检验问题；raw FFT 全局阈值存在 SNR 分层失配。R7-T 的 G0–G4 PASS、G5 CHARACTERIZED、G6 MEASURED；Pfa_cell=1e-6 仍 NOT_VERIFIED。旧结果和协议保持冻结。
-
-U/V 依次执行 U0–U6、按 U6 唯一选择一条 V-A/B/C/D、V1–V4，并只在整个授权范围结束后提交一次独立 ChatGPT 审查请求。当前总协议见 experiments/D2-A-R7-UV/master_protocol.md。总纲 v1.4 未修改。
-
-### R5/R6历史结果摘要
+**研究总纲 v1.4保持只读。** U/V总协议见 experiments/D2-A-R7-UV/master_protocol.md；U6/V0证据见 experiments/D2-A-R7-UV/U6/RESEARCH_REVIEW.md 与 V0/DECISION.json。
 
 R5-A容量与训练预算在单seed开发数据上有局部改善但未证明达到学习上限；受测TFAS候选停止。R5-C和R6-G都没有证明K3/K2-local教师知识在truth-only之外稳定改善学生。R6-C扩大模型规模提高部分joint指标但C3低虚警门失败；R6-F原生CE-TCN链在开发集任务指标较强，C3六格门仍失败；R6-H CNN-SSM主端点增益伴随range保护失败；R6-I和R6-J4均未通过完整晋级保护。细节以冻结protocol、metrics和阶段报告为准。
 

@@ -1,3 +1,12 @@
+## 2026-11-28：完成 R7-U U6/V0，选择 V-A 静止杂波协同验证
+
+- **证据：** U5在新L1 split完成98,304 H0-CAL、98,304 H0-VER和6,144 H1-DEV CPI；R7-T batch score/local-peak parity为零分数差、零mask不匹配。U6从同一提交 ac82c3b 的冻结输出生成六张能力/配对表和十张图，分析见 experiments/D2-A-R7-UV/U6/RESEARCH_REVIEW.md。
+- **主门：** pooled CPI-Pfa 0.01、−10 dB下，U-FFTDense−B1正确关联Pd差+0.11377（配对95% CI [+0.09862,+0.12891]）；U-FFTDense pooled H0 CPI-Pfa=0.009552，保守exact mixture 95% CI [0.008657,0.010579]覆盖0.01；all-H1 Range/Doppler RMSE比0.79093/0.83488，区间上界0.86393/0.90118；0/+10 dB Joint差区间下界均高于−0.02。U-RawDense−B0主Pd差−0.15283（95% CI [−0.16993,−0.13671]），未通过。
+- **关键限制：** U-FFTDense同一pooled threshold下−10 dB条件H0 CPI-Pfa=0.02609，0dB=0.00256、+10dB无事件；主门按冻结的pooled exact mixture规则通过，但不等于每个SNR都达到0.01。Detected-H1子集在−10dB的Range/Doppler RMSE也高于B1，须与all-H1未阈值top-score诊断分开报告。
+- **V0裁决：** 按冻结决策树唯一选择 **V-A**。问题是U-FFTDense的L1低SNR收益能否迁移至静止杂波L2/L3，以及审计过的DPCA/FFT前端在配对学习读出后是否有增量。R7-B只证明声明合成几何的DPCA物理计算与数值一致性，不证明B3检测阈值、Pd或教师资格；V阶段需对B3用独立H0数据校准并验证。
+- **替代路线：** 不选V-B，因为当前候选通过all-H1参数和Joint护栏；不选V-C，因为主任务及pooled H0门通过；不选V-D，因为scene/样本审计、阈值隔离与R7-T parity未发现实质实现/统计缺陷。
+- **停止条件与边界：** V1必须在生成V数据前冻结方法、物理输入、匹配对照、种子/scene身份、L2/L3样本量、阈值迁移与重校准、统计、资源和停止门。失败保留为负结果，不添加第二机制。总纲v1.4、U5阈值、历史协议、final blind和1e-6边界保持不变。
+
 ## 2026-11-26：D2-A-R7-T 完成有限 cell-level 检测研究；CONTINUE 至新 protocol 设计
 
 - **结果：** protocol v1.1 完成 86,016 个唯一 L1 synthetic CPI。G0–G4通过，G5有限工作点已刻画，G6 H1检测/参数/Joint完整测量。CA-CFAR global pooled Pfa 为1e-2: 0.010005（95% CPI-cluster CI [0.009990,0.010020]）、1e-3: 0.0009952（[0.000990,0.001000]）；fixed-CUT family upper仍高于nominal。Raw FFT pooled接近nominal但SNR分层严重失配。−10dB CA-CFAR Pd=0.9927、target-near=0.8989、Joint=0.8208。

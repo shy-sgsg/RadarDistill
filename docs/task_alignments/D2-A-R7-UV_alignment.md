@@ -42,3 +42,13 @@
 - **实现与替代：** [`U5/implementation_report.md`](../../experiments/D2-A-R7-UV/U5/implementation_report.md)和U5 runner采用batch向量化R7-T基线，以保留全部注册样本并做R7-T逐场景parity gate；仍保留相同IQ边界、原有效CUT mask和传统估计器。临时保存校准分数仅供higher-order-statistic计算，CAL阈值落盘后删除，不缓存IQ。
 - **成功/失败含义：** 成功门和停止条件沿用master protocol及decision_rules；单seed结果只作本研究范围的探索性证据。若parity、身份/真值重放或统计一致性失败，停止U5正式评分并保留故障证据，不从VER/H1选替代阈值或模型。
 - **当前状态：** operational protocol和runner已冻结；截至此记录尚未生成、检查或校准任何U5 CAL/VER/H1评分。正式评价按CAL→VER→H1顺序执行。
+
+
+## U6 能力综合与 V0 唯一路线选择
+
+- **研究问题/目标：** 判断R7-U Dense CUT候选能否在相同冻结统计口径下改善低SNR关联检测，是否保住连续参数与Joint，并据预注册树选择唯一V路线。
+- **证据：** 六张U6表、十张图及正式综合分析位于 experiments/D2-A-R7-UV/U6/；所有表由 U5 H0-VER/H1-DEV及 U4训练、U5 runtime/threshold产物构建。工作点、配对分母、区间和图的限制见 U6/RESEARCH_REVIEW.md。
+- **关键裁决证据：** U-FFTDense−B1在pooled CPI-Pfa 0.01、−10dB的正确关联Pd差+0.11377（配对95% CI [+0.09862,+0.12891]）；pooled exact H0区间[0.008657,0.010579]覆盖0.01；all-H1 Range/Doppler RMSE比区间上界分别0.86393/0.90118；其他SNR Joint门通过。RawDense−B0主差为负且区间完全小于0。
+- **重要替代解释/限制：** U-FFTDense的−10dB条件H0 CPI-Pfa 0.02609，说明pooled qualification掩盖SNR条件偏移；all-H1 top-score参数误差不是thresholded detection subset误差。仅单训练seed和一个L1开发集，不构成blind、跨seed或普遍架构结论。
+- **优先理由与V0：** 冻结决策树进入情况A，唯一选择V-A；在保留B0/B1的同时把R7-B审计过的DPCA+FFT作为需要新校准的物理参考，并测试相同DPCA输入下的学习dense读出。R7-B不提供detector threshold/Pd资格。
+- **V1成功/失败含义及停止：** 用全新V2/V3 seed/scene身份与独立H0 CAL/VER/H1，覆盖L2静止杂波、L3 separated/near_clutter_edge/partial_overlap；分别报告U1 L1阈值迁移和L3重新校准。若收益、虚警或参数/Joint保护失败，则停止该候选并保留负结果；不改U5门、不扩第二机制。V数据生成前完成身份重扫及protocol冻结。

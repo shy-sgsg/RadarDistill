@@ -5,9 +5,9 @@ U,U2,complete,RawDense+FFTDense+truth_loss,U1,source and shape parity
 U,U3,complete,physics+gradient+overfit tests,U2,all engineering gates
 U,U4,complete,two checkpoints+logs+validation analysis,U3,training budget and validation-only extension decision
 U,U5,complete,H0-CAL thresholds+H0-VER/H1-DEV metrics,U4,frozen independent calibration and evaluation
-U,U6,in_progress,capability tables+review,U5,frozen promotion rules
-V,V0,conditional,U decision JSON,U6,select exactly one branch
-V,V1,conditional,selected branch protocol,V0,freeze before V data
+U,U6,complete,capability tables+review,U5,frozen promotion rules
+V,V0,complete,U decision JSON,U6,select exactly one branch
+V,V1,in_progress,V-A selected branch protocol,V0,freeze before V data
 V,V2,conditional,matched pilot or inference results,V1,actual route dependent
 V,V3,conditional,L2/L3 results,V2,independent H0/H1
 V,V4,conditional,comprehensive report+review request,V3,whole route closure

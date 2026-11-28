@@ -816,3 +816,8 @@ P0-E005 已执行，继续价值门仍未通过，**P1 不启动**。显式相�
 - **预注册主端点：** 在全局pooled CPI-Pfa 0.01工作点，U-FFTDense−B1在−10 dB正确关联Pd差`+0.11377`（paired 95% CI `[+0.09862,+0.12891]`）；U-RawDense−B0为`−0.15283`（`[−0.16993,−0.13671]`）。U-FFTDense相对B1的全H1 Range/Doppler RMSE比为`0.791/0.835`，95%区间上界`0.864/0.901`；0和10 dB的Joint差为`+0.01172/+0.00928`，均满足冻结的非劣门。
 - **虚警限定：** U-FFTDense pooled H0 CPI-Pfa=`0.009552`，保守exact 95% CI `[0.008657,0.010579]`覆盖0.01；但固定全局阈值下−10 dB分层Pfa=`0.02609`（exact CI `[0.02439,0.02788]`），B1对应`0.008667`。报告区分pooled资格与低SNR条件虚警，不声称分层同Pfa；cell/CPI和候选统计已完整归档。
 - **影响与下一步：** U-FFTDense满足冻结pooled H0资格及U6主收益、参数和Joint门；分层虚警偏移在U6/V-A中作为解释边界和复杂场景迁移问题继续测量。完整指标见[`U5/h0_verification.json`](../experiments/D2-A-R7-UV/U5/h0_verification.json)、[`U5/h1_development_metrics.json`](../experiments/D2-A-R7-UV/U5/h1_development_metrics.json)。
+
+
+## 2026-11-28：D2-A-R7-U U6完成，V0选择V-A
+
+R7-U能力分析由 scripts/build_d2a_r7uv_u6.py 从U5冻结输出生成六张表、十张图和 experiments/D2-A-R7-UV/U6/RESEARCH_REVIEW.md。pooled CPI-Pfa 0.01、−10dB下，U-FFTDense−B1正确关联Pd差+0.11377（paired 95% CI [+0.09862,+0.12891]），pooled exact H0区间[0.008657,0.010579]覆盖nominal；all-H1 Range/Doppler RMSE ratio上界为0.86393/0.90118，其他SNR Joint门通过。U-RawDense−B0没有收益。U-FFTDense的−10dB条件H0 CPI-Pfa=0.02609仍为主要稳健性限制，不能将pooled qualification表述为分层equal-Pfa。按冻结decision tree，V0唯一选择V-A，验证静止杂波迁移及DPCA/FFT前端学习读出增量；DPCA须在V中独立校准/验证检测门限。下一步冻结V1和全新V seed/scene身份后再生成数据。

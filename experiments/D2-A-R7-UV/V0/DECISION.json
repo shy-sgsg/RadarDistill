@@ -1,0 +1,119 @@
+{
+  "experiment_id": "D2-A-R7-UV",
+  "protocol_version": "1.6",
+  "decision_stage": "V0",
+  "decision_status": "COMPLETE",
+  "selected_branch": "V-A",
+  "selected_branch_name": "Difficult-scene physical-learning cooperation",
+  "decision_date": "2026-11-28",
+  "evidence_commit": "ac82c3b",
+  "evidence_paths": [
+    "experiments/D2-A-R7-UV/U6/RESEARCH_REVIEW.md",
+    "experiments/D2-A-R7-UV/U6/detection_capability.csv",
+    "experiments/D2-A-R7-UV/U6/h0_false_alarm_capability.csv",
+    "experiments/D2-A-R7-UV/U6/continuous_parameter_capability.csv",
+    "experiments/D2-A-R7-UV/U6/paired_method_differences.csv",
+    "experiments/D2-A-R7-UV/U6/inference_cost.csv",
+    "experiments/D2-A-R7-UV/U6/model_training_information.csv",
+    "experiments/D2-A-R7-UV/U6/figure_01_pd_by_snr.png",
+    "experiments/D2-A-R7-UV/U6/figure_02_cell_vs_cpi_pfa.png",
+    "experiments/D2-A-R7-UV/U6/figure_03_fixed_threshold_snr_pfa.png",
+    "experiments/D2-A-R7-UV/U6/figure_04_range_rmse_by_snr.png",
+    "experiments/D2-A-R7-UV/U6/figure_05_doppler_rmse_by_snr.png",
+    "experiments/D2-A-R7-UV/U6/figure_06_joint_by_snr.png",
+    "experiments/D2-A-R7-UV/U6/figure_07_paired_gain_ci.png",
+    "experiments/D2-A-R7-UV/U6/figure_08_representative_score_maps.png",
+    "experiments/D2-A-R7-UV/U6/figure_09_h0_false_candidate_distribution.png",
+    "experiments/D2-A-R7-UV/U6/figure_10_cost_vs_primary_pd.png"
+  ],
+  "trigger_evidence": {
+    "primary_workpoint": "pooled CPI-Pfa 0.01",
+    "primary_snr_db": -10,
+    "primary_comparison": "U-FFTDense minus B1",
+    "correct_associated_pd_difference": 0.11376953125,
+    "paired_95_ci": [
+      0.09862060546875002,
+      0.12890625
+    ],
+    "minimum_point_gain": 0.02,
+    "pooled_h0_cpi_pfa": 0.009552001953125,
+    "pooled_h0_exact_mixture_95_ci": [
+      0.008657389234264602,
+      0.010579080315040472
+    ],
+    "pooled_h0_cluster_bootstrap_95_ci": [
+      0.00897216796875,
+      0.010162353515625
+    ],
+    "conditional_h0_cpi_pfa_by_snr": {
+      "0": 0.0025634765625,
+      "-10": 0.026092529296875,
+      "+10": 0
+    },
+    "all_h1_range_rmse_ratio_vs_b1": {
+      "point": 0.7909287689335396,
+      "paired_95_ci": [
+        0.7178632390548186,
+        0.8639303156478703
+      ],
+      "maximum_upper_bound": 1.1
+    },
+    "all_h1_wrapped_doppler_rmse_ratio_vs_b1": {
+      "point": 0.8348771314139873,
+      "paired_95_ci": [
+        0.7707810832809027,
+        0.9011799911885772
+      ],
+      "maximum_upper_bound": 1.1
+    },
+    "other_snr_joint_difference_vs_b1": {
+      "0": {
+        "point": 0.01171875,
+        "paired_95_ci": [
+          0.00732421875,
+          0.0166015625
+        ]
+      },
+      "+10": {
+        "point": 0.00927734375,
+        "paired_95_ci": [
+          0.00439453125,
+          0.0146484375
+        ]
+      },
+      "minimum_ci_lower_bound": -0.02
+    },
+    "rawdense_primary_difference_vs_b0": -0.15283203125,
+    "rawdense_primary_95_ci": [
+      -0.16993408203125,
+      -0.13670654296875007
+    ],
+    "integrity_gates": {
+      "r7_t_batched_score_and_peak_mask_parity": "PASS; zero score differences and zero mask mismatches",
+      "registered_h0_cal_ver_h1_counts": "PASS; 98,304 / 98,304 / 6,144",
+      "threshold_source": "H0-CAL only",
+      "h0_ver_h1_feedback_to_threshold_or_model": false
+    }
+  },
+  "rationale": "At least one registered learner passes the primary gain, pooled H0 qualification, all-H1 parameter guard and Joint guards. U-FFTDense is the only eligible learner. Therefore the frozen decision tree selects V-A. The elevated -10 dB conditional H0 CPI-Pfa is retained as an explicit limitation and V-A robustness target; the pooled qualification is the predeclared gate.",
+  "research_question": "Does the U-FFTDense low-SNR association gain persist under L2/L3 static clutter, and does an audited DPCA/FFT physical front end gain from a learned dense readout?",
+  "comparisons": [
+    "Traditional FFT/local detection (B0 and B1)",
+    "Audited DPCA/FFT physical reference (B3), with fresh V-stage H0 calibration and independent verification; R7-B only qualifies physical implementation, not a detection threshold or Pd",
+    "Frozen R7-U best learner U-FFTDense transferred to new V scenes",
+    "Matched DPCA physical front end with a learned dense readout, compared with its same-front-end deterministic physical control"
+  ],
+  "v2_training_budget": "Conditional. If the V1 mechanism needs learning, at most one candidate plus one matched learned control, each one seed, 12,800 updates, effective batch 64, same training scenes/order and optimizer schedule. Reuse the frozen U-FFTDense checkpoint only as a separately labelled transfer baseline. No training if it is not required.",
+  "next_step": "Freeze V-A protocol, implementation identity, fresh seed/scene sub-blocks, H0/H1 sizes, thresholds and stop rules in V1 before generating any V data.",
+  "stop_conditions": [
+    "Do not alter the U5/U6 thresholds or gates after observing V results.",
+    "Stop the selected V candidate if it fails the registered detection/false-alarm/parameter/Joint protections.",
+    "Do not add a second mechanism or third learned arm.",
+    "Keep final blind sealed and do not claim 1e-6 qualification."
+  ],
+  "excluded_routes": {
+    "V-B": "Not selected: U-FFTDense passes the all-H1 parameter and Joint guards.",
+    "V-C": "Not selected: U-FFTDense passes the primary gain and pooled H0 gates.",
+    "V-D": "Not selected: U5 identity/count checks and R7-T parity passed; no material scoring or threshold defect found."
+  }
+}

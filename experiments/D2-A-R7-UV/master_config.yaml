@@ -1,7 +1,7 @@
 experiment:
   id: D2-A-R7-UV
   protocol_version: "1.6"
-  status: u6_in_progress
+  status: v1_design_in_progress
   freeze_date: "2026-11-28"
   charter_version: "1.4"
   source_commit: "6942b3d5eefcd73cce496ca831f4bf19d1f90ac2"
