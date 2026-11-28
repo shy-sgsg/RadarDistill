@@ -829,3 +829,10 @@ R7-U能力分析由 scripts/build_d2a_r7uv_u6.py 从U5冻结输出生成六张�
 - **实现冻结：** V1 protocol/config与运行源码及直接依赖SHA记录在实现manifest。配对训练固定两种37,345参数readout、每模型12,800次FP32 AdamW更新、有效batch64；阈值/CAL/VER/H1数据身份和V3主门、参数/Joint护栏已固定。详细范围及工程证据见[`V1/implementation_report.md`](../experiments/D2-A-R7-UV/V1/implementation_report.md)。
 - **工程核查与入口门：** Python compile、AISAR入口导入、source physics/hash一致性、readout参数/形状/初始化、synthetic H0 summary、paired H1 bootstrap及V3迁移门分支检查通过。AISAR RTX 3050 Laptop `cuda:0` no-data preflight实际GPU forward通过，输出`[2,130,32]`且matched initialization parity成立；CUBLAS确定性环境正确，generator未调用。首次bookkeeping failure及修复被分别保留。以上实现检查不是科研性能结果。下一步才允许V2特征cache与训练。
 - **停止/解释：** V1只冻结方法和身份，不支持L2/L3检测/虚警/参数或KD结论。数据重放、配对、B0/B1和B3 parity、checkpoint SHA、样本量或CUDA任一失败则停止正式评分并保留故障记录；V3主门失败时按协议停止当前V-A，不放宽阈值或扩模型/预算。
+
+
+## 2026-11-28：D2-A-R7-U/V V2训练cache准备与技术修正；CUDA重试进行中
+
+- **数据与工程：** 按V1冻结身份生成51,200对训练场景和5,000对验证场景，缓存V-FFT/V-DPCA的H0/H1 float32特征，共3,740,898,336 bytes；未保存复数IQ。56,200对场景完整检查身份、SNR、目标速度和H0/H1配对，首批train/validation通过B0/B3前端parity。
+- **失败与原因：** 首次正式V2训练在首个loss计算阶段失败，错误为`target range index is outside the dense map`；没有执行反向传播或optimizer update，也未生成checkpoint。根因是cache runner把`target_cut_indices`的`(range, Doppler)`返回值反向赋值。原始run和traceback保存在[`V2/failed_attempt_01/`](../experiments/D2-A-R7-UV/V2/failed_attempt_01/)。
+- **修正与状态：** 按U3/U4已验证顺序修正runner，并在首个更新前验证两个split的索引维度。已有cache仅交换range/Doppler标签数组，原数组与前后SHA记录保留；没有重新调用生成器，cache大小、样本、特征、split和V1训练protocol不变。V1 implementation manifest及amendment已记录源码指纹修订并提交`1c29df5`。AISAR RTX 3050 Laptop `cuda:0`上的匹配训练重试正在进行，冻结预算仍为两个模型各12,800次FP32 AdamW更新、有效batch64；尚无V2性能或阈值评价结果。

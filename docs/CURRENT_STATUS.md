@@ -2,7 +2,7 @@
 
 **更新日期：** 2026-11-28
 **工作分支：** codex/d2-a-r7-uv
-**当前执行任务：** 用户授权的 D2-A-R7-U/V 路线仍在执行。U0–U6、V0和V1已完成；U4两模型各完成12,800次FP32 CUDA更新，U5完成98,304 H0-CAL、98,304 H0-VER和6,144 H1-DEV CPI。V0唯一选择V-A；V1.0方法、实现指纹及新seed/scene身份已冻结，审计零碰撞；AISAR RTX 3050 Laptop `cuda:0` no-data/model preflight通过，尚未生成V阶段数据。下一步按冻结身份准备V2训练特征cache。总协议见 experiments/D2-A-R7-UV/master_protocol.md，V-A冻结细则与preflight证据见 experiments/D2-A-R7-UV/V1/。
+**当前执行任务：** 用户授权的 D2-A-R7-U/V 路线仍在执行。U0–U6、V0和V1已完成；V2的51,200对训练场景和5,000对验证场景已生成四组前端特征，task-owned cache共3,740,898,336 bytes，未保存复数IQ。首个训练尝试因目标range/Doppler索引的调用顺序错误，在反向传播和优化更新前失败；原始失败记录已保留。runner与缓存标签已按证据修正，V1实现指纹登记了技术修订，样本、特征、split、protocol和训练预算未变。匹配V2 CUDA重试当前正在AISAR RTX 3050 Laptop `cuda:0`执行；尚未开始阈值评价或V3数据生成。总协议见 experiments/D2-A-R7-UV/master_protocol.md，V-A冻结与技术修订见 experiments/D2-A-R7-UV/V1/及V2/failed_attempt_01/。
 **最新任务性能结果：** U-FFTDense−B1在pooled CPI-Pfa 0.01、−10 dB的正确关联Pd差为+0.11377（paired 95% CI [+0.09862,+0.12891]）；pooled H0 exact mixture 95% CI [0.008657,0.010579]覆盖0.01。−10 dB条件H0 CPI-Pfa为0.02609，是V-A需显式检验的分层稳健性限制。U-RawDense−B0未改善；all-H1参数和Joint护栏通过。Pfa_cell=1e-6仍NOT_VERIFIED。
 **当前资源边界：** U4/U5均在AISAR RTX 3050 Laptop cuda:0完成；U5确定性CUDA运行设置为 CUBLAS_WORKSPACE_CONFIG=:4096:8。U4/U5峰值资源与运行边界见 experiments/D2-A-R7-UV/U4/ 和 U5/runtime.json。V2最多新增一个候选和一个匹配学习控制，各一个seed、12,800 updates、有效batch64；不管理或终止其他GPU进程。
 
