@@ -2,9 +2,9 @@
 
 **更新日期：** 2026-11-28
 **工作分支：** codex/d2-a-r7-uv
-**当前执行任务：** 用户已授权完整 D2-A-R7-U/V 路线。U0–U3已完成；U3两模型均通过16固定Train场景、200更新的CPU工程学习门，loss分别降低99.803%与99.780%，且目标CUT相对配对H0为正、H1目标背景margin增加。该结果只说明实现能拟合固定场景，不是泛化或性能证据。U4正式训练已在AISAR RTX 3050 Laptop `cuda:0` 启动，protocol v1.6冻结最大25,600步cosine和匹配的初始化/顺序seed。runner二次预检通过；U-RawDense初始可恢复checkpoint已写，首个400步验证尚未到达。两模型顺序执行，不终止其他GPU进程。路线和门槛见 experiments/D2-A-R7-UV/master_protocol.md。
+**当前执行任务：** 用户已授权完整 D2-A-R7-U/V 路线。U0–U4已完成；U3两模型通过固定16场景CPU工程学习门，U4两模型在AISAR RTX 3050 Laptop `cuda:0`各完成12,800次FP32更新、409,600次配对场景曝光与8遍训练集遍历。两者best validation均在update 9,600；冻结延长规则未触发，训练末validation高于best。U3/U4仅是工程学习和truth-only validation证据，不是检测泛化或性能结果。下一阶段为依冻结H0-CAL阈值、H0-VER/H1-DEV做一次独立U5评价；路线和门槛见 experiments/D2-A-R7-UV/master_protocol.md。
 **最新科研结果：** 仍为 R7-T：CA-CFAR 在 L1 pooled cell-Pfa 1e-2/1e-3 分别为 0.0100051/0.000995206；-10 dB Pd=0.992676、Joint=0.820801。fixed-CUT familywise 上界高于 nominal；Pfa_cell=1e-6 仍 NOT_VERIFIED。R7-T 历史结果保持不变。
-**当前资源边界：** U3 CPU工程运行本身没有调用GPU。U4正式runner已通过host CUDA/driver检查；启动时nvidia-smi报告GPU利用率45%、1,432/4,096 MiB显存使用，Torch报告约2.45 GB free。其他GPU进程未触碰；启动资源证据见[`U4/environment.json`](../experiments/D2-A-R7-UV/U4/environment.json)。
+**当前资源边界：** U4在目标RTX 3050 Laptop `cuda:0`上顺序完成，两模型microbatch均保持32且未用OOM回退；validation log观测的peak allocated为578,937,856/457,054,208 bytes。启动时GPU占用与Torch可用显存见[`U4/environment.json`](../experiments/D2-A-R7-UV/U4/environment.json)，完整曲线和checkpoint digest见U4产物。
 
 **R6-I阶段结果：** R6-I单斜率可观测尺度校正未通过P7准入：C3 pooled Pfa只下降`0.00905`（未达到0.01门），overall Pd差`−0.01921`（95% CI `[-0.02230,-0.01611]`，未通过非劣门），C3六格familywise虚警仍失败。校正使C3 pooled Pfa从`0.09985`降至`0.09080`，但SNR=10 dB三格Pfa升至`0.1742–0.1836`；因此总体改善掩盖逐格失稳。重算的13个指标组与保存值完全一致。详见[R6-I分析](../experiments/D2-A-R6/R6-I/analysis.md)与[阶段报告](stage_reviews/D2-A-R6I_review.md)。
 **R6-H背景结果：** 三臂均在seed808下完成25,600次FP32 CUDA更新及独立开发评价。CNN-SSM相对CE-TCN的C2+C3 joint差为`+0.03016`（97.5%配对CI `[+0.02214,+0.03798]`），通过主端点，但Range RMSE比为`1.070`（区间上界`1.165`），未过1.05保护；三臂均未通过C3六格familywise Pfa门，CNN-SSM在最难C3 partial-overlap/SNR0格Pfa点值为`0.1048`。详见[R6-H分析](../experiments/D2-A-R6/R6-H/analysis.md)和[阶段报告](stage_reviews/D2-A-R6H_review.md)。

@@ -1,0 +1,35 @@
+{
+  "decision_source": "truth_only_validation_only",
+  "extend_both": false,
+  "models": {
+    "U-FFTDense": {
+      "previous_median": 0.016183526633679866,
+      "recent_median": 0.016260765253193678,
+      "relative_improvement": -0.004772669224831949,
+      "triggers_extension": false
+    },
+    "U-RawDense": {
+      "previous_median": 0.15487403398156166,
+      "recent_median": 0.15960410444140435,
+      "relative_improvement": -0.030541404122048164,
+      "triggers_extension": false
+    }
+  },
+  "previous_updates": [
+    9200,
+    9600,
+    10000,
+    10400,
+    10800
+  ],
+  "protocol_version": "1.6",
+  "recent_updates": [
+    11200,
+    11600,
+    12000,
+    12400,
+    12800
+  ],
+  "relative_improvement_threshold": 0.01,
+  "selected_update_budget": 12800
+}

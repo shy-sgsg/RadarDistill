@@ -1,0 +1,72 @@
+{
+  "models": {
+    "U-FFTDense": {
+      "best_update": 9600,
+      "best_validation_loss": 0.015551513869315386,
+      "checkpoints": {
+        "best": {
+          "path": "U-FFTDense/best.pt",
+          "sha256": "98c34e6664fcd1b8cac60b6b648d65c76c06d80a30857b8627a4a094ffd422c9"
+        },
+        "initial": {
+          "path": "U-FFTDense/initial.pt",
+          "sha256": "b3ea0558de0d1f3b43d65e69bfee96195a9851ea3c3fe401e4832ee97d2e9027"
+        },
+        "last_recoverable": {
+          "path": "U-FFTDense/last.pt",
+          "sha256": "ddddd7faddbf7189a8043323b1bb2b155f5495d4664ac503a90e9d732ecae7aa"
+        }
+      },
+      "effective_batch_cpi": 64,
+      "fixed_train_traversals": 8.0,
+      "gpu_peak_allocated_bytes_observed_at_validation": 457054208,
+      "learning_rate_at_stop": 0.0005050303740060659,
+      "learning_rate_schedule": "AdamW cosine 0.001 to 0.00001, frozen 25600 horizon; stopped at 12800",
+      "microbatch_pairs": 32,
+      "model_id": "U-FFTDense",
+      "oom_fallback_used": false,
+      "optimizer_updates": 12800,
+      "order_seed": 2026112802,
+      "paired_scene_exposures": 409600,
+      "parameter_count": 37345,
+      "training_seed": 2026112801,
+      "training_wall_seconds": 3031.1136261530046,
+      "unique_training_paired_scenes": 51200
+    },
+    "U-RawDense": {
+      "best_update": 9600,
+      "best_validation_loss": 0.149853016269207,
+      "checkpoints": {
+        "best": {
+          "path": "U-RawDense/best.pt",
+          "sha256": "b92a7777a0fddd46bb970cf3fff97907f48d3ca0d6154675e18bf4b8d50c1b4b"
+        },
+        "initial": {
+          "path": "U-RawDense/initial.pt",
+          "sha256": "846c2adb1d6aae599259f72ae251834b898d6a0eb04ba888215cc4480890e60e"
+        },
+        "last_recoverable": {
+          "path": "U-RawDense/last.pt",
+          "sha256": "89b9058fc33b9d8d5264e462bfac98ce5d73cea7ac8bb69ba40f6906a07da5ee"
+        }
+      },
+      "effective_batch_cpi": 64,
+      "fixed_train_traversals": 8.0,
+      "gpu_peak_allocated_bytes_observed_at_validation": 578937856,
+      "learning_rate_at_stop": 0.0005050303740060659,
+      "learning_rate_schedule": "AdamW cosine 0.001 to 0.00001, frozen 25600 horizon; stopped at 12800",
+      "microbatch_pairs": 32,
+      "model_id": "U-RawDense",
+      "oom_fallback_used": false,
+      "optimizer_updates": 12800,
+      "order_seed": 2026112802,
+      "paired_scene_exposures": 409600,
+      "parameter_count": 36165,
+      "training_seed": 2026112801,
+      "training_wall_seconds": 2470.356481386989,
+      "unique_training_paired_scenes": 51200
+    }
+  },
+  "protocol_version": "1.6",
+  "status": "U4_TRAINING_COMPLETE"
+}

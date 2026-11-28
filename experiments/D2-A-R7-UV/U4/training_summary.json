@@ -1,0 +1,69 @@
+{
+  "extension_decision": {
+    "decision_source": "truth_only_validation_only",
+    "extend_both": false,
+    "models": {
+      "U-FFTDense": {
+        "previous_median": 0.016183526633679866,
+        "recent_median": 0.016260765253193678,
+        "relative_improvement": -0.004772669224831949,
+        "triggers_extension": false
+      },
+      "U-RawDense": {
+        "previous_median": 0.15487403398156166,
+        "recent_median": 0.15960410444140435,
+        "relative_improvement": -0.030541404122048164,
+        "triggers_extension": false
+      }
+    },
+    "previous_updates": [
+      9200,
+      9600,
+      10000,
+      10400,
+      10800
+    ],
+    "protocol_version": "1.6",
+    "recent_updates": [
+      11200,
+      11600,
+      12000,
+      12400,
+      12800
+    ],
+    "relative_improvement_threshold": 0.01,
+    "selected_update_budget": 12800
+  },
+  "formal_training": true,
+  "iq_persisted": false,
+  "models": {
+    "U-FFTDense": {
+      "best_checkpoint_update": 9600,
+      "best_validation_loss": 0.015551513869315386,
+      "elapsed_seconds": 3031.1136261530046,
+      "fixed_train_traversals": 8.0,
+      "formal_training": true,
+      "learning_rate_at_stop": 0.0005050303740060659,
+      "microbatch_pairs_final": 32,
+      "model_id": "U-FFTDense",
+      "paired_scene_exposures": 409600,
+      "status": "budget_complete",
+      "updates": 12800
+    },
+    "U-RawDense": {
+      "best_checkpoint_update": 9600,
+      "best_validation_loss": 0.149853016269207,
+      "elapsed_seconds": 2470.356481386989,
+      "fixed_train_traversals": 8.0,
+      "formal_training": true,
+      "learning_rate_at_stop": 0.0005050303740060659,
+      "microbatch_pairs_final": 32,
+      "model_id": "U-RawDense",
+      "paired_scene_exposures": 409600,
+      "status": "budget_complete",
+      "updates": 12800
+    }
+  },
+  "protocol_version": "1.6",
+  "status": "U4_TRAINING_COMPLETE"
+}

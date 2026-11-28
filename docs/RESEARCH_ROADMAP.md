@@ -1,11 +1,11 @@
 # RadarDistill 动态研究路线图
 
-**更新时间：** 2026-11-27
+**更新时间：** 2026-11-28
 **权威关系：** 长期使命见 [`RESEARCH_CHARTER.md`](RESEARCH_CHARTER.md)；简要状态见 [`CURRENT_STATUS.md`](CURRENT_STATUS.md)；历史指标和冻结门以对应 protocol、metrics 与阶段审查为准。
 
 ## 当前阶段
 
-**D2-A-R7-U/V 整体路线已由用户授权并进入执行。** U0–U3已完成：U1建立独立身份/真值数据，U2固定并实现两种truth-only Dense学生，U3两模型都通过固定16场景CPU工程学习门（200 updates；RawDense/FFTDense loss降幅99.803%/99.780%）。U3证据仅是固定场景拟合，不支持泛化或任务收益判断，H-U1/H-U2仍为PROPOSED。U4两模型正式CUDA训练已启动于AISAR RTX 3050 Laptop `cuda:0`。v1.6 runner通过二次预检并写出初始可恢复checkpoint；首个400-update验证点尚未完成。U3后未提权probe受设备流权限限制，不作为host GPU缺失证据；不得终止其他GPU进程。
+**D2-A-R7-U/V 整体路线已由用户授权并进入执行。** U0–U4已完成：U1建立独立身份/真值数据，U2固定两种truth-only Dense学生，U3两模型通过固定16场景CPU工程学习门。U4在AISAR RTX 3050 Laptop `cuda:0`以FP32完成两模型各12,800 updates、8次固定训练集遍历；best validation均在update 9,600，按v1.6冻结规则未触发延长，末端validation高于best。U3/U4不是独立检测性能证据，H-U1/H-U2仍为PROPOSED。下一步按冻结的CAL阈值执行一次H0-VER/H1-DEV独立U5。
 
 **最近完成的科学阶段仍为 D2-A-R7-T。** 其 CA-CFAR 在 L1 的 pooled cell-Pfa 有限工作点已测量，低 SNR Pd 与目标关联/Joint 的差距为可检验问题；raw FFT 全局阈值存在 SNR 分层失配。R7-T 的 G0–G4 PASS、G5 CHARACTERIZED、G6 MEASURED；Pfa_cell=1e-6 仍 NOT_VERIFIED。旧结果和协议保持冻结。
 

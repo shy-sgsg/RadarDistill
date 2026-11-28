@@ -3,7 +3,7 @@ U,U0,complete,master_protocol+lineage+readiness,R7-T,branch and protocol freeze
 U,U1,complete,manifest+split_audit+distribution,U0,independent identities and generator audit
 U,U2,complete,RawDense+FFTDense+truth_loss,U1,source and shape parity
 U,U3,complete,physics+gradient+overfit tests,U2,all engineering gates
-U,U4,in_progress_cuda,two checkpoints+logs,U3,actual CUDA 0 required
+U,U4,complete,two checkpoints+logs+validation analysis,U3,training budget and validation-only extension decision
 U,U5,planned,H0/H1 metrics+paired estimates,U4,independent evaluation
 U,U6,planned,capability tables+review,U5,frozen promotion rules
 V,V0,conditional,U decision JSON,U6,select exactly one branch

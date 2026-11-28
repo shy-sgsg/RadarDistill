@@ -1,0 +1,13 @@
+{
+  "best_checkpoint_update": 9600,
+  "best_validation_loss": 0.015551513869315386,
+  "elapsed_seconds": 3031.1136261530046,
+  "fixed_train_traversals": 8.0,
+  "formal_training": true,
+  "learning_rate_at_stop": 0.0005050303740060659,
+  "microbatch_pairs_final": 32,
+  "model_id": "U-FFTDense",
+  "paired_scene_exposures": 409600,
+  "status": "budget_complete",
+  "updates": 12800
+}

@@ -28,8 +28,8 @@
 - **证据/决定：** 正式训练和曲线查看前冻结总horizon为25,600；若初始预算后停止则报告12,800处实际lr，若extension触发则双方无重启继续原曲线。
 - **替代与影响：** 不在extension时重启cosine，避免validation结果决定scheduler形状；不变更更新预算、extension门、模型或U5判据。详见[`U4/protocol_amendment.md`](../../experiments/D2-A-R7-UV/U4/protocol_amendment.md)及[`protocol_amendment_v1.6.md`](../../experiments/D2-A-R7-UV/U4/protocol_amendment_v1.6.md)。
 
-## U4 正式训练执行状态
+## U4 正式训练完成
 
-- **目标与协议：** 同场景、同顺序、FP32 matched truth-only训练两个Dense学生；使用v1.6冻结的CUDA预检、seed/order、cosine horizon、batch、更新与checkpoint规则。
-- **执行证据：** RTX 3050 Laptop `cuda:0`与driver/Torch二次预检通过，启动资源见[`U4/environment.json`](../../experiments/D2-A-R7-UV/U4/environment.json)；U-RawDense update-0 initial/last recovery files已创建，进程运行中。
-- **当前影响：** U4尚无第一个400步验证点，不能报告训练效果；需等待两模型都完成预算/extension decision，再使用冻结checkpoint进入U5。
+- **目标与协议：** 同场景、同顺序、FP32 truth-only训练两个Dense学生；按v1.6冻结的RTX 3050 Laptop `cuda:0`、初始化/遍历seed、cosine horizon、有效batch、更新及checkpoint规则执行。
+- **执行证据：** 两模型顺序完成各12,800 updates、409,600 paired-scene exposures、8遍51,200对训练集；有效batch64、microbatch32，无OOM回退。best validation均为update9,600；相对median improvement −3.054%/−0.477%，未触发>1%延长门。完整曲线、summary与checkpoint SHA-256见[`U4/analysis.md`](../../experiments/D2-A-R7-UV/U4/analysis.md)和[`checkpoint_manifest.json`](../../experiments/D2-A-R7-UV/U4/checkpoint_manifest.json)。
+- **影响与停止：** 这只是单seed truth-only训练/validation证据，不支持U5任务性能、架构上限或普遍收敛结论；H-U1/H-U2仍PROPOSED。U5固定使用best update9,600 checkpoint，阈值只在H0-CAL拟合，不回调H0-VER/H1-DEV。

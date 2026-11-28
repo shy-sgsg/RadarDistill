@@ -782,3 +782,11 @@ P0-E005 已执行，继续价值门仍未通过，**P1 不启动**。显式相�
 - **能力结论：** 无杂波L0/L1中受测学生随SNR和任务表现不同；J4在部分中低SNR受测学生检测/Joint点值较强但为固定DPCA/FFT混合模型，且Doppler和困难条件保护失败；传统FFT/profile-ML在中高SNR参数精估计明显更强。全H1与命中子集估计误差分别保留。
 - **虚警/教师：** 全矩阵没有数值型Pfa_cell记录；不能把历史Pfa_CPI换算为cell级。R3显示幅度尺度nuisance对绝对分数有影响，T1/T2未通过固定阈值G2。B3只通过合成几何下物理组件诊断；K3/K2-local在困难重叠条件知识定位很弱，R5-C/R6-G均无教师相对truth-only的预设收益。7kg仍未资格。
 - **路线与交付：** R7-S阶段结论REFINE；未训练、未蒸馏、未生成final blind；总纲v1.4保持不变。唯一下一项优先建议为单独预注册L1 dense CUT分数、物理CUT边界和独立H0校准/验证预算，再重审G5。完整报告[`D2-A-R7-S_review.md`](stage_reviews/D2-A-R7-S_review.md)直接链接了用户要求的跨阶段总表和共同条件能力表。
+
+
+## 2026-11-28：完成 D2-A-R7-U/V U4 CUDA truth-only pilot
+
+- **正式运行：** AISAR RTX 3050 Laptop `cuda:0`、FP32 AdamW、有效batch64、microbatch32，无OOM回退；RawDense/FFTDense顺序完成各12,800 updates、409,600 paired-scene exposures、8遍51,200对注册训练场景。实际停止lr均为`0.000505030374`。
+- **冻结延长决定：** 更新9,200–10,800与11,200–12,800验证损失中位数的相对变化分别为−3.054%和−0.477%，均未达到严格>1%触发门；不延长，best validation checkpoint均为update9,600。训练末validation均高于best，结果限于该单seed truth-only validation，不作检测、泛化或容量结论。
+- **资源与归档：** 训练时间2,470.36/3,031.11秒；validation记录到的peak CUDA allocated为578,937,856/457,054,208 bytes。initial/best/last-recoverable checkpoint、全validation history、summary、extension decision和SHA-256 manifest保留，IQ未落盘。详细见[`U4/analysis.md`](../experiments/D2-A-R7-UV/U4/analysis.md)。
+- **影响与下一步：** U4门完成，H-U1/H-U2仍PROPOSED；U5必须仅用H0-CAL拟合阈值，再在独立H0-VER/H1-DEV测量，best checkpoint按已冻结validation规则使用，不回调。
