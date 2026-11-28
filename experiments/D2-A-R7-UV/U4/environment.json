@@ -1,0 +1,47 @@
+{
+  "checkpoint_interval": 800,
+  "cuda": {
+    "compute_capability": [
+      8,
+      6
+    ],
+    "cuda_free_memory_bytes_before_probe": 2453733376,
+    "cuda_total_memory_bytes": 3942383616,
+    "device": "cuda:0",
+    "device_total_memory_bytes": 3942383616,
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "torch_cuda_build": "12.8",
+    "torch_version": "2.8.0+cu128"
+  },
+  "effective_batch_cpi": 64,
+  "expected_device": "AISAR RTX 3050 Laptop cuda:0",
+  "formal_training_started": true,
+  "gradient_clip_norm": 1.0,
+  "iq_persisted": false,
+  "numpy": "2.3.4",
+  "nvidia_smi": {
+    "available": true,
+    "driver_version": "580.178.04",
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_utilization_percent": "45",
+    "memory_total_mib": "4096",
+    "memory_used_mib": "1432",
+    "return_code": 0,
+    "stderr": "",
+    "stdout": "NVIDIA GeForce RTX 3050 Laptop GPU, 580.178.04, 4096, 1432, 45"
+  },
+  "observed_at_utc": "2026-11-28T05:58:02.903554+00:00",
+  "optimizer": "AdamW",
+  "paired_scenes_per_update": 32,
+  "precision": "FP32",
+  "preflight_protocol_version": "1.6",
+  "protocol_version": "1.6",
+  "python": "3.13.7",
+  "schedule_horizon_updates": 25600,
+  "status": "PASS",
+  "torch": "2.8.0+cu128",
+  "updates_initial": 12800,
+  "updates_maximum": 25600,
+  "validation_interval": 400,
+  "weight_decay": 0.0001
+}

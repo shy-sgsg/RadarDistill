@@ -514,6 +514,11 @@
 
 ## 2026-11-28：U4 initialization/order seed 分开并冻结为v1.6
 
+## 2026-11-28：启动 D2-A-R7-U/V U4正式CUDA训练
+
+- **资源与状态：** 用户授权的两模型pilot已由CUDA-only runner在RTX 3050 Laptop `cuda:0`启动。runner内预检确认driver 580.178.04、Torch 2.8.0+cu128；GPU占用如`U4/environment.json`所示。仅U-RawDense的update-0 recovery files已创建，尚无validation curve或训练结论。
+- **执行规则：** 两臂按v1.6顺序连续运行，保留其他进程；在每400-update验证和每800-update checkpoint处记录资源与loss，按冻结门同步延长。
+
 - **问题与证据：** master config已固定Torch seed 2026112801和order seed 2026112802，但原protocol v1.5文字合并为一个seed。未开展训练或查看验证曲线。
 - **决定：** 保留config数值；两模型重置相同Torch初始化seed，使用相同per-traversal batch permutation序列和固定order seed。
 - **影响与停止：** 不改数据/预算/门；两个臂样本身份和顺序严格匹配。修订依据、备选和停止条件见`experiments/D2-A-R7-UV/U4/protocol_amendment_v1.6.md`。

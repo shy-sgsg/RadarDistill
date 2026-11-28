@@ -27,3 +27,9 @@
 - **问题：** 初始12,800更新与可能延长至25,600之间未固定cosine scheduler总horizon。
 - **证据/决定：** 正式训练和曲线查看前冻结总horizon为25,600；若初始预算后停止则报告12,800处实际lr，若extension触发则双方无重启继续原曲线。
 - **替代与影响：** 不在extension时重启cosine，避免validation结果决定scheduler形状；不变更更新预算、extension门、模型或U5判据。详见[`U4/protocol_amendment.md`](../../experiments/D2-A-R7-UV/U4/protocol_amendment.md)及[`protocol_amendment_v1.6.md`](../../experiments/D2-A-R7-UV/U4/protocol_amendment_v1.6.md)。
+
+## U4 正式训练执行状态
+
+- **目标与协议：** 同场景、同顺序、FP32 matched truth-only训练两个Dense学生；使用v1.6冻结的CUDA预检、seed/order、cosine horizon、batch、更新与checkpoint规则。
+- **执行证据：** RTX 3050 Laptop `cuda:0`与driver/Torch二次预检通过，启动资源见[`U4/environment.json`](../../experiments/D2-A-R7-UV/U4/environment.json)；U-RawDense update-0 initial/last recovery files已创建，进程运行中。
+- **当前影响：** U4尚无第一个400步验证点，不能报告训练效果；需等待两模型都完成预算/extension decision，再使用冻结checkpoint进入U5。

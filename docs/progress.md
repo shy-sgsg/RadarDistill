@@ -44,6 +44,10 @@
 - **纠正说明：** U3后的未提权probe受sandbox设备流权限限制，不能作为host GPU不可用的结论；U3本身仍明确只运行CPU微型工程门。
 - **协议与下一步：** v1.6在训练前分别冻结初始化seed 2026112801、batch顺序seed 2026112802及per-traversal排列，正式CUDA训练现在具备资源条件；启动前仅需完成runner检查与提交。
 
+## 2026-11-28：启动 D2-A-R7-U/V U4正式CUDA训练
+
+- **启动证据：** v1.6 CUDA-only runner的in-process预检PASS：RTX 3050 Laptop `cuda:0`、driver 580.178.04、Torch 2.8.0+cu128；启动时`nvidia-smi`报告1,432/4,096 MiB显存已用、GPU利用率45%，未终止或管理其他进程。U-RawDense `initial.pt`/`last.pt` update-0 recovery已写出，正式训练进程仍运行；首个400-update validation尚未出现。
+- **范围：** 按冻结顺序先RawDense再FFTDense；相同manifest batch次序、FP32 AdamW、effective batch64、最大预算cosine和训练配置。正式指标等待检查点日志写出后再报告。
 ## 2026-11-28：U4训练种子与batch遍历顺序澄清为v1.6
 
 - **依据与决定：** 冻结config分别给出Torch初始化seed `2026112801` 和order seed `2026112802`，与v1.5 protocol中将两者写为同一seed不一致。训练前保留config数值，明确两模型各自重置相同Torch seed，并用同一个order-seed RNG流按完整1,600-update遍历排列全部注册batch；两模型复用同一序列。

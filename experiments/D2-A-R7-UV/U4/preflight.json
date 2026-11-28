@@ -4,7 +4,7 @@
       8,
       6
     ],
-    "cuda_free_memory_bytes_before_probe": 2401304576,
+    "cuda_free_memory_bytes_before_probe": 2453733376,
     "cuda_total_memory_bytes": 3942383616,
     "device": "cuda:0",
     "device_total_memory_bytes": 3942383616,
@@ -19,14 +19,14 @@
     "available": true,
     "driver_version": "580.178.04",
     "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
-    "gpu_utilization_percent": "15",
+    "gpu_utilization_percent": "45",
     "memory_total_mib": "4096",
-    "memory_used_mib": "1482",
+    "memory_used_mib": "1432",
     "return_code": 0,
     "stderr": "",
-    "stdout": "NVIDIA GeForce RTX 3050 Laptop GPU, 580.178.04, 4096, 1482, 15"
+    "stdout": "NVIDIA GeForce RTX 3050 Laptop GPU, 580.178.04, 4096, 1432, 45"
   },
-  "observed_at_utc": "2026-11-28T05:55:03.800296+00:00",
+  "observed_at_utc": "2026-11-28T05:58:02.903554+00:00",
   "preflight_protocol_version": "1.6",
   "python": "3.13.7",
   "status": "PASS",
