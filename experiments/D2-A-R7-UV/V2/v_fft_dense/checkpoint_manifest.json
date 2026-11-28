@@ -1,0 +1,169 @@
+{
+  "best_checkpoint": {
+    "path": "checkpoints/best.pt",
+    "sha256": "97fb26c8e6a328204c042b78e620265d7e3c9f38cc9dcf2fb696a5e5a4e2ff0c",
+    "update": 11200,
+    "validation_loss": 0.12055053300857543
+  },
+  "best_selection": "lowest truth-only validation loss among 800-update checkpoints; ties keep the earlier checkpoint",
+  "checkpoint_interval": 800,
+  "checkpoints": [
+    {
+      "path": "checkpoints/update_00800.pt",
+      "sha256": "0c58f0309c89b1be4315748a6482cedcc78530c242f990ea097ab20e292105a5",
+      "update": 800,
+      "validation_loss": 0.1637674691438675
+    },
+    {
+      "path": "checkpoints/update_01600.pt",
+      "sha256": "2ceb9932b45f7525bc70fa7dbbd94fee9fc1498ff5e912c5f60037f3fbbf2fb5",
+      "update": 1600,
+      "validation_loss": 0.14696522793769837
+    },
+    {
+      "path": "checkpoints/update_02400.pt",
+      "sha256": "87b3477b8819e3da78abcea04358af059a0f78c6a49c3a6bd6a8cdfb3d52100a",
+      "update": 2400,
+      "validation_loss": 0.14492916066646577
+    },
+    {
+      "path": "checkpoints/update_03200.pt",
+      "sha256": "e53e4df4a373f151348904c5c3b262aef592062c29ebec2a032739c3566c44a9",
+      "update": 3200,
+      "validation_loss": 0.1381001601934433
+    },
+    {
+      "path": "checkpoints/update_04000.pt",
+      "sha256": "821d1bb1568ec1c81b2cc8ddb1cc6454b28ce536951c9fd083fa8e13cf166769",
+      "update": 4000,
+      "validation_loss": 0.13146231348514556
+    },
+    {
+      "path": "checkpoints/update_04800.pt",
+      "sha256": "6a472070e3df09b7a013b58da4d8f0d67cb50c2dadfe85a7b74004fef1e5bb9e",
+      "update": 4800,
+      "validation_loss": 0.12958978465795518
+    },
+    {
+      "path": "checkpoints/update_05600.pt",
+      "sha256": "1da176e28daa7cdff6b4705e02213fb4ff25acaabbbc77332dbef8641426c67b",
+      "update": 5600,
+      "validation_loss": 0.12875995194911957
+    },
+    {
+      "path": "checkpoints/update_06400.pt",
+      "sha256": "9c5a618681c6e2240a5b850d21a21446877e46fb83a6f85dd7cafe6a5fd6bbfe",
+      "update": 6400,
+      "validation_loss": 0.12567919206619263
+    },
+    {
+      "path": "checkpoints/update_07200.pt",
+      "sha256": "64ee46e0f7ba483f7953336c23d8ff459aa9e0fa9b47d4a8e919c14df4750a26",
+      "update": 7200,
+      "validation_loss": 0.1254634250998497
+    },
+    {
+      "path": "checkpoints/update_08000.pt",
+      "sha256": "9591cf7e648dae9e5ea76b968f7ed6a479b75cdeddaa518d6d7693b97073e458",
+      "update": 8000,
+      "validation_loss": 0.12283223764896394
+    },
+    {
+      "path": "checkpoints/update_08800.pt",
+      "sha256": "93cc9593d3fde7390733f18c24c31b1ed66c594e3947c17ab8949888c7e063f6",
+      "update": 8800,
+      "validation_loss": 0.12271274044513703
+    },
+    {
+      "path": "checkpoints/update_09600.pt",
+      "sha256": "f8c7592626815736580ba6d0b6bab29cde51d2e4ad126ff8fb8911bca02db084",
+      "update": 9600,
+      "validation_loss": 0.1209001785993576
+    },
+    {
+      "path": "checkpoints/update_10400.pt",
+      "sha256": "1dda0ea54bce7dac9c24d6b61c36f1ec5cf986182fea19242cc4fc07f93be54b",
+      "update": 10400,
+      "validation_loss": 0.12188251667022705
+    },
+    {
+      "path": "checkpoints/update_11200.pt",
+      "sha256": "97fb26c8e6a328204c042b78e620265d7e3c9f38cc9dcf2fb696a5e5a4e2ff0c",
+      "update": 11200,
+      "validation_loss": 0.12055053300857543
+    },
+    {
+      "path": "checkpoints/update_12000.pt",
+      "sha256": "bfe00fc10ee08d7b033a5679832d8d27a00b7b7af2867171e5222dbd8c61499e",
+      "update": 12000,
+      "validation_loss": 0.12111987793445587
+    },
+    {
+      "path": "checkpoints/update_12800.pt",
+      "sha256": "56b27883fb2b4eb02ad0f0b53cea6d3f55baa24ba43a0d8acea8f914df46c7b0",
+      "update": 12800,
+      "validation_loss": 0.12152975124120713
+    }
+  ],
+  "device": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "compute_capability": [
+      8,
+      6
+    ],
+    "cuda_free_memory_bytes_before_probe": 2483421184,
+    "cuda_total_memory_bytes": 3942383616,
+    "device": "cuda:0",
+    "device_total_memory_bytes": 3942383616,
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "nvidia_smi": "NVIDIA GeForce RTX 3050 Laptop GPU, 580.178.04, 4096, 1404, 14",
+    "torch_cuda_build": "12.8",
+    "torch_version": "2.8.0+cu128"
+  },
+  "fixed_data_traversals": 8,
+  "initial_state_sha256": "cdf298505b93ee0f07ef29ca2a40c533de64796a6d6539eac8250a6f4e927773",
+  "model_id": "V-FFT-Dense",
+  "optimizer_updates": 12800,
+  "paired_scene_exposures": 409600,
+  "parameter_count": 37345,
+  "peak_allocated_bytes": 392755200,
+  "peak_reserved_bytes": 448790528,
+  "stage": "V2",
+  "status": "complete",
+  "training_seconds": 2759.682332342025,
+  "validation_interval": 400,
+  "validation_loss_by_update": {
+    "10000": 0.12104324703216553,
+    "10400": 0.12188251667022705,
+    "10800": 0.12115588418245316,
+    "11200": 0.12055053300857543,
+    "11600": 0.12126090959310531,
+    "1200": 0.1620263386487961,
+    "12000": 0.12111987793445587,
+    "12400": 0.12072896547317505,
+    "12800": 0.12152975124120713,
+    "1600": 0.14696522793769837,
+    "2000": 0.16566066933870316,
+    "2400": 0.14492916066646577,
+    "2800": 0.13678846571445466,
+    "3200": 0.1381001601934433,
+    "3600": 0.13300917155742645,
+    "400": 0.26319993941783904,
+    "4000": 0.13146231348514556,
+    "4400": 0.1312622849702835,
+    "4800": 0.12958978465795518,
+    "5200": 0.1271513009428978,
+    "5600": 0.12875995194911957,
+    "6000": 0.12596958029270172,
+    "6400": 0.12567919206619263,
+    "6800": 0.12430791245698929,
+    "7200": 0.1254634250998497,
+    "7600": 0.12605536558628083,
+    "800": 0.1637674691438675,
+    "8000": 0.12283223764896394,
+    "8400": 0.12499330413341522,
+    "8800": 0.12271274044513703,
+    "9200": 0.12350546461343766,
+    "9600": 0.1209001785993576
+  }
+}

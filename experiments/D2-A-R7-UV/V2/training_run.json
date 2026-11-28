@@ -1,0 +1,395 @@
+{
+  "attempt": 2,
+  "cache_bytes": 3740898336,
+  "cache_cleanup": "removed task-owned float32 frontend/target cache after both checkpoints and logs verified",
+  "cache_label_order_correction": {
+    "audit_path": "experiments/D2-A-R7-UV/V2/failed_attempt_01/cache_label_order_correction.json",
+    "audit_sha256": "5efe590eed6e32bad88c7131ba7b8f1d8e72ed643aa55640f8d3ac92e47717ac",
+    "corrected_from_exact_paired_cache": true,
+    "generator_invoked": false
+  },
+  "cache_manifest_sha256": "8717bae91d017ccaaef267aec9124ff268d49383cf8d584a1871b301c91705c0",
+  "cache_path": "/tmp/r7uv_v2_training_cache",
+  "cache_removed_after_checkpoint_verification": true,
+  "device": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "compute_capability": [
+      8,
+      6
+    ],
+    "cuda_free_memory_bytes_before_probe": 2483421184,
+    "cuda_total_memory_bytes": 3942383616,
+    "device": "cuda:0",
+    "device_total_memory_bytes": 3942383616,
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "nvidia_smi": "NVIDIA GeForce RTX 3050 Laptop GPU, 580.178.04, 4096, 1404, 14",
+    "torch_cuda_build": "12.8",
+    "torch_version": "2.8.0+cu128"
+  },
+  "experiment_id": "D2-A-R7-UV",
+  "git_commit": "1c29df5373ccd4ad220f5088b60f992a1f733cfc",
+  "identity_manifest_sha256": "3080c324ac5153e0c2bc452a23a59172eac72bb912564b4cb0ea816e788a2725",
+  "matched_initial_state_sha256": "cdf298505b93ee0f07ef29ca2a40c533de64796a6d6539eac8250a6f4e927773",
+  "models": {
+    "V-DPCA-Dense": {
+      "best_checkpoint": {
+        "path": "checkpoints/best.pt",
+        "sha256": "84cadeea401173d6f316aebbbc2daf65292a2658e4bf973550a3a5756ba2743f",
+        "update": 8000,
+        "validation_loss": 0.18175835740566254
+      },
+      "best_selection": "lowest truth-only validation loss among 800-update checkpoints; ties keep the earlier checkpoint",
+      "checkpoint_interval": 800,
+      "checkpoints": [
+        {
+          "path": "checkpoints/update_00800.pt",
+          "sha256": "994050961d294ff9f55604dd47f4f12f4711bfdb37972eada297d2ca8ccaf0c8",
+          "update": 800,
+          "validation_loss": 0.21315151693820952
+        },
+        {
+          "path": "checkpoints/update_01600.pt",
+          "sha256": "6eab8d7d1fb5207e8f896d3419a6933598d4f131c16341460288b2b9f224b683",
+          "update": 1600,
+          "validation_loss": 0.19500385646820068
+        },
+        {
+          "path": "checkpoints/update_02400.pt",
+          "sha256": "6b549534de96ff5f4b4befc6d712f942543d2bea47b07baf9fa81d674a94055d",
+          "update": 2400,
+          "validation_loss": 0.19585438752174378
+        },
+        {
+          "path": "checkpoints/update_03200.pt",
+          "sha256": "187c43cc7800ddb45b267af3a915eb0030a13c00f55901b80016c69fb0833779",
+          "update": 3200,
+          "validation_loss": 0.19031928987503052
+        },
+        {
+          "path": "checkpoints/update_04000.pt",
+          "sha256": "cea1f28430dbf3fa4d663a9fd691d275ea3033e7989606c5fc5d9ae4af1d3c0c",
+          "update": 4000,
+          "validation_loss": 0.19025328776836395
+        },
+        {
+          "path": "checkpoints/update_04800.pt",
+          "sha256": "5339a56ae7adf03107416aa022707e676b2b01858993b6f735ad79ece0cbb17a",
+          "update": 4800,
+          "validation_loss": 0.18786427309513093
+        },
+        {
+          "path": "checkpoints/update_05600.pt",
+          "sha256": "63ed57cd6d1124dcc48c69fee0dbef45bb3bc04891cfcb9985928c85ea60bf1a",
+          "update": 5600,
+          "validation_loss": 0.18723187289237975
+        },
+        {
+          "path": "checkpoints/update_06400.pt",
+          "sha256": "892c7faa73156f48bfb1ed7962403aab4198a79a4f5cd9b10d270eb8b3331151",
+          "update": 6400,
+          "validation_loss": 0.18551867995262147
+        },
+        {
+          "path": "checkpoints/update_07200.pt",
+          "sha256": "d93cb0d84c32dac62c3cf1fb98102efdfd5317adcf8a6302a2c0956d356f29e3",
+          "update": 7200,
+          "validation_loss": 0.18324666352272034
+        },
+        {
+          "path": "checkpoints/update_08000.pt",
+          "sha256": "84cadeea401173d6f316aebbbc2daf65292a2658e4bf973550a3a5756ba2743f",
+          "update": 8000,
+          "validation_loss": 0.18175835740566254
+        },
+        {
+          "path": "checkpoints/update_08800.pt",
+          "sha256": "418fd5d536cec1f462218d860b91b0d46e0b94fbe1152bbdd95937a93a2ac9f4",
+          "update": 8800,
+          "validation_loss": 0.18302781257629394
+        },
+        {
+          "path": "checkpoints/update_09600.pt",
+          "sha256": "755844a2519bb262fe81f55a8f2253b22ea1eafac62cc006a2b9f9a23bcd3d1c",
+          "update": 9600,
+          "validation_loss": 0.18488423368930818
+        },
+        {
+          "path": "checkpoints/update_10400.pt",
+          "sha256": "ecb3e97f8419ab52fb1587ce839672bdfd12200c587ef38da7f22c8ca4631fdb",
+          "update": 10400,
+          "validation_loss": 0.18932360463142395
+        },
+        {
+          "path": "checkpoints/update_11200.pt",
+          "sha256": "8b37e05a3b872197a149163a23c65a7f21cd0275a6b8695a160baa54e9d1ce4c",
+          "update": 11200,
+          "validation_loss": 0.18276534321308135
+        },
+        {
+          "path": "checkpoints/update_12000.pt",
+          "sha256": "39aaf1329a3835279d0dacdc504d9b0f29de8fe69696c0722bdf56557ebc184e",
+          "update": 12000,
+          "validation_loss": 0.1844207186460495
+        },
+        {
+          "path": "checkpoints/update_12800.pt",
+          "sha256": "0c1ad387f8578c7b7f883ac103be2b7d6893b2c4423f4989b6a1a2f0ed23f06a",
+          "update": 12800,
+          "validation_loss": 0.18241576762199402
+        }
+      ],
+      "device": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "compute_capability": [
+          8,
+          6
+        ],
+        "cuda_free_memory_bytes_before_probe": 2483421184,
+        "cuda_total_memory_bytes": 3942383616,
+        "device": "cuda:0",
+        "device_total_memory_bytes": 3942383616,
+        "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "nvidia_smi": "NVIDIA GeForce RTX 3050 Laptop GPU, 580.178.04, 4096, 1404, 14",
+        "torch_cuda_build": "12.8",
+        "torch_version": "2.8.0+cu128"
+      },
+      "fixed_data_traversals": 8,
+      "initial_state_sha256": "cdf298505b93ee0f07ef29ca2a40c533de64796a6d6539eac8250a6f4e927773",
+      "model_id": "V-DPCA-Dense",
+      "optimizer_updates": 12800,
+      "paired_scene_exposures": 409600,
+      "parameter_count": 37345,
+      "peak_allocated_bytes": 392755200,
+      "peak_reserved_bytes": 448790528,
+      "stage": "V2",
+      "status": "complete",
+      "training_seconds": 2759.3192921890004,
+      "validation_interval": 400,
+      "validation_loss_by_update": {
+        "10000": 0.18106120913028717,
+        "10400": 0.18932360463142395,
+        "10800": 0.18073043231964112,
+        "11200": 0.18276534321308135,
+        "11600": 0.1840460744380951,
+        "1200": 0.2075718279361725,
+        "12000": 0.1844207186460495,
+        "12400": 0.18248808271884917,
+        "12800": 0.18241576762199402,
+        "1600": 0.19500385646820068,
+        "2000": 0.19724452953338623,
+        "2400": 0.19585438752174378,
+        "2800": 0.19112397587299346,
+        "3200": 0.19031928987503052,
+        "3600": 0.18784734101295472,
+        "400": 0.22983465757369995,
+        "4000": 0.19025328776836395,
+        "4400": 0.20484204597473143,
+        "4800": 0.18786427309513093,
+        "5200": 0.19052588510513305,
+        "5600": 0.18723187289237975,
+        "6000": 0.18892623059749603,
+        "6400": 0.18551867995262147,
+        "6800": 0.18396358318328856,
+        "7200": 0.18324666352272034,
+        "7600": 0.18149204943180083,
+        "800": 0.21315151693820952,
+        "8000": 0.18175835740566254,
+        "8400": 0.18390181436538697,
+        "8800": 0.18302781257629394,
+        "9200": 0.18184735877513886,
+        "9600": 0.18488423368930818
+      }
+    },
+    "V-FFT-Dense": {
+      "best_checkpoint": {
+        "path": "checkpoints/best.pt",
+        "sha256": "97fb26c8e6a328204c042b78e620265d7e3c9f38cc9dcf2fb696a5e5a4e2ff0c",
+        "update": 11200,
+        "validation_loss": 0.12055053300857543
+      },
+      "best_selection": "lowest truth-only validation loss among 800-update checkpoints; ties keep the earlier checkpoint",
+      "checkpoint_interval": 800,
+      "checkpoints": [
+        {
+          "path": "checkpoints/update_00800.pt",
+          "sha256": "0c58f0309c89b1be4315748a6482cedcc78530c242f990ea097ab20e292105a5",
+          "update": 800,
+          "validation_loss": 0.1637674691438675
+        },
+        {
+          "path": "checkpoints/update_01600.pt",
+          "sha256": "2ceb9932b45f7525bc70fa7dbbd94fee9fc1498ff5e912c5f60037f3fbbf2fb5",
+          "update": 1600,
+          "validation_loss": 0.14696522793769837
+        },
+        {
+          "path": "checkpoints/update_02400.pt",
+          "sha256": "87b3477b8819e3da78abcea04358af059a0f78c6a49c3a6bd6a8cdfb3d52100a",
+          "update": 2400,
+          "validation_loss": 0.14492916066646577
+        },
+        {
+          "path": "checkpoints/update_03200.pt",
+          "sha256": "e53e4df4a373f151348904c5c3b262aef592062c29ebec2a032739c3566c44a9",
+          "update": 3200,
+          "validation_loss": 0.1381001601934433
+        },
+        {
+          "path": "checkpoints/update_04000.pt",
+          "sha256": "821d1bb1568ec1c81b2cc8ddb1cc6454b28ce536951c9fd083fa8e13cf166769",
+          "update": 4000,
+          "validation_loss": 0.13146231348514556
+        },
+        {
+          "path": "checkpoints/update_04800.pt",
+          "sha256": "6a472070e3df09b7a013b58da4d8f0d67cb50c2dadfe85a7b74004fef1e5bb9e",
+          "update": 4800,
+          "validation_loss": 0.12958978465795518
+        },
+        {
+          "path": "checkpoints/update_05600.pt",
+          "sha256": "1da176e28daa7cdff6b4705e02213fb4ff25acaabbbc77332dbef8641426c67b",
+          "update": 5600,
+          "validation_loss": 0.12875995194911957
+        },
+        {
+          "path": "checkpoints/update_06400.pt",
+          "sha256": "9c5a618681c6e2240a5b850d21a21446877e46fb83a6f85dd7cafe6a5fd6bbfe",
+          "update": 6400,
+          "validation_loss": 0.12567919206619263
+        },
+        {
+          "path": "checkpoints/update_07200.pt",
+          "sha256": "64ee46e0f7ba483f7953336c23d8ff459aa9e0fa9b47d4a8e919c14df4750a26",
+          "update": 7200,
+          "validation_loss": 0.1254634250998497
+        },
+        {
+          "path": "checkpoints/update_08000.pt",
+          "sha256": "9591cf7e648dae9e5ea76b968f7ed6a479b75cdeddaa518d6d7693b97073e458",
+          "update": 8000,
+          "validation_loss": 0.12283223764896394
+        },
+        {
+          "path": "checkpoints/update_08800.pt",
+          "sha256": "93cc9593d3fde7390733f18c24c31b1ed66c594e3947c17ab8949888c7e063f6",
+          "update": 8800,
+          "validation_loss": 0.12271274044513703
+        },
+        {
+          "path": "checkpoints/update_09600.pt",
+          "sha256": "f8c7592626815736580ba6d0b6bab29cde51d2e4ad126ff8fb8911bca02db084",
+          "update": 9600,
+          "validation_loss": 0.1209001785993576
+        },
+        {
+          "path": "checkpoints/update_10400.pt",
+          "sha256": "1dda0ea54bce7dac9c24d6b61c36f1ec5cf986182fea19242cc4fc07f93be54b",
+          "update": 10400,
+          "validation_loss": 0.12188251667022705
+        },
+        {
+          "path": "checkpoints/update_11200.pt",
+          "sha256": "97fb26c8e6a328204c042b78e620265d7e3c9f38cc9dcf2fb696a5e5a4e2ff0c",
+          "update": 11200,
+          "validation_loss": 0.12055053300857543
+        },
+        {
+          "path": "checkpoints/update_12000.pt",
+          "sha256": "bfe00fc10ee08d7b033a5679832d8d27a00b7b7af2867171e5222dbd8c61499e",
+          "update": 12000,
+          "validation_loss": 0.12111987793445587
+        },
+        {
+          "path": "checkpoints/update_12800.pt",
+          "sha256": "56b27883fb2b4eb02ad0f0b53cea6d3f55baa24ba43a0d8acea8f914df46c7b0",
+          "update": 12800,
+          "validation_loss": 0.12152975124120713
+        }
+      ],
+      "device": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "compute_capability": [
+          8,
+          6
+        ],
+        "cuda_free_memory_bytes_before_probe": 2483421184,
+        "cuda_total_memory_bytes": 3942383616,
+        "device": "cuda:0",
+        "device_total_memory_bytes": 3942383616,
+        "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "nvidia_smi": "NVIDIA GeForce RTX 3050 Laptop GPU, 580.178.04, 4096, 1404, 14",
+        "torch_cuda_build": "12.8",
+        "torch_version": "2.8.0+cu128"
+      },
+      "fixed_data_traversals": 8,
+      "initial_state_sha256": "cdf298505b93ee0f07ef29ca2a40c533de64796a6d6539eac8250a6f4e927773",
+      "model_id": "V-FFT-Dense",
+      "optimizer_updates": 12800,
+      "paired_scene_exposures": 409600,
+      "parameter_count": 37345,
+      "peak_allocated_bytes": 392755200,
+      "peak_reserved_bytes": 448790528,
+      "stage": "V2",
+      "status": "complete",
+      "training_seconds": 2759.682332342025,
+      "validation_interval": 400,
+      "validation_loss_by_update": {
+        "10000": 0.12104324703216553,
+        "10400": 0.12188251667022705,
+        "10800": 0.12115588418245316,
+        "11200": 0.12055053300857543,
+        "11600": 0.12126090959310531,
+        "1200": 0.1620263386487961,
+        "12000": 0.12111987793445587,
+        "12400": 0.12072896547317505,
+        "12800": 0.12152975124120713,
+        "1600": 0.14696522793769837,
+        "2000": 0.16566066933870316,
+        "2400": 0.14492916066646577,
+        "2800": 0.13678846571445466,
+        "3200": 0.1381001601934433,
+        "3600": 0.13300917155742645,
+        "400": 0.26319993941783904,
+        "4000": 0.13146231348514556,
+        "4400": 0.1312622849702835,
+        "4800": 0.12958978465795518,
+        "5200": 0.1271513009428978,
+        "5600": 0.12875995194911957,
+        "6000": 0.12596958029270172,
+        "6400": 0.12567919206619263,
+        "6800": 0.12430791245698929,
+        "7200": 0.1254634250998497,
+        "7600": 0.12605536558628083,
+        "800": 0.1637674691438675,
+        "8000": 0.12283223764896394,
+        "8400": 0.12499330413341522,
+        "8800": 0.12271274044513703,
+        "9200": 0.12350546461343766,
+        "9600": 0.1209001785993576
+      }
+    }
+  },
+  "optimizer_updates_completed_before_retry": 0,
+  "protocol_version": "1.0",
+  "recovered_failure_message": "target range index is outside the dense map",
+  "recovered_from_technical_failure": "failed_attempt_01/training_failure.json",
+  "stage": "V2_TRAINING",
+  "status": "complete",
+  "target_index_validation": {
+    "train": {
+      "scene_count": 51200,
+      "target_doppler_max": 73,
+      "target_doppler_min": 10,
+      "target_range_max": 28,
+      "target_range_min": 4
+    },
+    "validation": {
+      "scene_count": 5000,
+      "target_doppler_max": 73,
+      "target_doppler_min": 10,
+      "target_range_max": 28,
+      "target_range_min": 4
+    }
+  }
+}
