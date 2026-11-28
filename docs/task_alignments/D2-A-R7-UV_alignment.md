@@ -33,3 +33,12 @@
 - **目标与协议：** 同场景、同顺序、FP32 truth-only训练两个Dense学生；按v1.6冻结的RTX 3050 Laptop `cuda:0`、初始化/遍历seed、cosine horizon、有效batch、更新及checkpoint规则执行。
 - **执行证据：** 两模型顺序完成各12,800 updates、409,600 paired-scene exposures、8遍51,200对训练集；有效batch64、microbatch32，无OOM回退。best validation均为update9,600；相对median improvement −3.054%/−0.477%，未触发>1%延长门。完整曲线、summary与checkpoint SHA-256见[`U4/analysis.md`](../../experiments/D2-A-R7-UV/U4/analysis.md)和[`checkpoint_manifest.json`](../../experiments/D2-A-R7-UV/U4/checkpoint_manifest.json)。
 - **影响与停止：** 这只是单seed truth-only训练/validation证据，不支持U5任务性能、架构上限或普遍收敛结论；H-U1/H-U2仍PROPOSED。U5固定使用best update9,600 checkpoint，阈值只在H0-CAL拟合，不回调H0-VER/H1-DEV。
+
+## U5 独立评价协议冻结
+
+- **目标与科学问题：** 用U1独立L1数据判断truth-only Dense学生能否在真实测得的固定cell/CPI虚警工作点改善目标关联检测，同时通过同一传统FFT局部精估计器衡量Range、Doppler与Joint结果。主要比较身份沿用U0冻结的U-FFTDense−B1、U-RawDense−B0。
+- **当前证据/优先理由：** U4的best validation checkpoints和唯一延长决定已完成；U4本身不含检测性能证据。用户授权将U5作为整条路线核心实验，必须使用独立H0-CAL阈值再测H0-VER/H1-DEV。
+- **冻结内容：** [`U5/protocol_amendment_v1.6.md`](../../experiments/D2-A-R7-UV/U5/protocol_amendment_v1.6.md)冻结四个方法、三种阈值模式、strict>与R7-T local peak tie处理、目标关联/参数估计、分层统计和全配对bootstrap；阈值只能来自CAL，VER/H1不回调。操作种子同步记入master config。
+- **实现与替代：** [`U5/implementation_report.md`](../../experiments/D2-A-R7-UV/U5/implementation_report.md)和U5 runner采用batch向量化R7-T基线，以保留全部注册样本并做R7-T逐场景parity gate；仍保留相同IQ边界、原有效CUT mask和传统估计器。临时保存校准分数仅供higher-order-statistic计算，CAL阈值落盘后删除，不缓存IQ。
+- **成功/失败含义：** 成功门和停止条件沿用master protocol及decision_rules；单seed结果只作本研究范围的探索性证据。若parity、身份/真值重放或统计一致性失败，停止U5正式评分并保留故障证据，不从VER/H1选替代阈值或模型。
+- **当前状态：** operational protocol和runner已冻结；截至此记录尚未生成、检查或校准任何U5 CAL/VER/H1评分。正式评价按CAL→VER→H1顺序执行。

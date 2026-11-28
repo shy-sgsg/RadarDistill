@@ -1,7 +1,7 @@
 experiment:
   id: D2-A-R7-UV
   protocol_version: "1.6"
-  status: u4_complete
+  status: u5_in_progress
   freeze_date: "2026-11-28"
   charter_version: "1.4"
   source_commit: "6942b3d5eefcd73cce496ca831f4bf19d1f90ac2"
@@ -123,6 +123,15 @@ u5:
   primary_paired_ci_lower_gt: 0
   rmse_ratio_ci_upper_maximum: 1.10
   other_snr_joint_ci_lower_minimum: -0.02
+  random_cut_seed: 2026112805
+  h0_bootstrap_seed: 2026112806
+  h1_bootstrap_seed: 2026112807
+  h0_cpi_bootstrap_seed: 2026112810
+  exact_pooled_cpi_interval: bonferroni_mean_of_three_exact_stratum_intervals
+  bootstrap_percentile_method: numpy_linear_quantile
+  deterministic_algorithms: true
+  cudnn_benchmark: false
+  allow_tf32: false
 v_reserved_seed_ranges:
   v2: [202611300000000, 202611349999999]
   v3: [202611350000000, 202611399999999]

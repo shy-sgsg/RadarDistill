@@ -790,3 +790,10 @@ P0-E005 已执行，继续价值门仍未通过，**P1 不启动**。显式相�
 - **冻结延长决定：** 更新9,200–10,800与11,200–12,800验证损失中位数的相对变化分别为−3.054%和−0.477%，均未达到严格>1%触发门；不延长，best validation checkpoint均为update9,600。训练末validation均高于best，结果限于该单seed truth-only validation，不作检测、泛化或容量结论。
 - **资源与归档：** 训练时间2,470.36/3,031.11秒；validation记录到的peak CUDA allocated为578,937,856/457,054,208 bytes。initial/best/last-recoverable checkpoint、全validation history、summary、extension decision和SHA-256 manifest保留，IQ未落盘。详细见[`U4/analysis.md`](../experiments/D2-A-R7-UV/U4/analysis.md)。
 - **影响与下一步：** U4门完成，H-U1/H-U2仍PROPOSED；U5必须仅用H0-CAL拟合阈值，再在独立H0-VER/H1-DEV测量，best checkpoint按已冻结validation规则使用，不回调。
+
+
+## 2026-11-28：冻结 D2-A-R7-U/V U5 操作协议与评价runner
+
+- **目标与决策影响：** 在同一独立L1数据上比较B0 FFT Dense、B1 FFT+CA-CFAR、U-RawDense和U-FFTDense；U5结果直接进入预注册U6能力表和V0唯一分支选择。
+- **冻结细则：** U4完成且未读取U5分数时，冻结全局cell-Pfa 1e-2/1e-3及CPI-Pfa 0.01阈值、strict exceedance/local-peak/最高候选输出、R7-T连续估计器、统计种子、分层exact/cluster CI、全六组配对bootstrap和代表图scene选择。详见[`U5/protocol_amendment_v1.6.md`](../experiments/D2-A-R7-UV/U5/protocol_amendment_v1.6.md)。
+- **实现状态：** streaming runner已提交前的CLI加载、语法和config解析检查通过，使用U4 best update9600 checkpoints并核hash；执行前将对注册Train批次校验向量化B0/B1与R7-T score/candidate parity。正式CAL/VER/H1-DEV尚未开始，H-U1/H-U2仍PROPOSED。

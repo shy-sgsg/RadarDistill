@@ -2,9 +2,9 @@
 
 **更新日期：** 2026-11-28
 **工作分支：** codex/d2-a-r7-uv
-**当前执行任务：** 用户已授权完整 D2-A-R7-U/V 路线。U0–U4已完成；U3两模型通过固定16场景CPU工程学习门，U4两模型在AISAR RTX 3050 Laptop `cuda:0`各完成12,800次FP32更新、409,600次配对场景曝光与8遍训练集遍历。两者best validation均在update 9,600；冻结延长规则未触发，训练末validation高于best。U3/U4仅是工程学习和truth-only validation证据，不是检测泛化或性能结果。下一阶段为依冻结H0-CAL阈值、H0-VER/H1-DEV做一次独立U5评价；路线和门槛见 experiments/D2-A-R7-UV/master_protocol.md。
-**最新科研结果：** 仍为 R7-T：CA-CFAR 在 L1 pooled cell-Pfa 1e-2/1e-3 分别为 0.0100051/0.000995206；-10 dB Pd=0.992676、Joint=0.820801。fixed-CUT familywise 上界高于 nominal；Pfa_cell=1e-6 仍 NOT_VERIFIED。R7-T 历史结果保持不变。
-**当前资源边界：** U4在目标RTX 3050 Laptop `cuda:0`上顺序完成，两模型microbatch均保持32且未用OOM回退；validation log观测的peak allocated为578,937,856/457,054,208 bytes。启动时GPU占用与Torch可用显存见[`U4/environment.json`](../experiments/D2-A-R7-UV/U4/environment.json)，完整曲线和checkpoint digest见U4产物。
+**当前执行任务：** 用户已授权完整 D2-A-R7-U/V 路线。U0–U4已完成；U4两模型在AISAR RTX 3050 Laptop `cuda:0`各完成12,800次FP32更新、409,600次配对场景曝光与8遍训练集遍历。两者best validation均在update 9,600；冻结延长规则未触发，训练末validation高于best。U3/U4仅为工程学习和truth-only validation证据，不是检测性能结果。U5操作细则和streaming runner已冻结，formal CAL/VER/H1-DEV评分尚未开始；下一步按固定阈值在独立H0-VER/H1-DEV执行一次评价。路线和门槛见 experiments/D2-A-R7-UV/master_protocol.md。
+**最新任务性能结果：** 仍为 R7-T：CA-CFAR 在 L1 pooled cell-Pfa 1e-2/1e-3 分别为 0.0100051/0.000995206；-10 dB Pd=0.992676、Joint=0.820801。fixed-CUT familywise 上界高于 nominal；Pfa_cell=1e-6 仍 NOT_VERIFIED。R7-T 历史结果保持不变。
+**当前资源边界：** U4在目标RTX 3050 Laptop `cuda:0`上顺序完成，两模型microbatch均保持32且未用OOM回退；validation log观测的peak allocated为578,937,856/457,054,208 bytes。U5将复用同一AISAR Python/Torch/CUDA环境，不管理或终止其他GPU进程；U4启动资源见[`U4/environment.json`](../experiments/D2-A-R7-UV/U4/environment.json)。
 
 **R6-I阶段结果：** R6-I单斜率可观测尺度校正未通过P7准入：C3 pooled Pfa只下降`0.00905`（未达到0.01门），overall Pd差`−0.01921`（95% CI `[-0.02230,-0.01611]`，未通过非劣门），C3六格familywise虚警仍失败。校正使C3 pooled Pfa从`0.09985`降至`0.09080`，但SNR=10 dB三格Pfa升至`0.1742–0.1836`；因此总体改善掩盖逐格失稳。重算的13个指标组与保存值完全一致。详见[R6-I分析](../experiments/D2-A-R6/R6-I/analysis.md)与[阶段报告](stage_reviews/D2-A-R6I_review.md)。
 **R6-H背景结果：** 三臂均在seed808下完成25,600次FP32 CUDA更新及独立开发评价。CNN-SSM相对CE-TCN的C2+C3 joint差为`+0.03016`（97.5%配对CI `[+0.02214,+0.03798]`），通过主端点，但Range RMSE比为`1.070`（区间上界`1.165`），未过1.05保护；三臂均未通过C3六格familywise Pfa门，CNN-SSM在最难C3 partial-overlap/SNR0格Pfa点值为`0.1048`。详见[R6-H分析](../experiments/D2-A-R6/R6-H/analysis.md)和[阶段报告](stage_reviews/D2-A-R6H_review.md)。

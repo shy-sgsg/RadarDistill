@@ -4,7 +4,7 @@ U,U1,complete,manifest+split_audit+distribution,U0,independent identities and ge
 U,U2,complete,RawDense+FFTDense+truth_loss,U1,source and shape parity
 U,U3,complete,physics+gradient+overfit tests,U2,all engineering gates
 U,U4,complete,two checkpoints+logs+validation analysis,U3,training budget and validation-only extension decision
-U,U5,planned,H0/H1 metrics+paired estimates,U4,independent evaluation
+U,U5,in_progress,H0-CAL thresholds+H0-VER/H1-DEV metrics,U4,frozen independent calibration and evaluation
 U,U6,planned,capability tables+review,U5,frozen promotion rules
 V,V0,conditional,U decision JSON,U6,select exactly one branch
 V,V1,conditional,selected branch protocol,V0,freeze before V data
