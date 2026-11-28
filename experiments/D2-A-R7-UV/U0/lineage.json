@@ -1,0 +1,80 @@
+{
+  "experiment_id": "D2-A-R7-UV",
+  "authorization": {
+    "objective_file": "/home/shy/.codex/attachments/951b4322-d868-4785-bbfe-5f1f7b144cb1/goal-objective.md",
+    "objective_sha256": "c50e80085d5b05fe5038ee496b7fb7367d57c2e7e615e7e8b71e49750e90ae65",
+    "scope": "complete U0-U6 then one result-selected V branch through V4; one final review request"
+  },
+  "source": {
+    "branch": "codex/d2-a-r7-uv",
+    "worktree": "/home/shy/.codex/worktrees/35b3/RadarDistill",
+    "base_commit": "6942b3d5eefcd73cce496ca831f4bf19d1f90ac2",
+    "original_main_commit": "7ed6187b39df23ebf5a72f3c3932a4aa52971b93",
+    "main_preexisting_changes_preserved": true,
+    "charter": "RESEARCH_CHARTER.md v1.4 read-only"
+  },
+  "r7_s_result_commit": "415fa10020ad601866d72b34ca6c3f4ad859da3f",
+  "r7_t_result_commit": "a00ca0ba58bc0a2d2056873e9533fa10f3e65edf",
+  "r7_t_review_request_commit": "6942b3d5eefcd73cce496ca831f4bf19d1f90ac2",
+  "r7_t_code_commits": [
+    "21742f5484835ff6a22a28d16c09e6daa825f2fd",
+    "ed5a162a9177f77efadc43967265dcbc4105b7a0",
+    "982f45539c60ebcbeea1800671398800c72db75c"
+  ],
+  "r7_t_gates": {
+    "G0": "PASS",
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "PASS",
+    "G5": "CHARACTERIZED",
+    "G6": "MEASURED"
+  },
+  "r7_t_test_replay": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src AISAR-python -m pytest -q -p no:cacheprovider tests/test_d2a_r7_metrics.py tests/test_d2a_r7t_dense.py tests/test_d2a_r7t_metrics.py tests/test_d2a_r7t_runner.py",
+    "result": "30 passed",
+    "runtime_seconds": 4.09
+  },
+  "r7_t_sample_evidence": {
+    "unique_cpi": 86016,
+    "snr_db": [
+      -10,
+      0,
+      10
+    ],
+    "per_snr": {
+      "h0_fit": 2048,
+      "h0_calibration": 8192,
+      "h0_verification": 16384,
+      "h1_development": 2048
+    },
+    "pfa_cell_1e_6": "NOT_VERIFIED",
+    "resources": "CPU AMD Ryzen 5 5600H; 1062.094 s formal plus 459.817 s fixed-CUT replay; peak RSS 3.437 GB"
+  },
+  "protected_main_at_start": {
+    "dirty": true,
+    "untracked_user_data_preserved": true
+  },
+  "current_environment": {
+    "aisar_env_torch": "2.8.0+cu128",
+    "cuda_available": false,
+    "nvidia_smi": "driver unavailable",
+    "ssh_config": false,
+    "aisar_mount": false
+  },
+  "seed_scan": {
+    "baseline_commit": "6942b3d5eefcd73cce496ca831f4bf19d1f90ac2",
+    "scanned": "readable experiment text sources and repository text",
+    "roots_no_exact_hit": [
+      "202611280000000",
+      "202611282000000",
+      "202611284000000",
+      "202611288000000",
+      "202611292000000",
+      "202611300000000",
+      "202611350000000"
+    ],
+    "prior_r7t_root_family": "202611260000000-series",
+    "requirement": "repeat full manifest and scene-ID audit before data generation"
+  }
+}

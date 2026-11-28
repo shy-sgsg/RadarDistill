@@ -1,0 +1,45 @@
+{
+  "cross_split_scene_id_overlap_count": 0,
+  "cross_split_seed_overlap_count": 0,
+  "historical_scene_id_collision_count": 0,
+  "historical_scene_ids_scanned": 1562616,
+  "historical_seed_collision_count": 0,
+  "historical_seeds_scanned": 86679,
+  "passed": true,
+  "per_snr_counts": {
+    "h0_calibration": {
+      "-10": 32768,
+      "0": 32768,
+      "10": 32768
+    },
+    "h0_verification": {
+      "-10": 32768,
+      "0": 32768,
+      "10": 32768
+    },
+    "h1_development": {
+      "-10": 2048,
+      "0": 2048,
+      "10": 2048
+    },
+    "train": {
+      "-10": 17067,
+      "0": 17067,
+      "10": 17066
+    },
+    "validation": {
+      "-10": 1667,
+      "0": 1667,
+      "10": 1666
+    }
+  },
+  "split_counts": {
+    "h0_calibration": 98304,
+    "h0_verification": 98304,
+    "h1_development": 6144,
+    "train": 51200,
+    "validation": 5000
+  },
+  "unique_batch_seed_count": 8093,
+  "unique_scene_id_count": 258952
+}

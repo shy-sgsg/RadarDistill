@@ -1,0 +1,99 @@
+experiment:
+  id: D2-A-R7-UV
+  protocol_version: "1.1"
+  status: frozen_before_U1_data
+  freeze_date: "2026-11-28"
+  charter_version: "1.4"
+  source_commit: "6942b3d5eefcd73cce496ca831f4bf19d1f90ac2"
+  result_commit: "a00ca0ba58bc0a2d2056873e9533fa10f3e65edf"
+  goal_objective_sha256: "c50e80085d5b05fe5038ee496b7fb7367d57c2e7e615e7e8b71e49750e90ae65"
+physics:
+  source_config: experiments/D2-A-E001/config.yaml
+  channels: 3
+  pulses: 130
+  range_cells: 32
+  prf_hz: 1300
+  snr_db: [-10, 0, 10]
+  scenario_id: separated
+  target_velocity_mps: [-15, 15]
+  clutter_in_l1_outputs: false
+  preserve_noise_amplitude_nuisance: true
+  native_cut_shape_doppler_range: [130, 32]
+  fft_valid_cuts_per_cpi: 4160
+  cfar_valid_cuts_per_cpi: 3120
+  cfar_reference_cells: 144
+u1:
+  generation_batch_size: 32
+  seed_step_by_chunk: 1009
+  order_seed: 2026112802
+  target_velocity_seedsequence_child: 3
+  discarded_clutter_scatterer_count: 1
+  historical_identity_scan_extensions: [.json, .jsonl, .yaml, .yml, .csv, .tsv, .toml, .ini, .cfg, .txt, .md]
+  scene_id_template: "d2a-scene-{batch_seed}-{index_within_batch}"
+  paired_h0_h1_share_noise: true
+  splits:
+    train: {paired_scenes: 51200, per_snr: [17067, 17067, 17066], base_seed: 202611280000000, chunks: 1600, last_seed: 202611281613391}
+    validation: {paired_scenes: 5000, per_snr: [1667, 1667, 1666], base_seed: 202611282000000, chunks: 157, last_seed: 202611282157404}
+    h0_calibration: {cpi: 98304, per_snr: 32768, base_seed: 202611284000000, snr_seed_stride: 1100000, chunks_per_snr: 1024, last_seed: 202611287232207}
+    h0_verification: {cpi: 98304, per_snr: 32768, base_seed: 202611288000000, snr_seed_stride: 1100000, chunks_per_snr: 1024, last_seed: 202611291232207}
+    h1_development: {cpi: 6144, per_snr: 2048, base_seed: 202611292000000, snr_seed_stride: 100000, chunks_per_snr: 64, last_seed: 202611292263567}
+  iq_cache: false
+models:
+  raw_dense:
+    model_id: U-RawDense
+    width: 32
+    input: "[B,6,130,32]"
+    temporal_kernel: 3
+    temporal_dilations: [1, 2, 4, 8, 16, 32]
+    temporal_projection: "learned 130-to-130; no mean"
+    output: "[B,130,32]"
+  fft_dense:
+    model_id: U-FFTDense
+    width: 32
+    frontend: "fftshift; log1p(sum channel power)"
+    doppler_padding: periodic
+    range_padding: constant_zero
+    residual_blocks: 2
+    output: "[B,130,32]"
+training:
+  device_required: "AISAR RTX 3050 Laptop cuda:0"
+  precision: FP32
+  optimizer: AdamW
+  learning_rate: [0.001, 0.00001]
+  schedule: cosine
+  weight_decay: 0.0001
+  gradient_clip_norm: 1.0
+  paired_scenes_per_update: 32
+  effective_batch: 64
+  updates_initial: 12800
+  updates_maximum: 25600
+  validation_interval: 400
+  checkpoint_interval: 800
+  torch_seed: 2026112801
+  order_seed: 2026112802
+  loss_weights: {h0_background: 0.5, h1_target_positive: 0.25, h1_background: 0.25}
+  extension_previous_updates: [9200, 9600, 10000, 10400, 10800]
+  extension_recent_updates: [11200, 11600, 12000, 12400, 12800]
+  extension_relative_median_improvement: 0.01
+  oom_microbatch_order: [16, 8, 4]
+u5:
+  cell_pfa_targets: [0.01, 0.001]
+  cpi_pfa_target: 0.01
+  threshold_quantile: higher
+  bootstrap_replicates: 2000
+  confidence: 0.95
+  primary_snr_db: -10
+  primary_delta_pd_minimum: 0.02
+  primary_paired_ci_lower_gt: 0
+  rmse_ratio_ci_upper_maximum: 1.10
+  other_snr_joint_ci_lower_minimum: -0.02
+v_reserved_seed_ranges:
+  v2: [202611300000000, 202611349999999]
+  v3: [202611350000000, 202611399999999]
+  note: "Re-scan all manifests and freeze exact sub-blocks in selected V1 protocol before V data generation."
+scope_limits:
+  distillation: false
+  final_blind: false
+  pfa_cell_1e_6_qualification: false
+  real_echo_data: false
+  production_gmti_changes: false

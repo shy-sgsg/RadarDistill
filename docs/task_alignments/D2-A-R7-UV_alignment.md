@@ -1,0 +1,10 @@
+# D2-A-R7-U/V 对齐索引
+
+用户授权本分支执行完整的 R7-U 和结果驱动的单一 R7-V 路线。研究问题、证据、优先理由、决策影响、替代方案、成功/失败含义和停止条件已在实验目录的 U0/alignment.md 中逐项记录。冻结协议为 experiments/D2-A-R7-UV/master_protocol.md；研究总纲 v1.4 保持只读。
+
+## U1 执行证据
+
+- **目标与问题：** 在不查看模型性能的前提下，固定 L1 独立 split/scene 身份并为 truth-only 训练生成可重放标签。
+- **证据：** [`U1/analysis.md`](../../experiments/D2-A-R7-UV/U1/analysis.md)、[`scene_manifest.json`](../../experiments/D2-A-R7-UV/U1/scene_manifest.json)、[`split_audit.json`](../../experiments/D2-A-R7-UV/U1/split_audit.json) 和 [`data_distribution.csv`](../../experiments/D2-A-R7-UV/U1/data_distribution.csv)；258,952 个唯一 ID，历史文本 692 文件/445,854,061 bytes，86,679 个种子值与1,562,616个历史 scene ID 均零碰撞。
+- **协议修订：** v1.0 在任何正式样本生成前修订为 v1.1，固定独立速度子流索引、扫描范围、真值字段和丢弃杂波的内存配置；不改样本量、模型、预算、阈值或决策门。依据与停止条件见 [`U1/protocol_amendment.md`](../../experiments/D2-A-R7-UV/U1/protocol_amendment.md)。
+- **当前影响：** 只确认数据身份、truth 元数据和共同噪声生成接口；没有模型/性能证据，因此 H-U1/H-U2 仍为 PROPOSED。下一步按冻结接口实现 Raw-IQ/FFT Dense 与 truth-only loss，再执行 U3。

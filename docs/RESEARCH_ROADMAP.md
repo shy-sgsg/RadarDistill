@@ -5,9 +5,11 @@
 
 ## 当前阶段
 
-**D2-A-R7-T 已按 protocol v1.1 完成全部本阶段授权范围。** 86,016 个互异 L1 CPI 完成独立 H0 FIT/CAL/VER 与 H1 评价；G0–G4 通过，G5 有限工作点已刻画，G6 H1 任务已测量。唯一主裁决 **CONTINUE**，范围仅为设计一项新的 truth-only 学习式 Dense CUT score/候选关联实验；本阶段没有训练、KD、final blind 或 1e-6 资格运行。阶段报告：[D2-A-R7-T review](stage_reviews/D2-A-R7-T_review.md)，结果：[protocol/config](../experiments/D2-A-R7-T/)、[analysis](../experiments/D2-A-R7-T/analysis.md)、[metrics](../experiments/D2-A-R7-T/metrics.json)。研究总纲 v1.4 保持不变。一次性独立 ChatGPT 审查请求已提交，固定结果提交 `a00ca0ba58bc0a2d2056873e9533fa10f3e65edf`，见[审查请求](stage_reviews/D2-A-R7-T_review_request.md)。
+**D2-A-R7-U/V 整体路线已由用户授权并进入执行。** U0/U1 已完成：以 R7-T final-review 提交为基点创建隔离分支，核实 R7-S/T 并冻结协议 v1.1；U1 完成 258,952 个新 scene ID 的零碰撞审计及 train/validation/H1 Development 真值元数据回放，无完整 IQ 缓存。当前推进 U2/U3 的两个 truth-only Dense 模型和工程门。U4 必须在 AISAR RTX 3050 Laptop cuda:0 实际训练两个匹配候选；当前容器没有可用 CUDA，且没有已发现的 SSH/挂载接口，已向用户询问连接方式。此资源门不改变研究协议，也不阻塞独立的 U1–U3 实现。
 
-R7-S 与 R7-A–E 仍是本轮历史基线；R7-T 新增真实的有限 cell-level Pfa 数据。CA-CFAR 全局门限在无杂波 AWGN 的 SNR 分层内稳定；raw FFT pooled 指标掩盖 −10 dB 过虚警。低 SNR CA-CFAR Pd 与 target association/Joint 的差距为候选关联研究提供问题依据。`Pfa_cell=1e-6` 仍 `NOT_VERIFIED`。
+**最近完成的科学阶段仍为 D2-A-R7-T。** 其 CA-CFAR 在 L1 的 pooled cell-Pfa 有限工作点已测量，低 SNR Pd 与目标关联/Joint 的差距为可检验问题；raw FFT 全局阈值存在 SNR 分层失配。R7-T 的 G0–G4 PASS、G5 CHARACTERIZED、G6 MEASURED；Pfa_cell=1e-6 仍 NOT_VERIFIED。旧结果和协议保持冻结。
+
+U/V 依次执行 U0–U6、按 U6 唯一选择一条 V-A/B/C/D、V1–V4，并只在整个授权范围结束后提交一次独立 ChatGPT 审查请求。当前总协议见 experiments/D2-A-R7-UV/master_protocol.md。总纲 v1.4 未修改。
 
 ### R5/R6历史结果摘要
 

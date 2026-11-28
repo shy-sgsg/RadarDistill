@@ -1,5 +1,22 @@
 # 研究进度
 
+## 2026-11-28：启动 D2-A-R7-U/V 完整授权路线并完成 U0
+
+- **授权与隔离：** 已读取授权目标文件（SHA-256 c50e80085d5b05fe5038ee496b7fb7367d57c2e7e615e7e8b71e49750e90ae65），在 R7-T final-review 提交 6942b3d5eefcd73cce496ca831f4bf19d1f90ac2 上创建隔离分支 codex/d2-a-r7-uv。原 main 的已跟踪修改及未跟踪用户数据未触碰。
+- **继承核查：** R7-S/T commits、R7-T dense/evaluation/runner 源码、protocol v1.1、config、G0–G6 指标和资源记录均已核验。相关30项 R7 dense/statistics 测试重跑为 30 passed。总纲 v1.4 未修改。
+- **U0 冻结：** 新建 experiments/D2-A-R7-UV/master_protocol.md、master_config.yaml、decision_rules.json、experiment_registry.csv 与 U0 alignment/lineage/readiness。固定 U1 split、Raw-IQ/FFT 学生、训练预算、统计口径、U6 主比较及唯一 V 分支规则。正式生成数据前复扫所有 seed/ID manifest。
+- **环境与边界：** 当前 AISAR 环境 torch 2.8.0+cu128 但 CUDA 不可用，nvidia-smi 无 driver；无 SSH config 或 AISAR mount。没有启动训练，也未把 CPU 结果冒充 CUDA。已询问 AISAR GPU 连接方式，继续不依赖该资源的 U1–U3。没有生成 final blind、蒸馏或 1e-6 资格数据。
+
+
+
+
+## 2026-11-28：完成 D2-A-R7-U/V U1 split 与真值元数据
+
+- **协议修订：** 在正式U1数据生成前将总体协议从v1.0修订为v1.1，固定 velocity `SeedSequence` 子流、历史身份扫描范围和各split真值记录字段；不改样本、模型、训练、阈值或成功门。详见[`protocol_amendment.md`](../experiments/D2-A-R7-UV/U1/protocol_amendment.md)。
+- **身份与分割：** 扫描基线提交下692个Git跟踪实验文本文件（445,854,061 bytes）、86,679个历史seed值与1,562,616个历史D2-A scene ID；新建258,952个唯一ID，split内/间及历史seed/ID碰撞均为0。训练/验证/CAL/VER/H1 Development分配和SNR计数逐项符合冻结协议。
+- **实际生成：** 51,200 train、5,000 validation和6,144 H1 Development scene完成可重放H1真值元数据生成；每批验证H0=noise、H1=同noise+target及scene ID/SNR一致。H0 CAL/VER只保存H0身份，不在manifest暴露潜在目标真值。未保存完整IQ。
+- **产物与结论：** [`U1/analysis.md`](../experiments/D2-A-R7-UV/U1/analysis.md)、scene manifest、split audit、distribution CSV；U1身份与数据字段门通过。此结果不含训练或性能证据，H-U1/H-U2保持PROPOSED，继续U2/U3；U4仍要求AISAR RTX 3050 `cuda:0`。
+
 ## 2026-11-27：提交 D2-A-R7-T 唯一综合 ChatGPT 审查请求
 
 - 请求固定结果基准提交 `a00ca0ba58bc0a2d2056873e9533fa10f3e65edf` 和该提交中的研究总纲 v1.4，要求审查者先读总纲，再按工程、实验科学性、研究主线和战略调整四层评估。

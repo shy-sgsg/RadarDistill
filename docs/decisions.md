@@ -474,3 +474,17 @@
 - **保留的证据边界：** 当前所有历史检测证据均不能建立`Pfa_cell`资格。CPI分数不换算为cell虚警；R7-B DPCA只具当前合成几何物理组件资格；受测K3/K2-local没有truth-only之外学生收益。总纲v1.4及冻结实验结果保持不变。
 - **路线裁定：** 不启动R7-F训练、KD或blind。唯一优先建议为新建L1 dense CUT评价协议，规定物理有效CUT集合、输出接口、独立H0拟合/校准/验证样本量及相关性/多格区间；与适用FFT和局部检测参考作有界比较。该建议须作为新任务另行授权/预注册，不代表本轮已执行。
 - **证据链接：** [D2-A-R7-S阶段报告](stage_reviews/D2-A-R7-S_review.md)、[跨阶段统一性能主表](../experiments/D2-A-R7/unified_performance_matrix.csv)、[R7-D同场景模型能力总表](../experiments/D2-A-R7-S/S2/all_models_l0_l1_capability_matrix.csv)。
+
+## 2026-11-28：用户授权 D2-A-R7-U/V，冻结 truth-only Dense CUT 路线
+
+- **触发：** R7-T 的有限 L1 评价显示 CA-CFAR pooled cell-Pfa 可测，但低 SNR Pd 与目标关联/Joint 之间仍有差距；raw FFT 全局阈值按 SNR 失配。该证据支持提出学习式 Dense CUT 假设，但不支持预设学习器更优。
+- **决定：** 用户授权完整 U0–U6 及由 U6 结果自动决定的唯一 V-A/B/C/D 路线。U 首轮固定 Raw-IQ Dense TCN 与 FFT-feature Dense CNN，两者 truth-only、同场景/顺序/更新预算；V2 最多一个候选加一个匹配控制。阈值仅来自新独立 H0-CAL。
+- **统计与预算：** U1 训练/验证分别 51,200/5,000 配对基础场景；H0 CAL/VER 各 98,304；H1 DEV 6,144。正式初始预算每模型12,800 updates，符合冻结趋势条件时同步扩展至最多25,600。主端点为 CPI-Pfa 0.01 下 -10 dB 的正确关联 Pd 差，配对bootstrap下界>0且点差≥0.02，并通过虚警和参数保护。
+- **种子与资源：** U split seed roots 在基线提交可读历史实验文本中无精确命中；U1正式生成前须再次扫描完整 manifests 并展开核对 scene IDs。CUDA 环境目前不可用，U4暂停于资源门，不静默回退 CPU；用户目标包含GPU训练授权，连接方式待用户答复。
+- **边界：** 这是路线授权和协议冻结，不是新数据或性能结果。历史 R7-S/T 结论不变；不做 KD、final blind、1e-6资格或生产链更改；研究总纲 v1.4只读。总协议位于 experiments/D2-A-R7-UV/master_protocol.md。
+
+## 2026-11-28：U1身份审计通过，维持完整 truth-only Dense 路线
+
+- **数据证据：** v1.1 下固定生成258,952个split互斥scene ID；扫描692个历史实验文本源、86,679个seed值和1,562,616个旧D2-A scene ID，均无碰撞。Train/validation/H1 Development真值元数据已按相同noise/目标配对生成；H0 CAL/VER身份不含目标真值，完整IQ未落盘。
+- **判断：** U1仅建立独立、可重放的数据身份和标签材料，未检验学生能力，不更新H-U1/H-U2可信度，也不改变R7-T历史结论。
+- **下一步：** 按冻结Raw-IQ与FFT Dense模型定义实现truth-only loss及可重放batch入口，之后执行U3工程门。U4继续等待用户提供的AISAR RTX 3050 `cuda:0`访问方式；不回退CPU。

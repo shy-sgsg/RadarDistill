@@ -1,0 +1,68 @@
+{
+  "experiment_id": "D2-A-R7-UV",
+  "protocol_version": "1.1",
+  "u6_primary": {
+    "workpoint": "Pfa_CPI=0.01",
+    "snr_db": -10,
+    "endpoint": "target-associated CPI detection probability",
+    "pairs": [
+      "U-FFTDense-B1",
+      "U-RawDense-B0"
+    ],
+    "minimum_point_gain": 0.02,
+    "paired_bootstrap_ci_lower_must_exceed": 0
+  },
+  "promotion_guards": {
+    "verification_cpi_pfa_ci_must_cover": 0.01,
+    "range_rmse_ratio_ci_upper_max": 1.1,
+    "doppler_rmse_ratio_ci_upper_max": 1.1,
+    "other_snr_joint_difference_ci_lower_min": -0.02,
+    "report_cell_pfa_and_fixed_cut_family": true
+  },
+  "routes": {
+    "A": {
+      "condition": "learner passes main gain, H0 qualification, parameter guards, and Joint guard",
+      "branch": "V-A"
+    },
+    "B": {
+      "condition": "detection gain exists but continuous-parameter or Joint protection fails",
+      "branch": "V-B"
+    },
+    "C": {
+      "condition": "no stable gain, serious false-alarm instability, or score approximates traditional peak",
+      "branch": "V-C"
+    },
+    "D": {
+      "condition": "implementation, leakage, calibration, or statistical defect",
+      "branch": "V-D"
+    }
+  },
+  "v2": {
+    "max_new_candidates": 1,
+    "max_matched_controls": 1,
+    "training_seeds": 1,
+    "updates": 12800,
+    "effective_batch": 64,
+    "train_only_if_branch_requires_learning": true
+  },
+  "v3": {
+    "levels": [
+      "L2",
+      "L3"
+    ],
+    "scenarios": [
+      "separated",
+      "near_clutter_edge",
+      "partial_overlap"
+    ],
+    "l1_threshold_transfer_reported": true
+  },
+  "hard_stops": [
+    "no KD",
+    "no final blind",
+    "no 1e-6 qualification",
+    "no production GMTI changes",
+    "no infinite continuation"
+  ],
+  "final_review_request": "one request only after the complete U/V route"
+}

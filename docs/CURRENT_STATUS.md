@@ -1,9 +1,11 @@
 # 当前研究状态
 
-**更新日期：** 2026-11-27
-**工作分支：** `d2a-r7-t`
-**当前执行任务：** D2-A-R7-T 已完成 protocol v1.1 的物理 CUT、独立 H0 校准/验证、H1 参数与联合评价及固定 CUT 区间报告；唯一主裁决 CONTINUE，仅支持设计一项新的、有界学习式 Dense CUT 候选/关联实验。阶段报告见[D2-A-R7-T review](stage_reviews/D2-A-R7-T_review.md)，研究总纲 v1.4 未修改。
-**最新科研结果：** 86,016 个唯一 L1 CPI 完成 CPU 评价。CA-CFAR global 1e-2/1e-3 pooled cell Pfa 为 0.010005（95% cluster CI [0.009990,0.010020]）/0.0009952（[0.0009901,0.00099999]）；raw FFT global threshold 按 SNR 严重失配。CA-CFAR −10 dB Pd 0.9927，但 Joint 0.8208，显示候选关联/参数仍是瓶颈。`Pfa_cell=1e-6` 仍为 NOT_VERIFIED。详见[阶段报告](stage_reviews/D2-A-R7-T_review.md)及[结果指标](../experiments/D2-A-R7-T/metrics.json)。
+**更新日期：** 2026-11-28
+**工作分支：** codex/d2-a-r7-uv
+**当前执行任务：** 用户已授权完整 D2-A-R7-U/V 路线。U0/U1 已完成；U1 建立 258,952 个唯一 scene ID、复扫 692 个历史实验文本文件且零 seed/ID 碰撞，train/validation/H1 Development 真值元数据已回放。当前推进 U2/U3。正式 CUDA 训练是 U4 必须门，当前环境无可用 CUDA，AISAR 连接方式已询问用户；不回退 CPU，也不提前报告训练结果。路线和门槛见 experiments/D2-A-R7-UV/master_protocol.md。
+**最新科研结果：** 仍为 R7-T：CA-CFAR 在 L1 pooled cell-Pfa 1e-2/1e-3 分别为 0.0100051/0.000995206；-10 dB Pd=0.992676、Joint=0.820801。fixed-CUT familywise 上界高于 nominal；Pfa_cell=1e-6 仍 NOT_VERIFIED。R7-T 历史结果保持不变。
+**当前资源边界：** AISAR Python 有 PyTorch 2.8.0+cu128，但 torch.cuda.is_available() 为 false，nvidia-smi 无法连接 driver；没有已发现的远端 SSH 或挂载。U4 等待 GPU 连接，独立工作继续。
+
 **R6-I阶段结果：** R6-I单斜率可观测尺度校正未通过P7准入：C3 pooled Pfa只下降`0.00905`（未达到0.01门），overall Pd差`−0.01921`（95% CI `[-0.02230,-0.01611]`，未通过非劣门），C3六格familywise虚警仍失败。校正使C3 pooled Pfa从`0.09985`降至`0.09080`，但SNR=10 dB三格Pfa升至`0.1742–0.1836`；因此总体改善掩盖逐格失稳。重算的13个指标组与保存值完全一致。详见[R6-I分析](../experiments/D2-A-R6/R6-I/analysis.md)与[阶段报告](stage_reviews/D2-A-R6I_review.md)。
 **R6-H背景结果：** 三臂均在seed808下完成25,600次FP32 CUDA更新及独立开发评价。CNN-SSM相对CE-TCN的C2+C3 joint差为`+0.03016`（97.5%配对CI `[+0.02214,+0.03798]`），通过主端点，但Range RMSE比为`1.070`（区间上界`1.165`），未过1.05保护；三臂均未通过C3六格familywise Pfa门，CNN-SSM在最难C3 partial-overlap/SNR0格Pfa点值为`0.1048`。详见[R6-H分析](../experiments/D2-A-R6/R6-H/analysis.md)和[阶段报告](stage_reviews/D2-A-R6H_review.md)。
 **阶段判断：** R6-H为 **REFINE**。复数SSM未过预注册joint点增益门；CNN-SSM主端点收益伴随range保护与C3虚警失败，未成为合格低虚警候选。当前候选组不进入P7多种子确认训练；该结论限于受测实现和seed808，不外推到全部SSM/混合架构。final blind未生成，研究总纲v1.3与历史冻结结果不变。
