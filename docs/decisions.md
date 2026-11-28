@@ -498,11 +498,22 @@
 ## 2026-11-28：U3工程学习门通过；U4保留CUDA资源门
 
 - **证据：** 完整重放注册32对Train batch并逐项核对U1连续真值后，取前16场景分别完成两模型200次CPU更新。RawDense/FFTDense truth-only loss降低99.803%/99.780%，H1目标相对背景margin上升，目标CUT分数均高于配对H0。U1/U2/U3目标测试19项通过。结果与原始曲线见`experiments/D2-A-R7-UV/U3/`。
-- **判断：** U3工程门PASS，但只证明固定训练场景可拟合；不更新H-U1/H-U2任务收益可信度，不作为泛化、虚警或参数性能证据。U3进程记录`cuda_available_on_host=true`却显式使用CPU；后续独立probe显示torch CUDA不可用、设备数0、nvidia-smi无driver连接。两条资源观测并列留存。
-- **下一步：** 先冻结U4 cosine最大预算时间轴并完成runner/预检；无可见AISAR RTX 3050 Laptop `cuda:0`前不启动正式训练，绝不CPU回退。GPU阻塞期间推进不依赖GPU的U5/V共用评价路径准备。
+- **判断：** U3工程门PASS，但只证明固定训练场景可拟合；不更新H-U1/H-U2任务收益可信度，不作为泛化、虚警或参数性能证据。U3进程记录`cuda_available_on_host=true`却显式使用CPU；随后未提权probe因sandbox设备流权限受限而无法查询GPU。后续U4提权预检成功访问host CUDA，资源证据见`U4/preflight.json`。
+- **下一步（当时）：** U3后未提权probe受设备流权限限制；后续已由U4提权预检通过并完成v1.5/v1.6训练前协议冻结。正式训练将由CUDA-only runner启动。
 
 ## 2026-11-28：U4 cosine scheduler 最大预算horizon冻结为v1.5
 
 - **问题与证据：** 原协议有12,800初始预算及按validation规则同步扩展到25,600，但没有说明cosine的总horizon；未开始正式训练，也未查看U4/U5性能曲线。
 - **决定：** v1.5将horizon固定为最大25,600 updates。无延长时12,800步停止并记录实际lr；延长时两臂沿原scheduler继续至25,600，不重启。
 - **影响、替代和停止：** 不改变训练预算或延长触发门，避免根据扩展决定重设学习率。替代方案和停止条件见`experiments/D2-A-R7-UV/U4/protocol_amendment.md`。正式训练仍受AISAR `cuda:0`资源门阻塞。
+
+## 2026-11-28：U4 RTX 3050 cuda:0 资源预检通过
+
+- **证据：** 提权设备probe成功识别NVIDIA GeForce RTX 3050 Laptop GPU、driver 580.178.04、Torch 2.8.0+cu128；记录4,096 MiB总显存、预检时约2,290 MiB可用和19%利用率。未终止任何GPU进程；formal training尚未开始。
+- **判断与下一步：** 先前未提权probe失败是device stream access限制，不能判作GPU不存在。CUDA-only runner/验证完成后按冻结协议启动两模型训练。
+
+## 2026-11-28：U4 initialization/order seed 分开并冻结为v1.6
+
+- **问题与证据：** master config已固定Torch seed 2026112801和order seed 2026112802，但原protocol v1.5文字合并为一个seed。未开展训练或查看验证曲线。
+- **决定：** 保留config数值；两模型重置相同Torch初始化seed，使用相同per-traversal batch permutation序列和固定order seed。
+- **影响与停止：** 不改数据/预算/门；两个臂样本身份和顺序严格匹配。修订依据、备选和停止条件见`experiments/D2-A-R7-UV/U4/protocol_amendment_v1.6.md`。

@@ -1,7 +1,7 @@
 # D2-A-R7-U/V 总体实验协议
 
 **实验 ID：** D2-A-R7-UV
-**协议版本：** 1.5，U4最大预算cosine时间轴预冻结
+**协议版本：** 1.6，U4训练种子与样本顺序预冻结
 **冻结日期：** 2026-11-28
 **研究总纲：** docs/RESEARCH_CHARTER.md v1.4，只读
 **授权目标 SHA-256：** c50e80085d5b05fe5038ee496b7fb7367d57c2e7e615e7e8b71e49750e90ae65
@@ -63,7 +63,7 @@ width=32 CNN：输入 `Conv2d(1,32,3×3)`；两个残差块，每块两层 `Conv
 
 ## 6. U4 CUDA Pilot
 
-两个学生必须都训练，FP32 AdamW，lr 0.001→0.00001 cosine；cosine horizon在训练前固定为最大预算25,600 updates。若不触发延长则在12,800停止并记录该步实际lr；若触发则无重启地继续同一cosine至25,600。weight_decay=0.0001，gradient clip=1.0，有效batch64（32对H0/H1），共同初始化/顺序seed 2026112801。初始12,800 updates；每400验证、每800 checkpoint；保留 initial/best/last 和可恢复状态。best按 truth-only validation总损失最低，同值选较早点。
+两个学生必须都训练，FP32 AdamW，lr 0.001→0.00001 cosine；cosine horizon在训练前固定为最大预算25,600 updates。若不触发延长则在12,800停止并记录该步实际lr；若触发则无重启地继续同一cosine至25,600。weight_decay=0.0001，gradient clip=1.0，有效batch64（32对H0/H1），两个模型初始化均重置固定Torch seed `2026112801`；训练batch顺序使用固定order seed `2026112802`，每个1,600-update完整Train遍历按同一NumPy RNG流重新排列1,600个注册batch，两个模型使用完全相同的排列。初始12,800 updates；每400验证、每800 checkpoint；保留 initial/best/last 和可恢复状态。best按 truth-only validation总损失最低，同值选较早点。
 
 唯一延长规则：比较 update 9,200/9,600/10,000/10,400/10,800 的验证损失中位数与 11,200/11,600/12,000/12,400/12,800 的中位数。任一模型改善>1%，两个模型同步增加12,800，最多25,600；否则均停12,800。不得用H0-VER/H1-D决定延长；末端仍改善则记 NOT_CONVERGED_WITHIN_BUDGET。
 
@@ -98,6 +98,7 @@ v1.3 在任何U3过拟合运行前将“明显下降”转为可复核的25%最�
 
 v1.4 在正式U3过拟合前依据一次无模型的seed replay核对，确认D2-A生成器对不同count的目标随机数组并非前缀一致。U3固定先重放注册的32对完整batch，再切前16；不改变scene ID、训练/H1真值、loss门或模型。这一修订阻止partial-batch调用改写已冻结场景的随机nuisance。
 v1.5 在任何U4训练前，依据“初始12,800、可同步延长至25,600”与cosine终点之间未说明horizon的协议歧义，固定scheduler horizon为最大预算25,600 updates。若不延长，12,800处按该cosine提前停止并记录实际lr；若延长，两臂都在原cosine上继续至25,600，不重启scheduler。该澄清在未查看U4/U5指标、未开始正式训练时完成，不改更新数、延长触发规则或模型/评价门。具体依据和替代选项见 `U4/protocol_amendment.md`。
+v1.6 在任何U4训练前核对用户目标、冻结config和runner时发现种子文字不一致：config已分别冻结Torch初始化seed 2026112801与batch order seed 2026112802。保留既有config值，不重选种子；明确两个模型各自重置相同Torch seed，并以同一NumPy RNG order seed按每个完整1,600-update遍历重排全部注册batch，两个模型严格复用同一更新顺序。此澄清不改场景/更新预算/optimizer/评价规则，未查看U4/U5曲线。依据、替代和停止条件见 `U4/protocol_amendment_v1.6.md`。
 
 ## 10. 综合交付与停止
 

@@ -5,7 +5,7 @@
 
 ## 当前阶段
 
-**D2-A-R7-U/V 整体路线已由用户授权并进入执行。** U0–U3已完成：U1建立独立身份/真值数据，U2固定并实现两种truth-only Dense学生，U3两模型都通过固定16场景CPU工程学习门（200 updates；RawDense/FFTDense loss降幅99.803%/99.780%）。U3证据仅是固定场景拟合，不支持泛化或任务收益判断，H-U1/H-U2仍为PROPOSED。U4 CUDA入口准备中，正式训练必须在AISAR RTX 3050 Laptop `cuda:0` 实际执行；U3后复探显示CUDA不可用且`nvidia-smi`无法连接driver。连接方式已询问用户；无GPU时不回退CPU。
+**D2-A-R7-U/V 整体路线已由用户授权并进入执行。** U0–U3已完成：U1建立独立身份/真值数据，U2固定并实现两种truth-only Dense学生，U3两模型都通过固定16场景CPU工程学习门（200 updates；RawDense/FFTDense loss降幅99.803%/99.780%）。U3证据仅是固定场景拟合，不支持泛化或任务收益判断，H-U1/H-U2仍为PROPOSED。U4 CUDA-only runner准备中，提权预检已实际验证AISAR RTX 3050 Laptop `cuda:0`、driver 580.178.04与Torch 2.8.0+cu128，formal training尚未开始。U3后未提权probe受设备流权限限制，不作为host GPU缺失证据；不得终止其他GPU进程。
 
 **最近完成的科学阶段仍为 D2-A-R7-T。** 其 CA-CFAR 在 L1 的 pooled cell-Pfa 有限工作点已测量，低 SNR Pd 与目标关联/Joint 的差距为可检验问题；raw FFT 全局阈值存在 SNR 分层失配。R7-T 的 G0–G4 PASS、G5 CHARACTERIZED、G6 MEASURED；Pfa_cell=1e-6 仍 NOT_VERIFIED。旧结果和协议保持冻结。
 

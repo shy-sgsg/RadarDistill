@@ -20,10 +20,10 @@
 - **目标与问题：** 验证两种冻结truth-only Dense实现能在注册训练场景上学习，并确认生成器重放、梯度、物理坐标与checkpoint链可复核。
 - **证据：** [`U3/analysis.md`](../../experiments/D2-A-R7-UV/U3/analysis.md)、[`metrics.json`](../../experiments/D2-A-R7-UV/U3/metrics.json)、[`environment.json`](../../experiments/D2-A-R7-UV/U3/environment.json)；先完整生成32场景匹配U1真值，再固定取前16场景，200 updates后RawDense/FFTDense loss降幅99.803%/99.780%，目标CUT分数均高于配对H0，目标背景margin上升；19项针对测试通过。
 - **替代解释与边界：** 固定场景重复50遍只说明可拟合，不证明独立泛化、低虚警或实际检测收益。CPU用于U3工程小运行，不满足U4正式训练。
-- **当前影响：** U3工程门PASS，H-U1/H-U2仍为PROPOSED。U4正确CUDA设备未发现；先完成CUDA-only runner/预检及冻结schedule，再等待AISAR RTX 3050 Laptop `cuda:0`资源，不能静默回退CPU。
+- **当前影响：** U3工程门PASS，H-U1/H-U2仍为PROPOSED。U3后的未提权probe受沙箱设备流权限限制。U4提权preflight已验证AISAR RTX 3050 Laptop `cuda:0`、driver与Torch；正式训练尚未开始，不能静默回退CPU。
 
 ## U4 训练前协议澄清
 
 - **问题：** 初始12,800更新与可能延长至25,600之间未固定cosine scheduler总horizon。
 - **证据/决定：** 正式训练和曲线查看前冻结总horizon为25,600；若初始预算后停止则报告12,800处实际lr，若extension触发则双方无重启继续原曲线。
-- **替代与影响：** 不在extension时重启cosine，避免validation结果决定scheduler形状；不变更更新预算、extension门、模型或U5判据。详见[`U4/protocol_amendment.md`](../../experiments/D2-A-R7-UV/U4/protocol_amendment.md)。
+- **替代与影响：** 不在extension时重启cosine，避免validation结果决定scheduler形状；不变更更新预算、extension门、模型或U5判据。详见[`U4/protocol_amendment.md`](../../experiments/D2-A-R7-UV/U4/protocol_amendment.md)及[`protocol_amendment_v1.6.md`](../../experiments/D2-A-R7-UV/U4/protocol_amendment_v1.6.md)。

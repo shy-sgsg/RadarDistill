@@ -1,7 +1,7 @@
 experiment:
   id: D2-A-R7-UV
-  protocol_version: "1.5"
-  status: u3_complete_u4_blocked_on_cuda
+  protocol_version: "1.6"
+  status: u3_complete_u4_ready_cuda0
   freeze_date: "2026-11-28"
   charter_version: "1.4"
   source_commit: "6942b3d5eefcd73cce496ca831f4bf19d1f90ac2"
@@ -88,6 +88,7 @@ training:
   checkpoint_interval: 800
   torch_seed: 2026112801
   order_seed: 2026112802
+  batch_order_mode: per_traversal_permutation
   loss_weights: {h0_background: 0.5, h1_target_positive: 0.25, h1_background: 0.25}
   loss_target_method: nearest_native_cut
   loss_valid_cuts_per_cpi: 4160

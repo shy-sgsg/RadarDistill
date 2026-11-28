@@ -6,8 +6,10 @@
   "numpy": "2.3.4",
   "post_run_gpu_probe": {
     "formal_training_started": false,
+    "interpretation": "this probe could not establish host GPU availability; a later elevated U4 preflight is the authoritative device check",
     "nvidia_smi_exit_code": 9,
     "nvidia_smi_result": "unable to communicate with the NVIDIA driver",
+    "probe_execution_context": "restricted non-elevated command sandbox; device-query stream access was denied",
     "torch_cuda_available": false,
     "torch_cuda_build": "12.8",
     "torch_cuda_device_count": 0,

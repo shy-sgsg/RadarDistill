@@ -30,13 +30,25 @@
 ## 2026-11-28：完成 D2-A-R7-U/V U3工程学习门
 
 - **执行与证据：** 先按注册的32对Train批次完整重放并逐项匹配U1真值清单，再选首16个固定场景；两模型分别CPU运行200 AdamW updates、microbatch4，IQ未落盘。RawDense loss `0.709811→0.001399`（99.803%），FFTDense `0.928260→0.002046`（99.780%）；末次配对H1−H0目标logit为`+12.870/+24.638`，H1目标背景margin均增加。详见[`U3/analysis.md`](../experiments/D2-A-R7-UV/U3/analysis.md)与原始[`metrics.json`](../experiments/D2-A-R7-UV/U3/metrics.json)。
-- **工程门：** U1/U2/U3针对测试命令完成，19 passed；涵盖完整batch真值回放、CUT/FFT物理映射、loss梯度、checkpoint及过拟合条件。U3的`cuda_available_on_host=true`与CPU运行明确分开记录；事后复探CUDA不可用、设备数0、nvidia-smi无driver连接，见[`environment.json`](../experiments/D2-A-R7-UV/U3/environment.json)。
-- **判断与下一步：** U3 PASS仅证明代码能拟合这16个训练场景，不证明泛化、低虚警或检测/参数收益；H-U1/H-U2仍为PROPOSED。U4必须真实使用AISAR RTX 3050 Laptop `cuda:0`，当前受GPU访问阻塞；不CPU回退。可并行完成正式CUDA runner、预检和余下路线独立实现。
+- **工程门：** U1/U2/U3针对测试命令完成，19 passed；涵盖完整batch真值回放、CUT/FFT物理映射、loss梯度、checkpoint及过拟合条件。U3的`cuda_available_on_host=true`与CPU运行明确分开记录；事后未提权probe因沙箱权限无法查到设备，见[`environment.json`](../experiments/D2-A-R7-UV/U3/environment.json)。U4提权预检已通过并记录独立证据[`preflight.json`](../experiments/D2-A-R7-UV/U4/preflight.json)。
+- **判断与下一步：** U3 PASS仅证明代码能拟合这16个训练场景，不证明泛化、低虚警或检测/参数收益；H-U1/H-U2仍为PROPOSED。U4必须真实使用AISAR RTX 3050 Laptop `cuda:0`；提权预检已通过，当前完成CUDA runner与正式启动准备，未回退CPU。
 
 ## 2026-11-28：U4训练前冻结cosine schedule horizon
 
 - **协议澄清：** 正式训练前发现初始12,800与最大25,600预算下scheduler horizon未明。protocol v1.5预冻结cosine总horizon=25,600；不延长则在12,800按曲线提前停止并记录实际lr，触发则两臂继续原scheduler，不重启。
 - **边界：** 未查看U4/U5结果、未启动训练；样本、模型、预算、extension trigger和评价门不变。理由、备选与停止条件见[`U4/protocol_amendment.md`](../experiments/D2-A-R7-UV/U4/protocol_amendment.md)。实际U4仍需AISAR RTX 3050 Laptop `cuda:0`。
+
+## 2026-11-28：U4 RTX 3050 cuda:0 预检通过
+
+- **资源证据：** 在允许GPU设备流的执行上下文中，preflight PASS：NVIDIA GeForce RTX 3050 Laptop GPU、driver `580.178.04`、Torch `2.8.0+cu128`/CUDA build `12.8`，4,096 MiB总显存、Torch CUDA reports about 2,290 MiB free; `nvidia-smi` reports 1,482/4,096 MiB used and 19% utilization。没有停止或管理其他进程。见[`U4/preflight.json`](../experiments/D2-A-R7-UV/U4/preflight.json)。
+- **纠正说明：** U3后的未提权probe受sandbox设备流权限限制，不能作为host GPU不可用的结论；U3本身仍明确只运行CPU微型工程门。
+- **协议与下一步：** v1.6在训练前分别冻结初始化seed 2026112801、batch顺序seed 2026112802及per-traversal排列，正式CUDA训练现在具备资源条件；启动前仅需完成runner检查与提交。
+
+## 2026-11-28：U4训练种子与batch遍历顺序澄清为v1.6
+
+- **依据与决定：** 冻结config分别给出Torch初始化seed `2026112801` 和order seed `2026112802`，与v1.5 protocol中将两者写为同一seed不一致。训练前保留config数值，明确两模型各自重置相同Torch seed，并用同一个order-seed RNG流按完整1,600-update遍历排列全部注册batch；两模型复用同一序列。
+- **影响与停止条件：** 不改场景、更新预算、optimizer或评价门；每batch仍复核U1连续真值。未查看U4/U5曲线。详见[`protocol_amendment_v1.6.md`](../experiments/D2-A-R7-UV/U4/protocol_amendment_v1.6.md)。
+
 
 ## 2026-11-27：提交 D2-A-R7-T 唯一综合 ChatGPT 审查请求
 
