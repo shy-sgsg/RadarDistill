@@ -1,6 +1,6 @@
 experiment:
   id: D2-A-R7-UV
-  protocol_version: "1.4"
+  protocol_version: "1.5"
   status: u3_complete_u4_blocked_on_cuda
   freeze_date: "2026-11-28"
   charter_version: "1.4"
@@ -95,6 +95,8 @@ training:
   extension_previous_updates: [9200, 9600, 10000, 10400, 10800]
   extension_recent_updates: [11200, 11600, 12000, 12400, 12800]
   extension_relative_median_improvement: 0.01
+  schedule_horizon_updates: 25600
+  initial_microbatch_pairs: 32
   oom_microbatch_order: [16, 8, 4]
 u3:
   registered_generation_batch_size: 32

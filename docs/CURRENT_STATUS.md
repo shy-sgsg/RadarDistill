@@ -2,7 +2,7 @@
 
 **更新日期：** 2026-11-28
 **工作分支：** codex/d2-a-r7-uv
-**当前执行任务：** 用户已授权完整 D2-A-R7-U/V 路线。U0–U3已完成；U3两模型均通过16固定Train场景、200更新的CPU工程学习门，loss分别降低99.803%与99.780%，且目标CUT相对配对H0为正、H1目标背景margin增加。该结果只说明实现能拟合固定场景，不是泛化或性能证据。U4训练入口准备中，正式训练须在AISAR RTX 3050 Laptop `cuda:0` 实际运行；当前复探无可用CUDA，未回退CPU。路线和门槛见 experiments/D2-A-R7-UV/master_protocol.md。
+**当前执行任务：** 用户已授权完整 D2-A-R7-U/V 路线。U0–U3已完成；U3两模型均通过16固定Train场景、200更新的CPU工程学习门，loss分别降低99.803%与99.780%，且目标CUT相对配对H0为正、H1目标背景margin增加。该结果只说明实现能拟合固定场景，不是泛化或性能证据。U4训练入口准备中；protocol v1.5已将cosine horizon冻结到最大25,600更新。正式训练须在AISAR RTX 3050 Laptop `cuda:0` 实际运行；当前复探无可用CUDA，未回退CPU。路线和门槛见 experiments/D2-A-R7-UV/master_protocol.md。
 **最新科研结果：** 仍为 R7-T：CA-CFAR 在 L1 pooled cell-Pfa 1e-2/1e-3 分别为 0.0100051/0.000995206；-10 dB Pd=0.992676、Joint=0.820801。fixed-CUT familywise 上界高于 nominal；Pfa_cell=1e-6 仍 NOT_VERIFIED。R7-T 历史结果保持不变。
 **当前资源边界：** U3进程当时记录`cuda_available_on_host=true`但明确在CPU执行；U3后独立复探为PyTorch 2.8.0+cu128、CUDA 12.8构建、`torch.cuda.is_available()==false`、设备数0，`nvidia-smi`无法连接driver。没有已发现的远端SSH或AISAR挂载。U4在正确GPU预检可用前不启动正式训练，继续准备可复现入口。
 
