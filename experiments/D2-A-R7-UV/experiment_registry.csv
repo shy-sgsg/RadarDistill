@@ -9,5 +9,5 @@ U,U6,complete,capability tables+review,U5,frozen promotion rules
 V,V0,complete,U decision JSON,U6,select exactly one branch
 V,V1,complete,V-A protocol+implementation+identity freeze,V0,freeze before V data; identity audit passed
 V,V2,complete,matched checkpoints+H0-CAL/H0-VER/H1-DEV+stage report,V1,12,800 updates per model; independent pilot evaluation complete; see V2/analysis.md
-V,V3,conditional,L2/L3 results,V2,independent H0/H1
+V,V3,in_progress,independent L2/L3 H0-CAL/H0-VER/H1-DEV results,V2,V2 pilot complete; execute frozen migration and candidate-protection gates
 V,V4,conditional,comprehensive report+review request,V3,whole route closure
