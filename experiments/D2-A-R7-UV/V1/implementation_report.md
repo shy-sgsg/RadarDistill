@@ -3,7 +3,7 @@
 **Date:** 2026-11-28
 **Protocol:** V1.0, selected branch V-A
 **Base:** `6f85e17b7f8a4e8472bfc0d84aac534d14f8c8b4`
-**Data status:** No V2/V3 IQ, feature maps, scores, thresholds or checkpoints have been generated.
+**At V1 freeze:** No V2/V3 IQ, feature maps, scores, thresholds or checkpoints had been generated.
 
 ## Research alignment
 
@@ -36,3 +36,10 @@ The first preflight invocation exposed a bookkeeping error after the device forw
 V2 can characterize the matched pilot but cannot revise either model, threshold, loss or architecture. V3 tests migration once. Failure of identity replay, common pairing, R7-T/B3 parity, checkpoint identity, counts or CUDA requirements stops formal scoring and preserves failure evidence. Failure of the V3 migration/candidate evidence ends the authorized V-A route without threshold changes, extra models, seeds or training extensions.
 
 V1 provides no learned-detection result and supports no claim about clutter performance, threshold qualification, parameter accuracy, KD or model superiority. The next decision depends on actual V2/V3 outputs.
+
+
+## Post-freeze technical correction (2026-11-28)
+
+The first V2 training attempt failed before backpropagation or an optimizer update. The cache writer had assigned the `(target_range_index, target_doppler_index)` return values in reverse order, which put Doppler indices in the 32-cell range dimension. The traceback and original attempt files are preserved in `V2/failed_attempt_01/`.
+
+The V2 runner now unpacks the indices in the validated U3/U4 order and checks train/validation index bounds before training. The already generated paired feature cache was corrected by swapping only the two target-index arrays; original files are backed up under `/tmp/r7uv_v2_training_cache/label_order_before_correction/`, with before/after hashes and evidence in `V2/failed_attempt_01/cache_label_order_correction.json`. No generator was invoked, and the V1 protocol, config, identities, samples, features and registered budget are unchanged. The updated source hash and amendment record are in `implementation_manifest.json` and `implementation_amendment_01.json`.

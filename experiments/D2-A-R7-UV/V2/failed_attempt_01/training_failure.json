@@ -1,0 +1,9 @@
+{
+  "experiment_id": "D2-A-R7-UV",
+  "identity_manifest_sha256": "3080c324ac5153e0c2bc452a23a59172eac72bb912564b4cb0ea816e788a2725",
+  "message": "target range index is outside the dense map",
+  "stage": "V2_TRAIN",
+  "status": "failed",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/shy/.codex/worktrees/35b3/RadarDistill/scripts/run_d2a_r7uv_v2.py\", line 809, in main\n    _train(config, identity)\n    ~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/home/shy/.codex/worktrees/35b3/RadarDistill/scripts/run_d2a_r7uv_v2.py\", line 704, in _train\n    checkpoint_manifest, digest = _train_model(method, config, identity, device_report, init_digest)\n                                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/shy/.codex/worktrees/35b3/RadarDistill/scripts/run_d2a_r7uv_v2.py\", line 537, in _train_model\n    terms = truth_only_dense_loss(z0, z1, zd, zr, valid_cut_mask=valid_mask)\n  File \"/home/shy/.codex/worktrees/35b3/RadarDistill/src/radardistill/training/d2a_r7uv.py\", line 123, in truth_only_dense_loss\n    raise ValueError(\"target range index is outside the dense map\")\nValueError: target range index is outside the dense map\n",
+  "type": "ValueError"
+}

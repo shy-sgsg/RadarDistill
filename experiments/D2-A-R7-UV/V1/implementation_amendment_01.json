@@ -1,0 +1,29 @@
+{
+  "amendment": "V1 implementation amendment 01",
+  "config_changed": false,
+  "correction": {
+    "cache_correction_record": "experiments/D2-A-R7-UV/V2/failed_attempt_01/cache_label_order_correction.json",
+    "cache_correction_sha256": "5efe590eed6e32bad88c7131ba7b8f1d8e72ed643aa55640f8d3ac92e47717ac",
+    "change": "unpack target_cut_indices as (target_range, target_doppler), validate cached label dimensions before training, and record the retry against preserved attempt 01",
+    "generator_invoked_for_correction": false,
+    "new_sha256": "f53e3bf983360c4993bb8ef8ab7f9c9dba726d2a404c6b476ad9e9a74477407c",
+    "old_sha256": "df8d9165b775d72c7aceadca2e599f047c9c0c5f585ed1b0c4456af166b77997",
+    "samples_features_and_training_budget_changed": false,
+    "source_file": "scripts/run_d2a_r7uv_v2.py"
+  },
+  "date": "2026-11-28",
+  "evidence": {
+    "attempted_optimizer_updates": 0,
+    "cause_confirmed_by": "src/radardistill/evaluation/d2a_r7uv_u1.py:365-389 and validated U3/U4 caller unpack order",
+    "checkpoints_created": 0,
+    "error": "target range index is outside the dense map",
+    "failure_record": "experiments/D2-A-R7-UV/V2/failed_attempt_01/training_failure.json",
+    "training_run_record": "experiments/D2-A-R7-UV/V2/failed_attempt_01/training_run.json"
+  },
+  "experiment_id": "D2-A-R7-UV",
+  "identity_manifest_changed": false,
+  "prior_implementation_manifest_sha256": "a51fad103f94e1a5f16d9b5187fc09acea151c2fe673aa92cd9575b34792f1dc",
+  "protocol_changed": false,
+  "protocol_version": "1.0",
+  "reason": "The V2 first training attempt failed before backward/optimizer.step because the V2 cache writer reversed target_cut_indices return values."
+}

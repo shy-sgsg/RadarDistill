@@ -1,4 +1,11 @@
 {
+  "amendments": [
+    {
+      "path": "experiments/D2-A-R7-UV/V1/implementation_amendment_01.json",
+      "scope": "V2 target-index software defect correction; protocol, config and identity unchanged",
+      "sha256": "215ed3993eab08287ce9cb455feb7dabd4008a330d2f4c375e01214da59172a9"
+    }
+  ],
   "base_commit": "6f85e17b7f8a4e8472bfc0d84aac534d14f8c8b4",
   "experiment_id": "D2-A-R7-UV",
   "files_sha256": {
@@ -8,7 +15,7 @@
     "experiments/D2-A-R7-UV/V1/protocol.md": "1363ad96ae505d0abb8344b7f7955c885b7fa30d31e288ebf11ce0ee57b93bf7",
     "experiments/D2-A-R7-UV/V1/seed_scan.json": "de92d8ee3588bed83ddcc01a9e1d4f4798f488fe4df41ffca6c8e78272b32784",
     "scripts/build_d2a_r7uv_v1_manifest.py": "c1dcc4a0521793a4462dfa8769df3bdf577a8bf4060c5cc01e3e82c1c5488c3c",
-    "scripts/run_d2a_r7uv_v2.py": "df8d9165b775d72c7aceadca2e599f047c9c0c5f585ed1b0c4456af166b77997",
+    "scripts/run_d2a_r7uv_v2.py": "f53e3bf983360c4993bb8ef8ab7f9c9dba726d2a404c6b476ad9e9a74477407c",
     "scripts/run_d2a_r7uv_v_eval.py": "384440b9afe3552afa97780c7003ac903ba806e4acedd2484b64ce94a94ba1f8",
     "src/radardistill/d2a_baselines.py": "6ed7a12c51401cbdf275c195b7f9be021e0982614a7b064361916be7b2c66d87",
     "src/radardistill/d2a_dense_detection.py": "74f555e3a72a79bc898b516c05fca78755e60b2a78b273a1e3589104a35b451f",

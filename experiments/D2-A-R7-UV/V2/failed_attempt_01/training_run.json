@@ -1,0 +1,38 @@
+{
+  "cache_bytes": 3740898336,
+  "cache_manifest_sha256": "896de71c55bc9cbc87097917d86f2b6fb8a9ae42339f57d15a5784671baf8efd",
+  "cache_path": "/tmp/r7uv_v2_training_cache",
+  "cache_removed_after_checkpoint_verification": false,
+  "device": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "compute_capability": [
+      8,
+      6
+    ],
+    "cuda_free_memory_bytes_before_probe": 2487615488,
+    "cuda_total_memory_bytes": 3942383616,
+    "device": "cuda:0",
+    "device_total_memory_bytes": 3942383616,
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "nvidia_smi": "NVIDIA GeForce RTX 3050 Laptop GPU, 580.178.04, 4096, 1400, 14",
+    "torch_cuda_build": "12.8",
+    "torch_version": "2.8.0+cu128"
+  },
+  "experiment_id": "D2-A-R7-UV",
+  "failure": {
+    "experiment_id": "D2-A-R7-UV",
+    "identity_manifest_sha256": "3080c324ac5153e0c2bc452a23a59172eac72bb912564b4cb0ea816e788a2725",
+    "message": "target range index is outside the dense map",
+    "stage": "V2_TRAIN",
+    "status": "failed",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/shy/.codex/worktrees/35b3/RadarDistill/scripts/run_d2a_r7uv_v2.py\", line 809, in main\n    _train(config, identity)\n    ~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/home/shy/.codex/worktrees/35b3/RadarDistill/scripts/run_d2a_r7uv_v2.py\", line 704, in _train\n    checkpoint_manifest, digest = _train_model(method, config, identity, device_report, init_digest)\n                                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/shy/.codex/worktrees/35b3/RadarDistill/scripts/run_d2a_r7uv_v2.py\", line 537, in _train_model\n    terms = truth_only_dense_loss(z0, z1, zd, zr, valid_cut_mask=valid_mask)\n  File \"/home/shy/.codex/worktrees/35b3/RadarDistill/src/radardistill/training/d2a_r7uv.py\", line 123, in truth_only_dense_loss\n    raise ValueError(\"target range index is outside the dense map\")\nValueError: target range index is outside the dense map\n",
+    "type": "ValueError"
+  },
+  "git_commit": "5facfbc720b8aaf6705152e6a1ce0d74597932d6",
+  "identity_manifest_sha256": "3080c324ac5153e0c2bc452a23a59172eac72bb912564b4cb0ea816e788a2725",
+  "matched_initial_state_sha256": null,
+  "models": {},
+  "protocol_version": "1.0",
+  "stage": "V2_TRAINING",
+  "status": "failed"
+}

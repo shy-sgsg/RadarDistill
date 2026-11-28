@@ -336,7 +336,7 @@ def _prepare_cache(config: dict[str, Any], identity: dict[str, Any]) -> None:
                 stores[(split_name, method, "h0")][offset : offset + count] = features_h0[method]
                 stores[(split_name, method, "h1")][offset : offset + count] = features_h1[method]
             target_started = time.perf_counter()
-            target_doppler, target_range = target_cut_indices(
+            target_range, target_doppler = target_cut_indices(
                 generated.truth_target_range_cell,
                 generated.truth_target_doppler_hz,
                 ranges,
@@ -661,6 +661,37 @@ def _train_model(
     return checkpoint_manifest, current_init_digest
 
 
+def _validate_cached_target_indices(
+    config: dict[str, Any], identity: dict[str, Any]
+) -> dict[str, dict[str, int]]:
+    """Reject mislabeled target-index arrays before the first optimizer update."""
+    range_count = int(config["physics"]["range_cells"])
+    doppler_count = int(config["physics"]["pulses"])
+    summary: dict[str, dict[str, int]] = {}
+    for split in ("train", "validation"):
+        expected_count = int(identity["splits"]["V2"][split]["count"])
+        doppler = np.load(CACHE_DIR / f"{split}_target_doppler_index.npy", mmap_mode="r")
+        target_range = np.load(CACHE_DIR / f"{split}_target_range_index.npy", mmap_mode="r")
+        if doppler.shape != (expected_count,) or target_range.shape != (expected_count,):
+            raise RuntimeError(f"V2 {split} target-index lengths do not match the frozen identity manifest")
+        if not np.issubdtype(doppler.dtype, np.integer) or not np.issubdtype(target_range.dtype, np.integer):
+            raise RuntimeError(f"V2 {split} target indices must use integer arrays")
+        doppler_min, doppler_max = int(doppler.min()), int(doppler.max())
+        range_min, range_max = int(target_range.min()), int(target_range.max())
+        if doppler_min < 0 or doppler_max >= doppler_count:
+            raise ValueError(f"V2 {split} target Doppler index is outside the dense map")
+        if range_min < 0 or range_max >= range_count:
+            raise ValueError(f"V2 {split} target range index is outside the dense map")
+        summary[split] = {
+            "scene_count": expected_count,
+            "target_doppler_min": doppler_min,
+            "target_doppler_max": doppler_max,
+            "target_range_min": range_min,
+            "target_range_max": range_max,
+        }
+    return summary
+
+
 def _train(config: dict[str, Any], identity: dict[str, Any]) -> None:
     if not CACHE_DIR.is_dir() or not (CACHE_DIR / "cache_manifest.json").is_file():
         raise FileNotFoundError("V2 feature cache is missing; run --stage prepare first")
@@ -677,11 +708,36 @@ def _train(config: dict[str, Any], identity: dict[str, Any]) -> None:
         raise RuntimeError("V2 cache ownership or identity fingerprint does not match this task")
     if cache_manifest.get("state") != "complete" or cache_manifest.get("iq_persisted") is not False:
         raise RuntimeError("V2 feature cache is incomplete or violates the no-IQ rule")
+    target_index_audit = _validate_cached_target_indices(config, identity)
     device_report = _device_preflight()
     _set_determinism(int(config["training"]["training_seed"]))
     V2_DIR.mkdir(parents=True, exist_ok=True)
-    if V2_DIR.exists() and any(V2_DIR.iterdir()):
+    failed_attempt = V2_DIR / "failed_attempt_01"
+    existing = {path.name for path in V2_DIR.iterdir()}
+    if existing - {"failed_attempt_01"}:
         raise FileExistsError("V2 training output exists; preserving it rather than overwriting checkpoints")
+    prior_failure = None
+    if failed_attempt.exists():
+        if not failed_attempt.is_dir():
+            raise FileExistsError("V2 failed-attempt evidence path is not a directory")
+        prior_run_path = failed_attempt / "training_run.json"
+        prior_failure_path = failed_attempt / "training_failure.json"
+        if not prior_run_path.is_file() or not prior_failure_path.is_file():
+            raise FileExistsError("V2 retry evidence is incomplete; preserving existing output")
+        prior_run = _read_json(prior_run_path)
+        prior_failure = _read_json(prior_failure_path)
+        if (
+            prior_run.get("stage") != "V2_TRAINING"
+            or prior_run.get("status") != "failed"
+            or prior_run.get("identity_manifest_sha256") != expected_identity_sha
+            or prior_failure.get("status") != "failed"
+            or prior_failure.get("identity_manifest_sha256") != expected_identity_sha
+            or prior_failure.get("type") != "ValueError"
+            or prior_failure.get("message") != "target range index is outside the dense map"
+            or prior_run.get("models") != {}
+            or prior_run.get("matched_initial_state_sha256") is not None
+        ):
+            raise FileExistsError("V2 retry evidence does not match this failed technical attempt")
 
     manifest: dict[str, Any] = {
         "experiment_id": "D2-A-R7-UV",
@@ -694,6 +750,14 @@ def _train(config: dict[str, Any], identity: dict[str, Any]) -> None:
         "cache_path": str(CACHE_DIR),
         "cache_bytes": int(cache_manifest["cache_bytes"]),
         "cache_removed_after_checkpoint_verification": False,
+        "attempt": 2 if prior_failure is not None else 1,
+        "recovered_from_technical_failure": (
+            "failed_attempt_01/training_failure.json" if prior_failure is not None else None
+        ),
+        "recovered_failure_message": prior_failure.get("message") if prior_failure is not None else None,
+        "optimizer_updates_completed_before_retry": 0 if prior_failure is not None else None,
+        "target_index_validation": target_index_audit,
+        "cache_label_order_correction": cache_manifest.get("label_order_correction"),
         "device": device_report,
         "models": {},
         "matched_initial_state_sha256": None,

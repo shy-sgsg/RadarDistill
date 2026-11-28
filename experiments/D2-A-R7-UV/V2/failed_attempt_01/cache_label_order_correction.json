@@ -1,0 +1,83 @@
+{
+  "backup_directory": "/tmp/r7uv_v2_training_cache/label_order_before_correction",
+  "backup_files": {
+    "train_target_doppler_index.npy": "13703b11fc5e4be7ee712bc670782c6022516c3ce85a5f9e081a519c7c1a0852",
+    "train_target_range_index.npy": "bd7251a071d14251e087b9d91303f90ece136cad8f4147b3125b03322bde94f5",
+    "validation_target_doppler_index.npy": "6ff81317b6e3864bbe5f0dc86067825a590127c76b43df3b875da5ec9ae17649",
+    "validation_target_range_index.npy": "3ad278a94766e3a5f0105aee0c96b3fc5481f2507c89f35215da7425a8df9eda"
+  },
+  "cache_bytes_unchanged": 3740898336,
+  "cache_files_inventory_unchanged": true,
+  "cache_path": "/tmp/r7uv_v2_training_cache",
+  "corrected_label_arrays": {
+    "train": {
+      "after": {
+        "target_doppler_file_sha256": "bd7251a071d14251e087b9d91303f90ece136cad8f4147b3125b03322bde94f5",
+        "target_doppler_values_min_max": [
+          10,
+          73
+        ],
+        "target_range_file_sha256": "13703b11fc5e4be7ee712bc670782c6022516c3ce85a5f9e081a519c7c1a0852",
+        "target_range_values_min_max": [
+          4,
+          28
+        ]
+      },
+      "before": {
+        "target_doppler_file_sha256": "13703b11fc5e4be7ee712bc670782c6022516c3ce85a5f9e081a519c7c1a0852",
+        "target_doppler_values_min_max": [
+          4,
+          28
+        ],
+        "target_range_file_sha256": "bd7251a071d14251e087b9d91303f90ece136cad8f4147b3125b03322bde94f5",
+        "target_range_values_min_max": [
+          10,
+          73
+        ]
+      },
+      "scene_count": 51200
+    },
+    "validation": {
+      "after": {
+        "target_doppler_file_sha256": "3ad278a94766e3a5f0105aee0c96b3fc5481f2507c89f35215da7425a8df9eda",
+        "target_doppler_values_min_max": [
+          10,
+          73
+        ],
+        "target_range_file_sha256": "6ff81317b6e3864bbe5f0dc86067825a590127c76b43df3b875da5ec9ae17649",
+        "target_range_values_min_max": [
+          4,
+          28
+        ]
+      },
+      "before": {
+        "target_doppler_file_sha256": "6ff81317b6e3864bbe5f0dc86067825a590127c76b43df3b875da5ec9ae17649",
+        "target_doppler_values_min_max": [
+          4,
+          28
+        ],
+        "target_range_file_sha256": "3ad278a94766e3a5f0105aee0c96b3fc5481f2507c89f35215da7425a8df9eda",
+        "target_range_values_min_max": [
+          10,
+          73
+        ]
+      },
+      "scene_count": 5000
+    }
+  },
+  "evidence": {
+    "failed_attempt": "failed_attempt_01/training_failure.json",
+    "generator_invoked_for_correction": false,
+    "model_checkpoints_created": 0,
+    "optimizer_updates_completed": 0,
+    "target_cut_indices_return_order": "(target_range_index, target_doppler_index)",
+    "validated_callers": [
+      "scripts/run_d2a_r7uv_u3.py",
+      "scripts/run_d2a_r7uv_u4.py"
+    ]
+  },
+  "experiment_id": "D2-A-R7-UV",
+  "original_cache_manifest_sha256": "896de71c55bc9cbc87097917d86f2b6fb8a9ae42339f57d15a5784671baf8efd",
+  "reason": "run_d2a_r7uv_v2.py assigned target_cut_indices range,doppler tuple to doppler,range variables in reverse order",
+  "stage": "V2_TRAINING_TECHNICAL_CORRECTION"
+}
