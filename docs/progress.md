@@ -808,3 +808,11 @@ P0-E005 已执行，继续价值门仍未通过，**P1 不启动**。显式相�
 - **触发与定位：** U5 已通过 RTX 3050 Laptop 设备检查及注册 Train 批次 R7-T B0/B1 parity；首个 H0-CAL batch 在 U-RawDense 的 cuBLAS 矩阵乘法处因 PyTorch deterministic mode 缺少进程启动前的`CUBLAS_WORKSPACE_CONFIG`而停止。
 - **数据边界：** 异常发生在`score_all_methods`返回前，尚未将任何CAL batch分数写入memmap；阈值和VER/H1结果均未生成。重启CAL会删除并重建临时scratch，不复用中断状态。
 - **处理：** 下一次启动设置`CUBLAS_WORKSPACE_CONFIG=:4096:8`，满足CUDA确定性运行要求；冻结的protocol、阈值定义、模型、数据划分和指标不变。
+
+
+## 2026-11-28：完成 D2-A-R7-U/V U5 独立评价
+
+- **运行与数据：** 修复启动环境后，AISAR RTX 3050 Laptop `cuda:0`、FP32、确定性算法完成H0-CAL 98,304 CPI、H0-VER 98,304 CPI、H1-DEV 6,144 CPI。R7-T B0/B1批量实现与单CPI实现parity通过，score map差异为0、local-peak mask mismatch为0。
+- **预注册主端点：** 在全局pooled CPI-Pfa 0.01工作点，U-FFTDense−B1在−10 dB正确关联Pd差`+0.11377`（paired 95% CI `[+0.09862,+0.12891]`）；U-RawDense−B0为`−0.15283`（`[−0.16993,−0.13671]`）。U-FFTDense相对B1的全H1 Range/Doppler RMSE比为`0.791/0.835`，95%区间上界`0.864/0.901`；0和10 dB的Joint差为`+0.01172/+0.00928`，均满足冻结的非劣门。
+- **虚警限定：** U-FFTDense pooled H0 CPI-Pfa=`0.009552`，保守exact 95% CI `[0.008657,0.010579]`覆盖0.01；但固定全局阈值下−10 dB分层Pfa=`0.02609`（exact CI `[0.02439,0.02788]`），B1对应`0.008667`。报告区分pooled资格与低SNR条件虚警，不声称分层同Pfa；cell/CPI和候选统计已完整归档。
+- **影响与下一步：** U-FFTDense满足冻结pooled H0资格及U6主收益、参数和Joint门；分层虚警偏移在U6/V-A中作为解释边界和复杂场景迁移问题继续测量。完整指标见[`U5/h0_verification.json`](../experiments/D2-A-R7-UV/U5/h0_verification.json)、[`U5/h1_development_metrics.json`](../experiments/D2-A-R7-UV/U5/h1_development_metrics.json)。

@@ -1,0 +1,11 @@
+{
+  "b0_max_abs_score_difference": 0.0,
+  "b1_max_abs_score_difference": 0.0,
+  "batch_seed": 202611280000000,
+  "comparison": "all 32 B0/B1 score maps and deterministic local-peak masks against unchanged R7-T single-CPI functions; score rtol=1e-12, atol=1e-12",
+  "data_source": "first registered U1 Train batch; not a U5 evaluation split",
+  "iq_persisted": false,
+  "local_peak_mask_mismatch_count": 0,
+  "scene_count": 32,
+  "status": "PASS"
+}

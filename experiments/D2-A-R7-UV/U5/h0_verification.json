@@ -1,0 +1,2347 @@
+{
+  "methods": {
+    "B0": {
+      "cell_pfa_1e-2": {
+        "per_snr": {
+          "-10.0": {
+            "candidate": {
+              "false_candidate_count": 2437313,
+              "mean_false_candidates_per_cpi": 74.38088989257812,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.461669921875,
+              "pfa_cpi_false_scene_count": 15128,
+              "sparse_output_rate_per_nominal_cell": 0.017880021608792818
+            },
+            "false_cpi_count": 15128,
+            "false_cut_count": 4193222,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.03880749509857877,
+            "fixed_cut_cp_upper_max": 0.03581430368278977,
+            "fixed_cut_pfa_min_median_max": [
+              0.02783203125,
+              0.03076171875,
+              0.03411865234375
+            ],
+            "mean_false_cut_exceedances_per_cpi": 127.96697998046875,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.030761293264535756,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              0.030091270666856032,
+              0.031456947326660156
+            ],
+            "pfa_cpi": 0.461669921875,
+            "pfa_cpi_exact_interval95": [
+              0.45626050544754515,
+              0.4670861345489527
+            ],
+            "pfa_cpi_one_sided_cp_upper": 0.4662175018761709,
+            "random_cut_exact_interval95": [
+              0.03048893678763291,
+              0.034352836641566964
+            ],
+            "random_cut_n_false": 1061,
+            "random_cut_one_sided_cp_upper": 0.03403377905721993,
+            "random_cut_pfa": 0.032379150390625,
+            "threshold": 19426.534152142736,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          },
+          "0.0": {
+            "candidate": {
+              "false_candidate_count": 0,
+              "mean_false_candidates_per_cpi": 0.0,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.0,
+              "pfa_cpi_false_scene_count": 0,
+              "sparse_output_rate_per_nominal_cell": 0.0
+            },
+            "false_cpi_count": 0,
+            "false_cut_count": 0,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.00037918879883873315,
+            "fixed_cut_cp_upper_max": 9.141831479094034e-05,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_false_cut_exceedances_per_cpi": 0.0,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.0,
+            "pfa_cell_scene_cluster_bootstrap_ci": null,
+            "pfa_cpi": 0.0,
+            "pfa_cpi_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "pfa_cpi_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "random_cut_n_false": 0,
+            "random_cut_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_pfa": 0.0,
+            "threshold": 19426.534152142736,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          },
+          "10.0": {
+            "candidate": {
+              "false_candidate_count": 0,
+              "mean_false_candidates_per_cpi": 0.0,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.0,
+              "pfa_cpi_false_scene_count": 0,
+              "sparse_output_rate_per_nominal_cell": 0.0
+            },
+            "false_cpi_count": 0,
+            "false_cut_count": 0,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.00037918879883873315,
+            "fixed_cut_cp_upper_max": 9.141831479094034e-05,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_false_cut_exceedances_per_cpi": 0.0,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.0,
+            "pfa_cell_scene_cluster_bootstrap_ci": null,
+            "pfa_cpi": 0.0,
+            "pfa_cpi_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "pfa_cpi_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "random_cut_n_false": 0,
+            "random_cut_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_pfa": 0.0,
+            "threshold": 19426.534152142736,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          }
+        },
+        "pooled": {
+          "candidate_scene_cluster_ci_mean_count": [
+            24.31931889851888,
+            25.28139419555664
+          ],
+          "confidence": 0.95,
+          "false_candidate_count": 2437313,
+          "false_cpi_count": 15128,
+          "false_cut_count": 4193222,
+          "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.03880749509857877,
+          "fixed_cut_family_size": 12480,
+          "fixed_cut_mixture_pfa_min_median_max": [
+            0.00927734375,
+            0.01025390625,
+            0.011372884114583334
+          ],
+          "mean_false_candidates_per_cpi": 24.793629964192707,
+          "mean_false_cut_exceedances_per_cpi": 42.655659993489586,
+          "n_h0_scenes": 98304,
+          "pfa_cell_pooled": 0.01025376442151192,
+          "pfa_cell_scene_cluster_bootstrap_ci": [
+            0.010030375321706135,
+            0.010484705215845352
+          ],
+          "pfa_cpi": 0.15388997395833334,
+          "pfa_cpi_exact_equal_weight_mixture_interval95": [
+            0.1516889460765741,
+            0.15619164609356181
+          ],
+          "pfa_cpi_exact_equal_weight_mixture_interval_method": "mean of three per-SNR two-sided Clopper-Pearson intervals with Bonferroni component confidence",
+          "pfa_cpi_scene_cluster_bootstrap_ci": [
+            0.15209935506184896,
+            0.15572102864583331
+          ],
+          "random_cut_mixture_exact_interval": "NOT_APPLICABLE_MIXED_STRATA",
+          "random_cut_mixture_n_false": 1061,
+          "random_cut_mixture_pfa": 0.010793050130208334,
+          "random_cut_mixture_scene_cluster_ci": [
+            0.01015192667643229,
+            0.011444091796875
+          ],
+          "threshold_comparison": "greater_than",
+          "thresholds_by_snr": {
+            "-10.0": 19426.534152142736,
+            "0.0": 19426.534152142736,
+            "10.0": 19426.534152142736
+          },
+          "valid_cut_count": 408944640,
+          "valid_cuts_per_scene": 4160
+        },
+        "threshold_tie_count_by_snr": {
+          "-10.0": 0,
+          "0.0": 0,
+          "10.0": 0
+        },
+        "threshold_tie_count_in_verification_statistic": 0,
+        "thresholds": {
+          "-10.0": 19426.534152142736,
+          "0.0": 19426.534152142736,
+          "10.0": 19426.534152142736
+        }
+      },
+      "cell_pfa_1e-3": {
+        "per_snr": {
+          "-10.0": {
+            "candidate": {
+              "false_candidate_count": 381539,
+              "mean_false_candidates_per_cpi": 11.643646240234375,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.27392578125,
+              "pfa_cpi_false_scene_count": 8976,
+              "sparse_output_rate_per_nominal_cell": 0.002798953423133263
+            },
+            "false_cpi_count": 8976,
+            "false_cut_count": 422177,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.005966756426436496,
+            "fixed_cut_cp_upper_max": 0.004783759650224793,
+            "fixed_cut_pfa_min_median_max": [
+              0.002105712890625,
+              0.003082275390625,
+              0.004150390625
+            ],
+            "mean_false_cut_exceedances_per_cpi": 12.883819580078125,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.0030970720144418568,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              0.003004903059739333,
+              0.003190401700826792
+            ],
+            "pfa_cpi": 0.27392578125,
+            "pfa_cpi_exact_interval95": [
+              0.2691020303561346,
+              0.2787896346107274
+            ],
+            "pfa_cpi_one_sided_cp_upper": 0.2780081261690017,
+            "random_cut_exact_interval95": [
+              0.0023736811099027404,
+              0.003576490207721138
+            ],
+            "random_cut_n_false": 96,
+            "random_cut_one_sided_cp_upper": 0.0034703795334974,
+            "random_cut_pfa": 0.0029296875,
+            "threshold": 32850.20362455503,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          },
+          "0.0": {
+            "candidate": {
+              "false_candidate_count": 0,
+              "mean_false_candidates_per_cpi": 0.0,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.0,
+              "pfa_cpi_false_scene_count": 0,
+              "sparse_output_rate_per_nominal_cell": 0.0
+            },
+            "false_cpi_count": 0,
+            "false_cut_count": 0,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.00037918879883873315,
+            "fixed_cut_cp_upper_max": 9.141831479094034e-05,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_false_cut_exceedances_per_cpi": 0.0,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.0,
+            "pfa_cell_scene_cluster_bootstrap_ci": null,
+            "pfa_cpi": 0.0,
+            "pfa_cpi_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "pfa_cpi_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "random_cut_n_false": 0,
+            "random_cut_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_pfa": 0.0,
+            "threshold": 32850.20362455503,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          },
+          "10.0": {
+            "candidate": {
+              "false_candidate_count": 0,
+              "mean_false_candidates_per_cpi": 0.0,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.0,
+              "pfa_cpi_false_scene_count": 0,
+              "sparse_output_rate_per_nominal_cell": 0.0
+            },
+            "false_cpi_count": 0,
+            "false_cut_count": 0,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.00037918879883873315,
+            "fixed_cut_cp_upper_max": 9.141831479094034e-05,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_false_cut_exceedances_per_cpi": 0.0,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.0,
+            "pfa_cell_scene_cluster_bootstrap_ci": null,
+            "pfa_cpi": 0.0,
+            "pfa_cpi_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "pfa_cpi_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "random_cut_n_false": 0,
+            "random_cut_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_pfa": 0.0,
+            "threshold": 32850.20362455503,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          }
+        },
+        "pooled": {
+          "candidate_scene_cluster_ci_mean_count": [
+            3.7691538492838537,
+            3.9915387471516923
+          ],
+          "confidence": 0.95,
+          "false_candidate_count": 381539,
+          "false_cpi_count": 8976,
+          "false_cut_count": 422177,
+          "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.005966756426436496,
+          "fixed_cut_family_size": 12480,
+          "fixed_cut_mixture_pfa_min_median_max": [
+            0.000701904296875,
+            0.0010274251302083333,
+            0.0013834635416666667
+          ],
+          "mean_false_candidates_per_cpi": 3.8812154134114585,
+          "mean_false_cut_exceedances_per_cpi": 4.294606526692708,
+          "n_h0_scenes": 98304,
+          "pfa_cell_pooled": 0.0010323573381472856,
+          "pfa_cell_scene_cluster_bootstrap_ci": [
+            0.0010029498124733947,
+            0.0010632694684542142
+          ],
+          "pfa_cpi": 0.09130859375,
+          "pfa_cpi_exact_equal_weight_mixture_interval95": [
+            0.0893471930077555,
+            0.09338656272012909
+          ],
+          "pfa_cpi_exact_equal_weight_mixture_interval_method": "mean of three per-SNR two-sided Clopper-Pearson intervals with Bonferroni component confidence",
+          "pfa_cpi_scene_cluster_bootstrap_ci": [
+            0.08969090779622396,
+            0.0929163614908854
+          ],
+          "random_cut_mixture_exact_interval": "NOT_APPLICABLE_MIXED_STRATA",
+          "random_cut_mixture_n_false": 96,
+          "random_cut_mixture_pfa": 0.0009765625,
+          "random_cut_mixture_scene_cluster_ci": [
+            0.00079345703125,
+            0.0011800130208333333
+          ],
+          "threshold_comparison": "greater_than",
+          "thresholds_by_snr": {
+            "-10.0": 32850.20362455503,
+            "0.0": 32850.20362455503,
+            "10.0": 32850.20362455503
+          },
+          "valid_cut_count": 408944640,
+          "valid_cuts_per_scene": 4160
+        },
+        "threshold_tie_count_by_snr": {
+          "-10.0": 0,
+          "0.0": 0,
+          "10.0": 0
+        },
+        "threshold_tie_count_in_verification_statistic": 0,
+        "thresholds": {
+          "-10.0": 32850.20362455503,
+          "0.0": 32850.20362455503,
+          "10.0": 32850.20362455503
+        }
+      },
+      "cpi_pfa_0.01": {
+        "per_snr": {
+          "-10.0": {
+            "candidate": {
+              "false_candidate_count": 1222,
+              "mean_false_candidates_per_cpi": 0.03729248046875,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.02801513671875,
+              "pfa_cpi_false_scene_count": 918,
+              "sparse_output_rate_per_nominal_cell": 8.96453857421875e-06
+            },
+            "false_cpi_count": 918,
+            "false_cut_count": 1224,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.0006639490557287475,
+            "fixed_cut_cp_upper_max": 0.0002793212660191742,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.0,
+              0.0001220703125
+            ],
+            "mean_false_cut_exceedances_per_cpi": 0.037353515625,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 8.979210486778846e-06,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              8.311638465294472e-06,
+              9.639446551983173e-06
+            ],
+            "pfa_cpi": 0.02801513671875,
+            "pfa_cpi_exact_interval95": [
+              0.026255123167005335,
+              0.029859465318138025
+            ],
+            "pfa_cpi_one_sided_cp_upper": 0.029561161310927238,
+            "random_cut_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "random_cut_n_false": 0,
+            "random_cut_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_pfa": 0.0,
+            "threshold": 65163.91540477951,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          },
+          "0.0": {
+            "candidate": {
+              "false_candidate_count": 0,
+              "mean_false_candidates_per_cpi": 0.0,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.0,
+              "pfa_cpi_false_scene_count": 0,
+              "sparse_output_rate_per_nominal_cell": 0.0
+            },
+            "false_cpi_count": 0,
+            "false_cut_count": 0,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.00037918879883873315,
+            "fixed_cut_cp_upper_max": 9.141831479094034e-05,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_false_cut_exceedances_per_cpi": 0.0,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.0,
+            "pfa_cell_scene_cluster_bootstrap_ci": null,
+            "pfa_cpi": 0.0,
+            "pfa_cpi_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "pfa_cpi_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "random_cut_n_false": 0,
+            "random_cut_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_pfa": 0.0,
+            "threshold": 65163.91540477951,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          },
+          "10.0": {
+            "candidate": {
+              "false_candidate_count": 0,
+              "mean_false_candidates_per_cpi": 0.0,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.0,
+              "pfa_cpi_false_scene_count": 0,
+              "sparse_output_rate_per_nominal_cell": 0.0
+            },
+            "false_cpi_count": 0,
+            "false_cut_count": 0,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.00037918879883873315,
+            "fixed_cut_cp_upper_max": 9.141831479094034e-05,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_false_cut_exceedances_per_cpi": 0.0,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.0,
+            "pfa_cell_scene_cluster_bootstrap_ci": null,
+            "pfa_cpi": 0.0,
+            "pfa_cpi_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "pfa_cpi_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "random_cut_n_false": 0,
+            "random_cut_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_pfa": 0.0,
+            "threshold": 65163.91540477951,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          }
+        },
+        "pooled": {
+          "candidate_scene_cluster_ci_mean_count": [
+            0.01152496337890625,
+            0.013346354166666666
+          ],
+          "confidence": 0.95,
+          "false_candidate_count": 1222,
+          "false_cpi_count": 918,
+          "false_cut_count": 1224,
+          "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.0006639490557287475,
+          "fixed_cut_family_size": 12480,
+          "fixed_cut_mixture_pfa_min_median_max": [
+            0.0,
+            0.0,
+            4.0690104166666664e-05
+          ],
+          "mean_false_candidates_per_cpi": 0.012430826822916666,
+          "mean_false_cut_exceedances_per_cpi": 0.012451171875,
+          "n_h0_scenes": 98304,
+          "pfa_cell_pooled": 2.9930701622596153e-06,
+          "pfa_cell_scene_cluster_bootstrap_ci": [
+            2.8023352989783656e-06,
+            3.2082582131410253e-06
+          ],
+          "pfa_cpi": 0.00933837890625,
+          "pfa_cpi_exact_equal_weight_mixture_interval95": [
+            0.008625863783673743,
+            0.01018855767164826
+          ],
+          "pfa_cpi_exact_equal_weight_mixture_interval_method": "mean of three per-SNR two-sided Clopper-Pearson intervals with Bonferroni component confidence",
+          "pfa_cpi_scene_cluster_bootstrap_ci": [
+            0.008758544921875,
+            0.00994873046875
+          ],
+          "random_cut_mixture_exact_interval": "NOT_APPLICABLE_MIXED_STRATA",
+          "random_cut_mixture_n_false": 0,
+          "random_cut_mixture_pfa": 0.0,
+          "random_cut_mixture_scene_cluster_ci": null,
+          "threshold_comparison": "greater_than",
+          "thresholds_by_snr": {
+            "-10.0": 65163.91540477951,
+            "0.0": 65163.91540477951,
+            "10.0": 65163.91540477951
+          },
+          "valid_cut_count": 408944640,
+          "valid_cuts_per_scene": 4160
+        },
+        "threshold_tie_count_by_snr": {
+          "-10.0": 0,
+          "0.0": 0,
+          "10.0": 0
+        },
+        "threshold_tie_count_in_verification_statistic": 0,
+        "thresholds": {
+          "-10.0": 65163.91540477951,
+          "0.0": 65163.91540477951,
+          "10.0": 65163.91540477951
+        }
+      }
+    },
+    "B1": {
+      "cell_pfa_1e-2": {
+        "per_snr": {
+          "-10.0": {
+            "candidate": {
+              "false_candidate_count": 979126,
+              "mean_false_candidates_per_cpi": 29.88055419921875,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 1.0,
+              "pfa_cpi_false_scene_count": 32768,
+              "sparse_output_rate_per_nominal_cell": 0.0071828255286583535
+            },
+            "false_cpi_count": 32768,
+            "false_cut_count": 1021018,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.014757200983423044,
+            "fixed_cut_cp_upper_max": 0.0129352498025194,
+            "fixed_cut_pfa_min_median_max": [
+              0.007781982421875,
+              0.009979248046875,
+              0.01190185546875
+            ],
+            "mean_false_cut_exceedances_per_cpi": 31.15899658203125,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.00998685787885617,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              0.009968869135929986,
+              0.010005589998685395
+            ],
+            "pfa_cpi": 1.0,
+            "pfa_cpi_exact_interval95": [
+              0.999887430669468,
+              1.0
+            ],
+            "pfa_cpi_one_sided_cp_upper": 1.0,
+            "random_cut_exact_interval95": [
+              0.009654309984524856,
+              0.01191804653619177
+            ],
+            "random_cut_n_false": 352,
+            "random_cut_one_sided_cp_upper": 0.011727023426067216,
+            "random_cut_pfa": 0.0107421875,
+            "threshold": 2.8230496245237724,
+            "valid_cut_count": 102236160,
+            "valid_cuts_per_scene": 3120
+          },
+          "0.0": {
+            "candidate": {
+              "false_candidate_count": 979711,
+              "mean_false_candidates_per_cpi": 29.898406982421875,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 1.0,
+              "pfa_cpi_false_scene_count": 32768,
+              "sparse_output_rate_per_nominal_cell": 0.007187117063082182
+            },
+            "false_cpi_count": 32768,
+            "false_cut_count": 1021847,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.014858696044975578,
+            "fixed_cut_cp_upper_max": 0.0130305295736607,
+            "fixed_cut_pfa_min_median_max": [
+              0.00830078125,
+              0.009979248046875,
+              0.011993408203125
+            ],
+            "mean_false_cut_exceedances_per_cpi": 31.184295654296875,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.009994966555864383,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              0.009977603325477013,
+              0.010012611976036657
+            ],
+            "pfa_cpi": 1.0,
+            "pfa_cpi_exact_interval95": [
+              0.999887430669468,
+              1.0
+            ],
+            "pfa_cpi_one_sided_cp_upper": 1.0,
+            "random_cut_exact_interval95": [
+              0.008815876073478501,
+              0.010986687201326817
+            ],
+            "random_cut_n_false": 323,
+            "random_cut_one_sided_cp_upper": 0.010803104026627788,
+            "random_cut_pfa": 0.009857177734375,
+            "threshold": 2.8230496245237724,
+            "valid_cut_count": 102236160,
+            "valid_cuts_per_scene": 3120
+          },
+          "10.0": {
+            "candidate": {
+              "false_candidate_count": 979256,
+              "mean_false_candidates_per_cpi": 29.884521484375,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 1.0,
+              "pfa_cpi_false_scene_count": 32768,
+              "sparse_output_rate_per_nominal_cell": 0.00718377920297476
+            },
+            "false_cpi_count": 32768,
+            "false_cut_count": 1020944,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.014723360492925119,
+            "fixed_cut_cp_upper_max": 0.012903486578961202,
+            "fixed_cut_pfa_min_median_max": [
+              0.008209228515625,
+              0.009979248046875,
+              0.011871337890625
+            ],
+            "mean_false_cut_exceedances_per_cpi": 31.15673828125,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.009986134064503206,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              0.009968165862254607,
+              0.010004544135851737
+            ],
+            "pfa_cpi": 1.0,
+            "pfa_cpi_exact_interval95": [
+              0.999887430669468,
+              1.0
+            ],
+            "pfa_cpi_one_sided_cp_upper": 1.0,
+            "random_cut_exact_interval95": [
+              0.009075857174063642,
+              0.01127595131848009
+            ],
+            "random_cut_n_false": 332,
+            "random_cut_one_sided_cp_upper": 0.011090023626645996,
+            "random_cut_pfa": 0.0101318359375,
+            "threshold": 2.8230496245237724,
+            "valid_cut_count": 102236160,
+            "valid_cuts_per_scene": 3120
+          }
+        },
+        "pooled": {
+          "candidate_scene_cluster_ci_mean_count": [
+            29.858078765869138,
+            29.917453511555987
+          ],
+          "confidence": 0.95,
+          "false_candidate_count": 2938093,
+          "false_cpi_count": 98304,
+          "false_cut_count": 3063809,
+          "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.014858696044975578,
+          "fixed_cut_family_size": 9360,
+          "fixed_cut_mixture_pfa_min_median_max": [
+            0.009033203125,
+            0.009979248046875,
+            0.011128743489583334
+          ],
+          "mean_false_candidates_per_cpi": 29.887827555338543,
+          "mean_false_cut_exceedances_per_cpi": 31.166676839192707,
+          "n_h0_scenes": 98304,
+          "pfa_cell_pooled": 0.009989319499741252,
+          "pfa_cell_scene_cluster_bootstrap_ci": [
+            0.00997891523899176,
+            0.010000187718970143
+          ],
+          "pfa_cpi": 1.0,
+          "pfa_cpi_exact_equal_weight_mixture_interval95": [
+            0.9998539080191898,
+            1.0
+          ],
+          "pfa_cpi_exact_equal_weight_mixture_interval_method": "mean of three per-SNR two-sided Clopper-Pearson intervals with Bonferroni component confidence",
+          "pfa_cpi_scene_cluster_bootstrap_ci": [
+            1.0,
+            1.0
+          ],
+          "random_cut_mixture_exact_interval": "NOT_APPLICABLE_MIXED_STRATA",
+          "random_cut_mixture_n_false": 1007,
+          "random_cut_mixture_pfa": 0.010243733723958334,
+          "random_cut_mixture_scene_cluster_ci": [
+            0.009613037109375,
+            0.010894775390625
+          ],
+          "threshold_comparison": "greater_than",
+          "thresholds_by_snr": {
+            "-10.0": 2.8230496245237724,
+            "0.0": 2.8230496245237724,
+            "10.0": 2.8230496245237724
+          },
+          "valid_cut_count": 306708480,
+          "valid_cuts_per_scene": 3120
+        },
+        "threshold_tie_count_by_snr": {
+          "-10.0": 0,
+          "0.0": 0,
+          "10.0": 0
+        },
+        "threshold_tie_count_in_verification_statistic": 0,
+        "thresholds": {
+          "-10.0": 2.8230496245237724,
+          "0.0": 2.8230496245237724,
+          "10.0": 2.8230496245237724
+        }
+      },
+      "cell_pfa_1e-3": {
+        "per_snr": {
+          "-10.0": {
+            "candidate": {
+              "false_candidate_count": 101596,
+              "mean_false_candidates_per_cpi": 3.1004638671875,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.956451416015625,
+              "pfa_cpi_false_scene_count": 31341,
+              "sparse_output_rate_per_nominal_cell": 0.0007453038142277644
+            },
+            "false_cpi_count": 31341,
+            "false_cut_count": 102067,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.0030621654074217894,
+            "fixed_cut_cp_upper_max": 0.002235952818434933,
+            "fixed_cut_pfa_min_median_max": [
+              0.00042724609375,
+              0.001007080078125,
+              0.001800537109375
+            ],
+            "mean_false_cut_exceedances_per_cpi": 3.114837646484375,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.0009983453995142228,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              0.0009921726813683144,
+              0.0010044501377986029
+            ],
+            "pfa_cpi": 0.956451416015625,
+            "pfa_cpi_exact_interval95": [
+              0.9541855957697057,
+              0.9586358695199874
+            ],
+            "pfa_cpi_one_sided_cp_upper": 0.9582911666659105,
+            "random_cut_exact_interval95": [
+              0.000744090660086651,
+              0.0014851796884386055
+            ],
+            "random_cut_n_false": 35,
+            "random_cut_one_sided_cp_upper": 0.0014158953601388269,
+            "random_cut_pfa": 0.001068115234375,
+            "threshold": 3.781924691901368,
+            "valid_cut_count": 102236160,
+            "valid_cuts_per_scene": 3120
+          },
+          "0.0": {
+            "candidate": {
+              "false_candidate_count": 102559,
+              "mean_false_candidates_per_cpi": 3.129852294921875,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.958831787109375,
+              "pfa_cpi_false_scene_count": 31419,
+              "sparse_output_rate_per_nominal_cell": 0.0007523683401254507
+            },
+            "false_cpi_count": 31419,
+            "false_cut_count": 103050,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.0028656580492576332,
+            "fixed_cut_cp_upper_max": 0.00206682993123852,
+            "fixed_cut_pfa_min_median_max": [
+              0.00048828125,
+              0.001007080078125,
+              0.00164794921875
+            ],
+            "mean_false_cut_exceedances_per_cpi": 3.14483642578125,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.0010079603928786058,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              0.0010017778934576572,
+              0.0010139959286420773
+            ],
+            "pfa_cpi": 0.958831787109375,
+            "pfa_cpi_exact_interval95": [
+              0.9566243033261979,
+              0.9609574597647058
+            ],
+            "pfa_cpi_one_sided_cp_upper": 0.9606222267058007,
+            "random_cut_exact_interval95": [
+              0.0006177850394835525,
+              0.0013067163846107693
+            ],
+            "random_cut_n_false": 30,
+            "random_cut_one_sided_cp_upper": 0.0012415731593284022,
+            "random_cut_pfa": 0.00091552734375,
+            "threshold": 3.781924691901368,
+            "valid_cut_count": 102236160,
+            "valid_cuts_per_scene": 3120
+          },
+          "10.0": {
+            "candidate": {
+              "false_candidate_count": 101436,
+              "mean_false_candidates_per_cpi": 3.0955810546875,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.957366943359375,
+              "pfa_cpi_false_scene_count": 31371,
+              "sparse_output_rate_per_nominal_cell": 0.0007441300612229567
+            },
+            "false_cpi_count": 31371,
+            "false_cut_count": 101893,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.002786499095235557,
+            "fixed_cut_cp_upper_max": 0.0019989689433362167,
+            "fixed_cut_pfa_min_median_max": [
+              0.00042724609375,
+              0.0009765625,
+              0.0015869140625
+            ],
+            "mean_false_cut_exceedances_per_cpi": 3.109527587890625,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.0009966434576572517,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              0.0009906668540758962,
+              0.0010024246802696813
+            ],
+            "pfa_cpi": 0.957366943359375,
+            "pfa_cpi_exact_interval95": [
+              0.9551233388779027,
+              0.9595290104075006
+            ],
+            "pfa_cpi_one_sided_cp_upper": 0.9591879141754844,
+            "random_cut_exact_interval95": [
+              0.000744090660086651,
+              0.0014851796884386055
+            ],
+            "random_cut_n_false": 35,
+            "random_cut_one_sided_cp_upper": 0.0014158953601388269,
+            "random_cut_pfa": 0.001068115234375,
+            "threshold": 3.781924691901368,
+            "valid_cut_count": 102236160,
+            "valid_cuts_per_scene": 3120
+          }
+        },
+        "pooled": {
+          "candidate_scene_cluster_ci_mean_count": [
+            3.09814453125,
+            3.119914754231771
+          ],
+          "confidence": 0.95,
+          "false_candidate_count": 305591,
+          "false_cpi_count": 94131,
+          "false_cut_count": 307010,
+          "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.0030621654074217894,
+          "fixed_cut_family_size": 9360,
+          "fixed_cut_mixture_pfa_min_median_max": [
+            0.0006612141927083334,
+            0.001007080078125,
+            0.0013427734375
+          ],
+          "mean_false_candidates_per_cpi": 3.1086324055989585,
+          "mean_false_cut_exceedances_per_cpi": 3.1230672200520835,
+          "n_h0_scenes": 98304,
+          "pfa_cell_pooled": 0.0010009830833500267,
+          "pfa_cell_scene_cluster_bootstrap_ci": [
+            0.0009976044679299379,
+            0.0010044654617961655
+          ],
+          "pfa_cpi": 0.957550048828125,
+          "pfa_cpi_exact_equal_weight_mixture_interval95": [
+            0.9548099711815854,
+            0.9601732138476051
+          ],
+          "pfa_cpi_exact_equal_weight_mixture_interval_method": "mean of three per-SNR two-sided Clopper-Pearson intervals with Bonferroni component confidence",
+          "pfa_cpi_scene_cluster_bootstrap_ci": [
+            0.9562576293945312,
+            0.9588017781575521
+          ],
+          "random_cut_mixture_exact_interval": "NOT_APPLICABLE_MIXED_STRATA",
+          "random_cut_mixture_n_false": 100,
+          "random_cut_mixture_pfa": 0.0010172526041666667,
+          "random_cut_mixture_scene_cluster_ci": [
+            0.0008138020833333333,
+            0.0012105305989583333
+          ],
+          "threshold_comparison": "greater_than",
+          "thresholds_by_snr": {
+            "-10.0": 3.781924691901368,
+            "0.0": 3.781924691901368,
+            "10.0": 3.781924691901368
+          },
+          "valid_cut_count": 306708480,
+          "valid_cuts_per_scene": 3120
+        },
+        "threshold_tie_count_by_snr": {
+          "-10.0": 0,
+          "0.0": 0,
+          "10.0": 0
+        },
+        "threshold_tie_count_in_verification_statistic": 0,
+        "thresholds": {
+          "-10.0": 3.781924691901368,
+          "0.0": 3.781924691901368,
+          "10.0": 3.781924691901368
+        }
+      },
+      "cpi_pfa_0.01": {
+        "per_snr": {
+          "-10.0": {
+            "candidate": {
+              "false_candidate_count": 284,
+              "mean_false_candidates_per_cpi": 0.0086669921875,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.0086669921875,
+              "pfa_cpi_false_scene_count": 284,
+              "sparse_output_rate_per_nominal_cell": 2.0834115835336536e-06
+            },
+            "false_cpi_count": 284,
+            "false_cut_count": 284,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.000526583580907842,
+            "fixed_cut_cp_upper_max": 0.0001921197800925557,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.0,
+              6.103515625e-05
+            ],
+            "mean_false_cut_exceedances_per_cpi": 0.0086669921875,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 2.777882111378205e-06,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              2.45510003505609e-06,
+              3.1106899946163847e-06
+            ],
+            "pfa_cpi": 0.0086669921875,
+            "pfa_cpi_exact_interval95": [
+              0.00769186276516478,
+              0.009730649842481096
+            ],
+            "pfa_cpi_one_sided_cp_upper": 0.009557637125566378,
+            "random_cut_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "random_cut_n_false": 0,
+            "random_cut_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_pfa": 0.0,
+            "threshold": 6.054853112765974,
+            "valid_cut_count": 102236160,
+            "valid_cuts_per_scene": 3120
+          },
+          "0.0": {
+            "candidate": {
+              "false_candidate_count": 303,
+              "mean_false_candidates_per_cpi": 0.009246826171875,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.00921630859375,
+              "pfa_cpi_false_scene_count": 302,
+              "sparse_output_rate_per_nominal_cell": 2.2227947528545675e-06
+            },
+            "false_cpi_count": 302,
+            "false_cut_count": 303,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.000526583580907842,
+            "fixed_cut_cp_upper_max": 0.0001921197800925557,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.0,
+              6.103515625e-05
+            ],
+            "mean_false_cut_exceedances_per_cpi": 0.009246826171875,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 2.963726337139423e-06,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              2.6311629857772436e-06,
+              3.3158522385817304e-06
+            ],
+            "pfa_cpi": 0.00921630859375,
+            "pfa_cpi_exact_interval95": [
+              0.00821009366796443,
+              0.010310901254060591
+            ],
+            "pfa_cpi_one_sided_cp_upper": 0.01013292288233911,
+            "random_cut_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "random_cut_n_false": 0,
+            "random_cut_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_pfa": 0.0,
+            "threshold": 6.054853112765974,
+            "valid_cut_count": 102236160,
+            "valid_cuts_per_scene": 3120
+          },
+          "10.0": {
+            "candidate": {
+              "false_candidate_count": 336,
+              "mean_false_candidates_per_cpi": 0.01025390625,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.01019287109375,
+              "pfa_cpi_false_scene_count": 334,
+              "sparse_output_rate_per_nominal_cell": 2.464881310096154e-06
+            },
+            "false_cpi_count": 334,
+            "false_cut_count": 336,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.0005919713009585782,
+            "fixed_cut_cp_upper_max": 0.00023660565589164932,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.0,
+              9.1552734375e-05
+            ],
+            "mean_false_cut_exceedances_per_cpi": 0.01025390625,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 3.2865084134615386e-06,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              2.9539450620993586e-06,
+              3.677759415064102e-06
+            ],
+            "pfa_cpi": 0.01019287109375,
+            "pfa_cpi_exact_interval95": [
+              0.009133658674171369,
+              0.011340204434024469
+            ],
+            "pfa_cpi_one_sided_cp_upper": 0.0111537602013954,
+            "random_cut_exact_interval95": [
+              7.726378846295115e-07,
+              0.0001700212018193782
+            ],
+            "random_cut_n_false": 1,
+            "random_cut_one_sided_cp_upper": 0.00014476298599327216,
+            "random_cut_pfa": 3.0517578125e-05,
+            "threshold": 6.054853112765974,
+            "valid_cut_count": 102236160,
+            "valid_cuts_per_scene": 3120
+          }
+        },
+        "pooled": {
+          "candidate_scene_cluster_ci_mean_count": [
+            0.008798980712890625,
+            0.009979248046875
+          ],
+          "confidence": 0.95,
+          "false_candidate_count": 923,
+          "false_cpi_count": 920,
+          "false_cut_count": 923,
+          "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.0005919713009585782,
+          "fixed_cut_family_size": 9360,
+          "fixed_cut_mixture_pfa_min_median_max": [
+            0.0,
+            0.0,
+            4.0690104166666664e-05
+          ],
+          "mean_false_candidates_per_cpi": 0.009389241536458334,
+          "mean_false_cut_exceedances_per_cpi": 0.009389241536458334,
+          "n_h0_scenes": 98304,
+          "pfa_cell_pooled": 3.0093722873263888e-06,
+          "pfa_cell_scene_cluster_bootstrap_ci": [
+            2.8267884865785258e-06,
+            3.198476938100961e-06
+          ],
+          "pfa_cpi": 0.009358723958333334,
+          "pfa_cpi_exact_equal_weight_mixture_interval95": [
+            0.008133214127999638,
+            0.010710654996578866
+          ],
+          "pfa_cpi_exact_equal_weight_mixture_interval_method": "mean of three per-SNR two-sided Clopper-Pearson intervals with Bonferroni component confidence",
+          "pfa_cpi_scene_cluster_bootstrap_ci": [
+            0.008758290608723959,
+            0.009989674886067706
+          ],
+          "random_cut_mixture_exact_interval": "NOT_APPLICABLE_MIXED_STRATA",
+          "random_cut_mixture_n_false": 1,
+          "random_cut_mixture_pfa": 1.0172526041666666e-05,
+          "random_cut_mixture_scene_cluster_ci": [
+            0.0,
+            3.0517578125e-05
+          ],
+          "threshold_comparison": "greater_than",
+          "thresholds_by_snr": {
+            "-10.0": 6.054853112765974,
+            "0.0": 6.054853112765974,
+            "10.0": 6.054853112765974
+          },
+          "valid_cut_count": 306708480,
+          "valid_cuts_per_scene": 3120
+        },
+        "threshold_tie_count_by_snr": {
+          "-10.0": 0,
+          "0.0": 0,
+          "10.0": 0
+        },
+        "threshold_tie_count_in_verification_statistic": 0,
+        "thresholds": {
+          "-10.0": 6.054853112765974,
+          "0.0": 6.054853112765974,
+          "10.0": 6.054853112765974
+        }
+      }
+    },
+    "U-FFTDense": {
+      "cell_pfa_1e-2": {
+        "per_snr": {
+          "-10.0": {
+            "candidate": {
+              "false_candidate_count": 1360185,
+              "mean_false_candidates_per_cpi": 41.509552001953125,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 1.0,
+              "pfa_cpi_false_scene_count": 32768,
+              "sparse_output_rate_per_nominal_cell": 0.009978257692777194
+            },
+            "false_cpi_count": 32768,
+            "false_cut_count": 3442106,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.054059340176345866,
+            "fixed_cut_cp_upper_max": 0.050551549029847424,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.03240966796875,
+              0.048553466796875
+            ],
+            "mean_false_cut_exceedances_per_cpi": 105.04473876953125,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.025251139127291166,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              0.02519211218907283,
+              0.025307290003849917
+            ],
+            "pfa_cpi": 1.0,
+            "pfa_cpi_exact_interval95": [
+              0.999887430669468,
+              1.0
+            ],
+            "pfa_cpi_one_sided_cp_upper": 1.0,
+            "random_cut_exact_interval95": [
+              0.02498415546433814,
+              0.028506177851380793
+            ],
+            "random_cut_n_false": 875,
+            "random_cut_one_sided_cp_upper": 0.02821445731188723,
+            "random_cut_pfa": 0.026702880859375,
+            "threshold": -1.7846131324768066,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          },
+          "0.0": {
+            "candidate": {
+              "false_candidate_count": 298096,
+              "mean_false_candidates_per_cpi": 9.09716796875,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.52227783203125,
+              "pfa_cpi_false_scene_count": 17114,
+              "sparse_output_rate_per_nominal_cell": 0.0021868192232572113
+            },
+            "false_cpi_count": 17114,
+            "false_cut_count": 658885,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.013031462101698954,
+            "fixed_cut_cp_upper_max": 0.011281208456185328,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.00604248046875,
+              0.01031494140625
+            ],
+            "mean_false_cut_exceedances_per_cpi": 20.107574462890625,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.0048335515535794776,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              0.00475677673633282,
+              0.004912409599010761
+            ],
+            "pfa_cpi": 0.52227783203125,
+            "pfa_cpi_exact_interval95": [
+              0.5168524886322596,
+              0.5276992254112383
+            ],
+            "pfa_cpi_one_sided_cp_upper": 0.5268302998823319,
+            "random_cut_exact_interval95": [
+              0.004269708856686355,
+              0.005829786149473078
+            ],
+            "random_cut_n_false": 164,
+            "random_cut_one_sided_cp_upper": 0.005695096230846041,
+            "random_cut_pfa": 0.0050048828125,
+            "threshold": -1.7846131324768066,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          },
+          "10.0": {
+            "candidate": {
+              "false_candidate_count": 0,
+              "mean_false_candidates_per_cpi": 0.0,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.0,
+              "pfa_cpi_false_scene_count": 0,
+              "sparse_output_rate_per_nominal_cell": 0.0
+            },
+            "false_cpi_count": 0,
+            "false_cut_count": 0,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.00037918879883873315,
+            "fixed_cut_cp_upper_max": 9.141831479094034e-05,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_false_cut_exceedances_per_cpi": 0.0,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.0,
+            "pfa_cell_scene_cluster_bootstrap_ci": null,
+            "pfa_cpi": 0.0,
+            "pfa_cpi_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "pfa_cpi_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "random_cut_n_false": 0,
+            "random_cut_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_pfa": 0.0,
+            "threshold": -1.7846131324768066,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          }
+        },
+        "pooled": {
+          "candidate_scene_cluster_ci_mean_count": [
+            16.819517771402992,
+            16.92319157918294
+          ],
+          "confidence": 0.95,
+          "false_candidate_count": 1658281,
+          "false_cpi_count": 49882,
+          "false_cut_count": 4100991,
+          "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.054059340176345866,
+          "fixed_cut_family_size": 12480,
+          "fixed_cut_mixture_pfa_min_median_max": [
+            0.0,
+            0.012858072916666666,
+            0.019419352213541668
+          ],
+          "mean_false_candidates_per_cpi": 16.868906656901043,
+          "mean_false_cut_exceedances_per_cpi": 41.717437744140625,
+          "n_h0_scenes": 98304,
+          "pfa_cell_pooled": 0.010028230226956881,
+          "pfa_cell_scene_cluster_bootstrap_ci": [
+            0.0099962130571023,
+            0.010061500378144093
+          ],
+          "pfa_cpi": 0.5074259440104166,
+          "pfa_cpi_exact_equal_weight_mixture_interval95": [
+            0.5051693528119022,
+            0.5096806465201938
+          ],
+          "pfa_cpi_exact_equal_weight_mixture_interval_method": "mean of three per-SNR two-sided Clopper-Pearson intervals with Bonferroni component confidence",
+          "pfa_cpi_scene_cluster_bootstrap_ci": [
+            0.5056864420572916,
+            0.5091860453287761
+          ],
+          "random_cut_mixture_exact_interval": "NOT_APPLICABLE_MIXED_STRATA",
+          "random_cut_mixture_n_false": 1039,
+          "random_cut_mixture_pfa": 0.010569254557291666,
+          "random_cut_mixture_scene_cluster_ci": [
+            0.00994873046875,
+            0.011189778645833334
+          ],
+          "threshold_comparison": "greater_than",
+          "thresholds_by_snr": {
+            "-10.0": -1.7846131324768066,
+            "0.0": -1.7846131324768066,
+            "10.0": -1.7846131324768066
+          },
+          "valid_cut_count": 408944640,
+          "valid_cuts_per_scene": 4160
+        },
+        "threshold_tie_count_by_snr": {
+          "-10.0": 1,
+          "0.0": 0,
+          "10.0": 0
+        },
+        "threshold_tie_count_in_verification_statistic": 1,
+        "thresholds": {
+          "-10.0": -1.7846131324768066,
+          "0.0": -1.7846131324768066,
+          "10.0": -1.7846131324768066
+        }
+      },
+      "cell_pfa_1e-3": {
+        "per_snr": {
+          "-10.0": {
+            "candidate": {
+              "false_candidate_count": 202383,
+              "mean_false_candidates_per_cpi": 6.176239013671875,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.9952392578125,
+              "pfa_cpi_false_scene_count": 32612,
+              "sparse_output_rate_per_nominal_cell": 0.00148467283982497
+            },
+            "false_cpi_count": 32612,
+            "false_cut_count": 355641,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.007224792417729877,
+            "fixed_cut_cp_upper_max": 0.0059221454505503715,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.003265380859375,
+              0.005218505859375
+            ],
+            "mean_false_cut_exceedances_per_cpi": 10.853302001953125,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.002608966827392578,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              0.002595173945793739,
+              0.0026238311254061183
+            ],
+            "pfa_cpi": 0.9952392578125,
+            "pfa_cpi_exact_interval95": [
+              0.9944330610161441,
+              0.9959556240146789
+            ],
+            "pfa_cpi_one_sided_cp_upper": 0.9958471918355696,
+            "random_cut_exact_interval95": [
+              0.002045228860932854,
+              0.003172789568737806
+            ],
+            "random_cut_n_false": 84,
+            "random_cut_one_sided_cp_upper": 0.003072692702940887,
+            "random_cut_pfa": 0.0025634765625,
+            "threshold": 1.3491759300231934,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          },
+          "0.0": {
+            "candidate": {
+              "false_candidate_count": 34646,
+              "mean_false_candidates_per_cpi": 1.05731201171875,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.3599853515625,
+              "pfa_cpi_false_scene_count": 11796,
+              "sparse_output_rate_per_nominal_cell": 0.0002541615412785457
+            },
+            "false_cpi_count": 11796,
+            "false_cut_count": 55356,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.0023625557410421566,
+            "fixed_cut_cp_upper_max": 0.0016231542184687816,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.000457763671875,
+              0.001251220703125
+            ],
+            "mean_false_cut_exceedances_per_cpi": 1.6893310546875,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.00040608919583834136,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              0.0003980599916898287,
+              0.0004147905569810134
+            ],
+            "pfa_cpi": 0.3599853515625,
+            "pfa_cpi_exact_interval95": [
+              0.35478559892150924,
+              0.3652099335543571
+            ],
+            "pfa_cpi_one_sided_cp_upper": 0.36437120139597484,
+            "random_cut_exact_interval95": [
+              0.00023359847246846668,
+              0.0007167425479811026
+            ],
+            "random_cut_n_false": 14,
+            "random_cut_one_sided_cp_upper": 0.0006678421657023796,
+            "random_cut_pfa": 0.00042724609375,
+            "threshold": 1.3491759300231934,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          },
+          "10.0": {
+            "candidate": {
+              "false_candidate_count": 0,
+              "mean_false_candidates_per_cpi": 0.0,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.0,
+              "pfa_cpi_false_scene_count": 0,
+              "sparse_output_rate_per_nominal_cell": 0.0
+            },
+            "false_cpi_count": 0,
+            "false_cut_count": 0,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.00037918879883873315,
+            "fixed_cut_cp_upper_max": 9.141831479094034e-05,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_false_cut_exceedances_per_cpi": 0.0,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.0,
+            "pfa_cell_scene_cluster_bootstrap_ci": null,
+            "pfa_cpi": 0.0,
+            "pfa_cpi_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "pfa_cpi_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "random_cut_n_false": 0,
+            "random_cut_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_pfa": 0.0,
+            "threshold": 1.3491759300231934,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          }
+        },
+        "pooled": {
+          "candidate_scene_cluster_ci_mean_count": [
+            2.4005427042643226,
+            2.422315979003906
+          ],
+          "confidence": 0.95,
+          "false_candidate_count": 237029,
+          "false_cpi_count": 44408,
+          "false_cut_count": 410997,
+          "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.007224792417729877,
+          "fixed_cut_family_size": 12480,
+          "fixed_cut_mixture_pfa_min_median_max": [
+            0.0,
+            0.0012613932291666667,
+            0.00201416015625
+          ],
+          "mean_false_candidates_per_cpi": 2.4111836751302085,
+          "mean_false_cut_exceedances_per_cpi": 4.180877685546875,
+          "n_h0_scenes": 98304,
+          "pfa_cell_pooled": 0.0010050186744103066,
+          "pfa_cell_scene_cluster_bootstrap_ci": [
+            0.0009994212786356609,
+            0.0010101686379848384
+          ],
+          "pfa_cpi": 0.4517415364583333,
+          "pfa_cpi_exact_equal_weight_mixture_interval95": [
+            0.44929618716180136,
+            0.4542046551975876
+          ],
+          "pfa_cpi_exact_equal_weight_mixture_interval_method": "mean of three per-SNR two-sided Clopper-Pearson intervals with Bonferroni component confidence",
+          "pfa_cpi_scene_cluster_bootstrap_ci": [
+            0.4500221252441406,
+            0.4535115559895833
+          ],
+          "random_cut_mixture_exact_interval": "NOT_APPLICABLE_MIXED_STRATA",
+          "random_cut_mixture_n_false": 98,
+          "random_cut_mixture_pfa": 0.0009969075520833333,
+          "random_cut_mixture_scene_cluster_ci": [
+            0.0008138020833333333,
+            0.001190185546875
+          ],
+          "threshold_comparison": "greater_than",
+          "thresholds_by_snr": {
+            "-10.0": 1.3491759300231934,
+            "0.0": 1.3491759300231934,
+            "10.0": 1.3491759300231934
+          },
+          "valid_cut_count": 408944640,
+          "valid_cuts_per_scene": 4160
+        },
+        "threshold_tie_count_by_snr": {
+          "-10.0": 0,
+          "0.0": 0,
+          "10.0": 0
+        },
+        "threshold_tie_count_in_verification_statistic": 0,
+        "thresholds": {
+          "-10.0": 1.3491759300231934,
+          "0.0": 1.3491759300231934,
+          "10.0": 1.3491759300231934
+        }
+      },
+      "cpi_pfa_0.01": {
+        "per_snr": {
+          "-10.0": {
+            "candidate": {
+              "false_candidate_count": 870,
+              "mean_false_candidates_per_cpi": 0.02655029296875,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.026092529296875,
+              "pfa_cpi_false_scene_count": 855,
+              "sparse_output_rate_per_nominal_cell": 6.382281963641827e-06
+            },
+            "false_cpi_count": 855,
+            "false_cut_count": 896,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.0006639490557287475,
+            "fixed_cut_cp_upper_max": 0.0002793212660191742,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.0,
+              0.0001220703125
+            ],
+            "mean_false_cut_exceedances_per_cpi": 0.02734375,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 6.573016826923077e-06,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              6.1255234938401445e-06,
+              7.02051016000601e-06
+            ],
+            "pfa_cpi": 0.026092529296875,
+            "pfa_cpi_exact_interval95": [
+              0.024393382191102975,
+              0.027876367935665503
+            ],
+            "pfa_cpi_one_sided_cp_upper": 0.02758776955030085,
+            "random_cut_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "random_cut_n_false": 0,
+            "random_cut_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_pfa": 0.0,
+            "threshold": 7.4319682121276855,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          },
+          "0.0": {
+            "candidate": {
+              "false_candidate_count": 85,
+              "mean_false_candidates_per_cpi": 0.002593994140625,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.0025634765625,
+              "pfa_cpi_false_scene_count": 84,
+              "sparse_output_rate_per_nominal_cell": 6.235562838040865e-07
+            },
+            "false_cpi_count": 84,
+            "false_cut_count": 86,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.0005364238378003479,
+            "fixed_cut_cp_upper_max": 0.0001921197800925557,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.0,
+              6.103515625e-05
+            ],
+            "mean_false_cut_exceedances_per_cpi": 0.00262451171875,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 6.308922400841346e-07,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              4.988450270432693e-07,
+              7.62939453125e-07
+            ],
+            "pfa_cpi": 0.0025634765625,
+            "pfa_cpi_exact_interval95": [
+              0.002045228860932854,
+              0.003172789568737806
+            ],
+            "pfa_cpi_one_sided_cp_upper": 0.003072692702940887,
+            "random_cut_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "random_cut_n_false": 0,
+            "random_cut_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_pfa": 0.0,
+            "threshold": 7.4319682121276855,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          },
+          "10.0": {
+            "candidate": {
+              "false_candidate_count": 0,
+              "mean_false_candidates_per_cpi": 0.0,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.0,
+              "pfa_cpi_false_scene_count": 0,
+              "sparse_output_rate_per_nominal_cell": 0.0
+            },
+            "false_cpi_count": 0,
+            "false_cut_count": 0,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.00037918879883873315,
+            "fixed_cut_cp_upper_max": 9.141831479094034e-05,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_false_cut_exceedances_per_cpi": 0.0,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.0,
+            "pfa_cell_scene_cluster_bootstrap_ci": null,
+            "pfa_cpi": 0.0,
+            "pfa_cpi_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "pfa_cpi_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "random_cut_n_false": 0,
+            "random_cut_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_pfa": 0.0,
+            "threshold": 7.4319682121276855,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          }
+        },
+        "pooled": {
+          "candidate_scene_cluster_ci_mean_count": [
+            0.009114583333333332,
+            0.010335286458333332
+          ],
+          "confidence": 0.95,
+          "false_candidate_count": 955,
+          "false_cpi_count": 939,
+          "false_cut_count": 982,
+          "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.0006639490557287475,
+          "fixed_cut_family_size": 12480,
+          "fixed_cut_mixture_pfa_min_median_max": [
+            0.0,
+            0.0,
+            4.0690104166666664e-05
+          ],
+          "mean_false_candidates_per_cpi": 0.009714762369791666,
+          "mean_false_cut_exceedances_per_cpi": 0.009989420572916666,
+          "n_h0_scenes": 98304,
+          "pfa_cell_pooled": 2.401303022335737e-06,
+          "pfa_cell_scene_cluster_bootstrap_ci": [
+            2.2448026216947116e-06,
+            2.5651393792568107e-06
+          ],
+          "pfa_cpi": 0.009552001953125,
+          "pfa_cpi_exact_equal_weight_mixture_interval95": [
+            0.008657389234264602,
+            0.010579080315040472
+          ],
+          "pfa_cpi_exact_equal_weight_mixture_interval_method": "mean of three per-SNR two-sided Clopper-Pearson intervals with Bonferroni component confidence",
+          "pfa_cpi_scene_cluster_bootstrap_ci": [
+            0.008972167968749998,
+            0.010162353515624998
+          ],
+          "random_cut_mixture_exact_interval": "NOT_APPLICABLE_MIXED_STRATA",
+          "random_cut_mixture_n_false": 0,
+          "random_cut_mixture_pfa": 0.0,
+          "random_cut_mixture_scene_cluster_ci": null,
+          "threshold_comparison": "greater_than",
+          "thresholds_by_snr": {
+            "-10.0": 7.4319682121276855,
+            "0.0": 7.4319682121276855,
+            "10.0": 7.4319682121276855
+          },
+          "valid_cut_count": 408944640,
+          "valid_cuts_per_scene": 4160
+        },
+        "threshold_tie_count_by_snr": {
+          "-10.0": 0,
+          "0.0": 0,
+          "10.0": 0
+        },
+        "threshold_tie_count_in_verification_statistic": 0,
+        "thresholds": {
+          "-10.0": 7.4319682121276855,
+          "0.0": 7.4319682121276855,
+          "10.0": 7.4319682121276855
+        }
+      }
+    },
+    "U-RawDense": {
+      "cell_pfa_1e-2": {
+        "per_snr": {
+          "-10.0": {
+            "candidate": {
+              "false_candidate_count": 2206061,
+              "mean_false_candidates_per_cpi": 67.32363891601562,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.9986572265625,
+              "pfa_cpi_false_scene_count": 32724,
+              "sparse_output_rate_per_nominal_cell": 0.01618356704711914
+            },
+            "false_cpi_count": 32724,
+            "false_cut_count": 3743586,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.05367428290867679,
+            "fixed_cut_cp_upper_max": 0.05017835941195341,
+            "fixed_cut_pfa_min_median_max": [
+              0.01275634765625,
+              0.02703857421875,
+              0.048187255859375
+            ],
+            "mean_false_cut_exceedances_per_cpi": 114.24517822265625,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.02746278322660006,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              0.02729482265619131,
+              0.027629569493807276
+            ],
+            "pfa_cpi": 0.9986572265625,
+            "pfa_cpi_exact_interval95": [
+              0.9981978038579564,
+              0.9990241744879419
+            ],
+            "pfa_cpi_one_sided_cp_upper": 0.9989718198662949,
+            "random_cut_exact_interval95": [
+              0.026757889043614494,
+              0.030394196130505355
+            ],
+            "random_cut_n_false": 935,
+            "random_cut_one_sided_cp_upper": 0.030093335925278655,
+            "random_cut_pfa": 0.028533935546875,
+            "threshold": 0.47676992416381836,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          },
+          "0.0": {
+            "candidate": {
+              "false_candidate_count": 225829,
+              "mean_false_candidates_per_cpi": 6.891754150390625,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.35076904296875,
+              "pfa_cpi_false_scene_count": 11494,
+              "sparse_output_rate_per_nominal_cell": 0.001656671670766977
+            },
+            "false_cpi_count": 11494,
+            "false_cut_count": 366764,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.010971945080754195,
+            "fixed_cut_cp_upper_max": 0.009365688503129414,
+            "fixed_cut_pfa_min_median_max": [
+              0.000579833984375,
+              0.002044677734375,
+              0.00848388671875
+            ],
+            "mean_false_cut_exceedances_per_cpi": 11.1927490234375,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.0026905646690955527,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              0.002619438904982347,
+              0.0027631900860713076
+            ],
+            "pfa_cpi": 0.35076904296875,
+            "pfa_cpi_exact_interval95": [
+              0.34560025919119874,
+              0.35596429105911054
+            ],
+            "pfa_cpi_one_sided_cp_upper": 0.3551301924909258,
+            "random_cut_exact_interval95": [
+              0.002099790322921114,
+              0.003240250690031612
+            ],
+            "random_cut_n_false": 86,
+            "random_cut_one_sided_cp_upper": 0.003139123094612845,
+            "random_cut_pfa": 0.00262451171875,
+            "threshold": 0.47676992416381836,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          },
+          "10.0": {
+            "candidate": {
+              "false_candidate_count": 143,
+              "mean_false_candidates_per_cpi": 0.004364013671875,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.00091552734375,
+              "pfa_cpi_false_scene_count": 30,
+              "sparse_output_rate_per_nominal_cell": 1.049041748046875e-06
+            },
+            "false_cpi_count": 30,
+            "false_cut_count": 212,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.000602235375934513,
+            "fixed_cut_cp_upper_max": 0.00023660565589164932,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.0,
+              9.1552734375e-05
+            ],
+            "mean_false_cut_exceedances_per_cpi": 0.0064697265625,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 1.5552227313701923e-06,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              7.627560542179991e-07,
+              2.5090804466834428e-06
+            ],
+            "pfa_cpi": 0.00091552734375,
+            "pfa_cpi_exact_interval95": [
+              0.0006177850394835525,
+              0.0013067163846107693
+            ],
+            "pfa_cpi_one_sided_cp_upper": 0.0012415731593284022,
+            "random_cut_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "random_cut_n_false": 0,
+            "random_cut_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_pfa": 0.0,
+            "threshold": 0.47676992416381836,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          }
+        },
+        "pooled": {
+          "candidate_scene_cluster_ci_mean_count": [
+            24.611448669433592,
+            24.869184875488283
+          ],
+          "confidence": 0.95,
+          "false_candidate_count": 2432033,
+          "false_cpi_count": 44248,
+          "false_cut_count": 4110562,
+          "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.05367428290867679,
+          "fixed_cut_family_size": 12480,
+          "fixed_cut_mixture_pfa_min_median_max": [
+            0.004618326822916667,
+            0.009806315104166666,
+            0.017842610677083332
+          ],
+          "mean_false_candidates_per_cpi": 24.739919026692707,
+          "mean_false_cut_exceedances_per_cpi": 41.814798990885414,
+          "n_h0_scenes": 98304,
+          "pfa_cell_pooled": 0.010051634372808994,
+          "pfa_cell_scene_cluster_bootstrap_ci": [
+            0.00999126049188467,
+            0.010111309381631703
+          ],
+          "pfa_cpi": 0.4501139322916667,
+          "pfa_cpi_exact_equal_weight_mixture_interval95": [
+            0.4477051211806256,
+            0.4525357817610398
+          ],
+          "pfa_cpi_exact_equal_weight_mixture_interval_method": "mean of three per-SNR two-sided Clopper-Pearson intervals with Bonferroni component confidence",
+          "pfa_cpi_scene_cluster_bootstrap_ci": [
+            0.4483436584472656,
+            0.45183334350585935
+          ],
+          "random_cut_mixture_exact_interval": "NOT_APPLICABLE_MIXED_STRATA",
+          "random_cut_mixture_n_false": 1021,
+          "random_cut_mixture_pfa": 0.010386149088541666,
+          "random_cut_mixture_scene_cluster_ci": [
+            0.009775543212890625,
+            0.011006927490234374
+          ],
+          "threshold_comparison": "greater_than",
+          "thresholds_by_snr": {
+            "-10.0": 0.47676992416381836,
+            "0.0": 0.47676992416381836,
+            "10.0": 0.47676992416381836
+          },
+          "valid_cut_count": 408944640,
+          "valid_cuts_per_scene": 4160
+        },
+        "threshold_tie_count_by_snr": {
+          "-10.0": 2,
+          "0.0": 0,
+          "10.0": 0
+        },
+        "threshold_tie_count_in_verification_statistic": 2,
+        "thresholds": {
+          "-10.0": 0.47676992416381836,
+          "0.0": 0.47676992416381836,
+          "10.0": 0.47676992416381836
+        }
+      },
+      "cell_pfa_1e-3": {
+        "per_snr": {
+          "-10.0": {
+            "candidate": {
+              "false_candidate_count": 271391,
+              "mean_false_candidates_per_cpi": 8.282196044921875,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.798309326171875,
+              "pfa_cpi_false_scene_count": 26159,
+              "sparse_output_rate_per_nominal_cell": 0.0019909125107985277
+            },
+            "false_cpi_count": 26159,
+            "false_cut_count": 384544,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.01017581547746605,
+            "fixed_cut_cp_upper_max": 0.008628945467096543,
+            "fixed_cut_pfa_min_median_max": [
+              0.000762939453125,
+              0.00274658203125,
+              0.007781982421875
+            ],
+            "mean_false_cut_exceedances_per_cpi": 11.7353515625,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.0028209979717548077,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              0.002778918376335731,
+              0.002864608214451716
+            ],
+            "pfa_cpi": 0.798309326171875,
+            "pfa_cpi_exact_interval95": [
+              0.7939230930262182,
+              0.8026426187996669
+            ],
+            "pfa_cpi_one_sided_cp_upper": 0.801951074588426,
+            "random_cut_exact_interval95": [
+              0.0023187663373061113,
+              0.003509376805543937
+            ],
+            "random_cut_n_false": 94,
+            "random_cut_one_sided_cp_upper": 0.0034042412239486245,
+            "random_cut_pfa": 0.00286865234375,
+            "threshold": 2.2363739013671875,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          },
+          "0.0": {
+            "candidate": {
+              "false_candidate_count": 18408,
+              "mean_false_candidates_per_cpi": 0.561767578125,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.1165771484375,
+              "pfa_cpi_false_scene_count": 3820,
+              "sparse_output_rate_per_nominal_cell": 0.000135040283203125
+            },
+            "false_cpi_count": 3820,
+            "false_cut_count": 25165,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.0022804444632016085,
+            "fixed_cut_cp_upper_max": 0.0015542741393557123,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.0001220703125,
+              0.001190185546875
+            ],
+            "mean_false_cut_exceedances_per_cpi": 0.767974853515625,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.00018460933978740985,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              0.0001748301432682918,
+              0.00019441347855788012
+            ],
+            "pfa_cpi": 0.1165771484375,
+            "pfa_cpi_exact_interval95": [
+              0.11312130849517665,
+              0.12010111256548968
+            ],
+            "pfa_cpi_one_sided_cp_upper": 0.11953359937046666,
+            "random_cut_exact_interval95": [
+              7.391726051759194e-06,
+              0.0002204623938347439
+            ],
+            "random_cut_n_false": 2,
+            "random_cut_one_sided_cp_upper": 0.0001921197800925557,
+            "random_cut_pfa": 6.103515625e-05,
+            "threshold": 2.2363739013671875,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          },
+          "10.0": {
+            "candidate": {
+              "false_candidate_count": 0,
+              "mean_false_candidates_per_cpi": 0.0,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.0,
+              "pfa_cpi_false_scene_count": 0,
+              "sparse_output_rate_per_nominal_cell": 0.0
+            },
+            "false_cpi_count": 0,
+            "false_cut_count": 0,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.00037918879883873315,
+            "fixed_cut_cp_upper_max": 9.141831479094034e-05,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_false_cut_exceedances_per_cpi": 0.0,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.0,
+            "pfa_cell_scene_cluster_bootstrap_ci": null,
+            "pfa_cpi": 0.0,
+            "pfa_cpi_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "pfa_cpi_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "random_cut_n_false": 0,
+            "random_cut_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_pfa": 0.0,
+            "threshold": 2.2363739013671875,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          }
+        },
+        "pooled": {
+          "candidate_scene_cluster_ci_mean_count": [
+            2.9139785766601562,
+            2.9839182535807294
+          ],
+          "confidence": 0.95,
+          "false_candidate_count": 289799,
+          "false_cpi_count": 29979,
+          "false_cut_count": 409709,
+          "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.01017581547746605,
+          "fixed_cut_family_size": 12480,
+          "fixed_cut_mixture_pfa_min_median_max": [
+            0.000274658203125,
+            0.0009663899739583334,
+            0.002716064453125
+          ],
+          "mean_false_candidates_per_cpi": 2.9479878743489585,
+          "mean_false_cut_exceedances_per_cpi": 4.167775472005208,
+          "n_h0_scenes": 98304,
+          "pfa_cell_pooled": 0.0010018691038474058,
+          "pfa_cell_scene_cluster_bootstrap_ci": [
+            0.000987120224879338,
+            0.0010158310181055312
+          ],
+          "pfa_cpi": 0.304962158203125,
+          "pfa_cpi_exact_equal_weight_mixture_interval95": [
+            0.3017720975977578,
+            0.30820816946250695
+          ],
+          "pfa_cpi_exact_equal_weight_mixture_interval_method": "mean of three per-SNR two-sided Clopper-Pearson intervals with Bonferroni component confidence",
+          "pfa_cpi_scene_cluster_bootstrap_ci": [
+            0.30316111246744787,
+            0.30684432983398435
+          ],
+          "random_cut_mixture_exact_interval": "NOT_APPLICABLE_MIXED_STRATA",
+          "random_cut_mixture_n_false": 96,
+          "random_cut_mixture_pfa": 0.0009765625,
+          "random_cut_mixture_scene_cluster_ci": [
+            0.0007934570312499999,
+            0.0011698404947916665
+          ],
+          "threshold_comparison": "greater_than",
+          "thresholds_by_snr": {
+            "-10.0": 2.2363739013671875,
+            "0.0": 2.2363739013671875,
+            "10.0": 2.2363739013671875
+          },
+          "valid_cut_count": 408944640,
+          "valid_cuts_per_scene": 4160
+        },
+        "threshold_tie_count_by_snr": {
+          "-10.0": 0,
+          "0.0": 0,
+          "10.0": 0
+        },
+        "threshold_tie_count_in_verification_statistic": 0,
+        "thresholds": {
+          "-10.0": 2.2363739013671875,
+          "0.0": 2.2363739013671875,
+          "10.0": 2.2363739013671875
+        }
+      },
+      "cpi_pfa_0.01": {
+        "per_snr": {
+          "-10.0": {
+            "candidate": {
+              "false_candidate_count": 2476,
+              "mean_false_candidates_per_cpi": 0.0755615234375,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.03106689453125,
+              "pfa_cpi_false_scene_count": 1018,
+              "sparse_output_rate_per_nominal_cell": 1.8163827749399038e-05
+            },
+            "false_cpi_count": 1018,
+            "false_cut_count": 2908,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.0008341604684801148,
+            "fixed_cut_cp_upper_max": 0.0004012109484815502,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.0,
+              0.000213623046875
+            ],
+            "mean_false_cut_exceedances_per_cpi": 0.0887451171875,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 2.1332960862379806e-05,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              1.908082228440505e-05,
+              2.359298559335562e-05
+            ],
+            "pfa_cpi": 0.03106689453125,
+            "pfa_cpi_exact_interval95": [
+              0.0292147634303143,
+              0.03300275005118214
+            ],
+            "pfa_cpi_one_sided_cp_upper": 0.03268976159222793,
+            "random_cut_exact_interval95": [
+              7.726378846295115e-07,
+              0.0001700212018193782
+            ],
+            "random_cut_n_false": 1,
+            "random_cut_one_sided_cp_upper": 0.00014476298599327216,
+            "random_cut_pfa": 3.0517578125e-05,
+            "threshold": 5.313252925872803,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          },
+          "0.0": {
+            "candidate": {
+              "false_candidate_count": 15,
+              "mean_false_candidates_per_cpi": 0.000457763671875,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.000396728515625,
+              "pfa_cpi_false_scene_count": 13,
+              "sparse_output_rate_per_nominal_cell": 1.1003934420072116e-07
+            },
+            "false_cpi_count": 13,
+            "false_cut_count": 15,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.00046417716720735357,
+            "fixed_cut_cp_upper_max": 0.00014476298599327216,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.0,
+              3.0517578125e-05
+            ],
+            "mean_false_cut_exceedances_per_cpi": 0.000457763671875,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 1.1003934420072116e-07,
+            "pfa_cell_scene_cluster_bootstrap_ci": [
+              5.135169396033654e-08,
+              1.7606295072115386e-07
+            ],
+            "pfa_cpi": 0.000396728515625,
+            "pfa_cpi_exact_interval95": [
+              0.00021125759645898584,
+              0.0006783222928272236
+            ],
+            "pfa_cpi_one_sided_cp_upper": 0.0006306808640274992,
+            "random_cut_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "random_cut_n_false": 0,
+            "random_cut_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_pfa": 0.0,
+            "threshold": 5.313252925872803,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          },
+          "10.0": {
+            "candidate": {
+              "false_candidate_count": 0,
+              "mean_false_candidates_per_cpi": 0.0,
+              "n_h0_scenes": 32768,
+              "nominal_cells_per_cpi": 4160,
+              "pfa_cell": "NOT_APPLICABLE",
+              "pfa_cpi": 0.0,
+              "pfa_cpi_false_scene_count": 0,
+              "sparse_output_rate_per_nominal_cell": 0.0
+            },
+            "false_cpi_count": 0,
+            "false_cut_count": 0,
+            "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.00037918879883873315,
+            "fixed_cut_cp_upper_max": 9.141831479094034e-05,
+            "fixed_cut_pfa_min_median_max": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_false_cut_exceedances_per_cpi": 0.0,
+            "n_h0_scenes": 32768,
+            "pfa_cell_pooled": 0.0,
+            "pfa_cell_scene_cluster_bootstrap_ci": null,
+            "pfa_cpi": 0.0,
+            "pfa_cpi_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "pfa_cpi_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_exact_interval95": [
+              0.0,
+              0.00011256933053201364
+            ],
+            "random_cut_n_false": 0,
+            "random_cut_one_sided_cp_upper": 9.141831479094034e-05,
+            "random_cut_pfa": 0.0,
+            "threshold": 5.313252925872803,
+            "valid_cut_count": 136314880,
+            "valid_cuts_per_scene": 4160
+          }
+        },
+        "pooled": {
+          "candidate_scene_cluster_ci_mean_count": [
+            0.023151906331380208,
+            0.027588399251302076
+          ],
+          "confidence": 0.95,
+          "false_candidate_count": 2491,
+          "false_cpi_count": 1031,
+          "false_cut_count": 2923,
+          "fixed_cut_bonferroni_cp_upper_max_over_snr_and_cuts": 0.0008341604684801148,
+          "fixed_cut_family_size": 12480,
+          "fixed_cut_mixture_pfa_min_median_max": [
+            0.0,
+            0.0,
+            7.120768229166667e-05
+          ],
+          "mean_false_candidates_per_cpi": 0.025339762369791668,
+          "mean_false_cut_exceedances_per_cpi": 0.029734293619791668,
+          "n_h0_scenes": 98304,
+          "pfa_cell_pooled": 7.147666735526843e-06,
+          "pfa_cell_scene_cluster_bootstrap_ci": [
+            6.372439555632763e-06,
+            7.913173773349858e-06
+          ],
+          "pfa_cpi": 0.010487874348958334,
+          "pfa_cpi_exact_equal_weight_mixture_interval95": [
+            0.009666179111507456,
+            0.011443564228690396
+          ],
+          "pfa_cpi_exact_equal_weight_mixture_interval_method": "mean of three per-SNR two-sided Clopper-Pearson intervals with Bonferroni component confidence",
+          "pfa_cpi_scene_cluster_bootstrap_ci": [
+            0.009867350260416666,
+            0.01110865275065104
+          ],
+          "random_cut_mixture_exact_interval": "NOT_APPLICABLE_MIXED_STRATA",
+          "random_cut_mixture_n_false": 1,
+          "random_cut_mixture_pfa": 1.0172526041666666e-05,
+          "random_cut_mixture_scene_cluster_ci": [
+            0.0,
+            3.0517578125e-05
+          ],
+          "threshold_comparison": "greater_than",
+          "thresholds_by_snr": {
+            "-10.0": 5.313252925872803,
+            "0.0": 5.313252925872803,
+            "10.0": 5.313252925872803
+          },
+          "valid_cut_count": 408944640,
+          "valid_cuts_per_scene": 4160
+        },
+        "threshold_tie_count_by_snr": {
+          "-10.0": 0,
+          "0.0": 0,
+          "10.0": 0
+        },
+        "threshold_tie_count_in_verification_statistic": 0,
+        "thresholds": {
+          "-10.0": 5.313252925872803,
+          "0.0": 5.313252925872803,
+          "10.0": 5.313252925872803
+        }
+      }
+    }
+  },
+  "protocol_version": "1.6",
+  "statistical_notes": {
+    "fixed_cut_familywise_correction": "Bonferroni over SNR x valid physical CUT",
+    "pooled_rates_use_equal_weight_registered_snr_strata": true,
+    "random_cut": "one deterministic random valid CUT per independent CPI and method-specific valid mask",
+    "valid_cuts_are_clustered_by_cpi": true
+  },
+  "thresholds_file_sha256": "787efa8682b1f8f5b5e8848457446df73e85ec2c21ffbfec0505c4b9f66a15b6",
+  "u1_manifest_sha256": "d3b58bfa20176d016a43842b633eaa04c695e2bb093141f1e17ea14386f7b823",
+  "u5_code_git_sha": "766f76ce565daf38dcc6780c7b40ba52f705a7dd"
+}

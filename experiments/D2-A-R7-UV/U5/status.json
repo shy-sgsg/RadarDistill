@@ -1,0 +1,21 @@
+{
+  "experiment_id": "D2-A-R7-UV",
+  "stages": {
+    "calibrate": {
+      "cpi": 98304,
+      "status": "complete",
+      "threshold_file": "experiments/D2-A-R7-UV/U5/thresholds.json"
+    },
+    "develop": {
+      "cpi": 6144,
+      "scene_table": "experiments/D2-A-R7-UV/U5/h1_scene_results.csv",
+      "status": "complete"
+    },
+    "verify": {
+      "cpi": 98304,
+      "methods": 4,
+      "status": "complete"
+    }
+  },
+  "status": "U5_COMPLETE"
+}

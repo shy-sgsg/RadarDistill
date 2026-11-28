@@ -5,7 +5,7 @@
 
 ## 当前阶段
 
-**D2-A-R7-U/V 整体路线已由用户授权并进入执行。** U0–U4已完成：U4在AISAR RTX 3050 Laptop `cuda:0`以FP32完成两模型各12,800 updates、8次固定训练集遍历；best validation均在update 9,600，按v1.6冻结规则未触发延长，末端validation高于best。U3/U4不是独立检测性能证据，H-U1/H-U2仍为PROPOSED。U5操作细则和runner已冻结，尚未查看U5 CAL/VER/H1-DEV分数；下一步在H0-CAL拟合阈值后执行独立H0-VER/H1-DEV评价。
+**D2-A-R7-U/V 整体路线已由用户授权并进入执行。** U0–U5已完成：U4两模型在AISAR RTX 3050 Laptop `cuda:0`以FP32完成各12,800 updates、8次固定训练集遍历；U5正式完成独立CAL/VER/H1-DEV评价。U6正在按冻结门生成能力表、配对分析和图。U5初步证据显示U-FFTDense在pooled CPI-Pfa 0.01下改善−10 dB正确关联Pd，但同一全局阈值的−10 dB H0分层Pfa高于B1；完整门控与解释见U6阶段报告。
 
 **最近完成的科学阶段仍为 D2-A-R7-T。** 其 CA-CFAR 在 L1 的 pooled cell-Pfa 有限工作点已测量，低 SNR Pd 与目标关联/Joint 的差距为可检验问题；raw FFT 全局阈值存在 SNR 分层失配。R7-T 的 G0–G4 PASS、G5 CHARACTERIZED、G6 MEASURED；Pfa_cell=1e-6 仍 NOT_VERIFIED。旧结果和协议保持冻结。
 
