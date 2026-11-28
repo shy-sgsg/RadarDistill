@@ -25,6 +25,13 @@
 - **工程检查：** U1/U2定向测试14项通过，覆盖模型形状/参数、FFT数值与相位、loss值与梯度方向、配对回放及协议版本隔离。详细结构和限制见[`U2/implementation_report.md`](../experiments/D2-A-R7-UV/U2/implementation_report.md)。
 - **边界与下一步：** 未训练模型、未运行U3过拟合门、无检测/参数性能结果。下一步执行U3的物理坐标、梯度、checkpoint和16场景工程学习检查；U4仍必须连接AISAR RTX 3050 `cuda:0`。
 
+
+## 2026-11-28：完成 D2-A-R7-U/V U3工程学习门
+
+- **执行与证据：** 先按注册的32对Train批次完整重放并逐项匹配U1真值清单，再选首16个固定场景；两模型分别CPU运行200 AdamW updates、microbatch4，IQ未落盘。RawDense loss `0.709811→0.001399`（99.803%），FFTDense `0.928260→0.002046`（99.780%）；末次配对H1−H0目标logit为`+12.870/+24.638`，H1目标背景margin均增加。详见[`U3/analysis.md`](../experiments/D2-A-R7-UV/U3/analysis.md)与原始[`metrics.json`](../experiments/D2-A-R7-UV/U3/metrics.json)。
+- **工程门：** U1/U2/U3针对测试命令完成，19 passed；涵盖完整batch真值回放、CUT/FFT物理映射、loss梯度、checkpoint及过拟合条件。U3的`cuda_available_on_host=true`与CPU运行明确分开记录；事后复探CUDA不可用、设备数0、nvidia-smi无driver连接，见[`environment.json`](../experiments/D2-A-R7-UV/U3/environment.json)。
+- **判断与下一步：** U3 PASS仅证明代码能拟合这16个训练场景，不证明泛化、低虚警或检测/参数收益；H-U1/H-U2仍为PROPOSED。U4必须真实使用AISAR RTX 3050 Laptop `cuda:0`，当前受GPU访问阻塞；不CPU回退。可并行完成正式CUDA runner、预检和余下路线独立实现。
+
 ## 2026-11-27：提交 D2-A-R7-T 唯一综合 ChatGPT 审查请求
 
 - 请求固定结果基准提交 `a00ca0ba58bc0a2d2056873e9533fa10f3e65edf` 和该提交中的研究总纲 v1.4，要求审查者先读总纲，再按工程、实验科学性、研究主线和战略调整四层评估。

@@ -494,3 +494,9 @@
 - **触发证据：** U1数据生成完成后复核U2结构，发现v1.1没有完全固定Raw-IQ通道顺序、stem轴、TCN块内卷积数、FFT累加归一化和padding；此前感受野127漏计kernel-3 stem。
 - **决定：** 无任何模型训练或H1评价结果时发布protocol v1.2，固定两个已授权候选的精确实现。参数量36,165/37,345，接近匹配。按nearest native CUT和固定的三项truth-only BCE实现数据入口与损失。
 - **影响与下一步：** 仅增强实现可复现性并更正感受野公式；研究假设、样本/训练预算、阈值与成功门不变。U2针对测试通过但尚未证明模型学习能力，继续U3工程门。不得把实现通过解释为性能结论。
+
+## 2026-11-28：U3工程学习门通过；U4保留CUDA资源门
+
+- **证据：** 完整重放注册32对Train batch并逐项核对U1连续真值后，取前16场景分别完成两模型200次CPU更新。RawDense/FFTDense truth-only loss降低99.803%/99.780%，H1目标相对背景margin上升，目标CUT分数均高于配对H0。U1/U2/U3目标测试19项通过。结果与原始曲线见`experiments/D2-A-R7-UV/U3/`。
+- **判断：** U3工程门PASS，但只证明固定训练场景可拟合；不更新H-U1/H-U2任务收益可信度，不作为泛化、虚警或参数性能证据。U3进程记录`cuda_available_on_host=true`却显式使用CPU；后续独立probe显示torch CUDA不可用、设备数0、nvidia-smi无driver连接。两条资源观测并列留存。
+- **下一步：** 先冻结U4 cosine最大预算时间轴并完成runner/预检；无可见AISAR RTX 3050 Laptop `cuda:0`前不启动正式训练，绝不CPU回退。GPU阻塞期间推进不依赖GPU的U5/V共用评价路径准备。

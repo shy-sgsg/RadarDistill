@@ -1,7 +1,7 @@
 experiment:
   id: D2-A-R7-UV
-  protocol_version: "1.2"
-  status: u2_complete_u3_in_progress
+  protocol_version: "1.4"
+  status: u3_complete_u4_blocked_on_cuda
   freeze_date: "2026-11-28"
   charter_version: "1.4"
   source_commit: "6942b3d5eefcd73cce496ca831f4bf19d1f90ac2"
@@ -96,6 +96,19 @@ training:
   extension_recent_updates: [11200, 11600, 12000, 12400, 12800]
   extension_relative_median_improvement: 0.01
   oom_microbatch_order: [16, 8, 4]
+u3:
+  registered_generation_batch_size: 32
+  overfit_base_scenes: 16
+  selected_scene_indices: [0, 16]
+  maximum_updates: 200
+  microbatch_paired_scenes: 4
+  optimizer: AdamW
+  learning_rate: 0.001
+  weight_decay: 0.0
+  minimum_relative_loss_reduction: 0.25
+  require_h1_target_margin_increase: true
+  require_h1_target_above_matched_h0: true
+  initialization_seed: 2026112801
 u5:
   cell_pfa_targets: [0.01, 0.001]
   cpi_pfa_target: 0.01

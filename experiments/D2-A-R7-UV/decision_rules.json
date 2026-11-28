@@ -1,6 +1,6 @@
 {
   "experiment_id": "D2-A-R7-UV",
-  "protocol_version": "1.2",
+  "protocol_version": "1.4",
   "u6_primary": {
     "workpoint": "Pfa_CPI=0.01",
     "snr_db": -10,

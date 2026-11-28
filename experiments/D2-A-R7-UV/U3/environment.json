@@ -1,0 +1,19 @@
+{
+  "cuda_available_on_host": true,
+  "device": "cpu",
+  "formal_training": false,
+  "iq_persisted": false,
+  "numpy": "2.3.4",
+  "post_run_gpu_probe": {
+    "formal_training_started": false,
+    "nvidia_smi_exit_code": 9,
+    "nvidia_smi_result": "unable to communicate with the NVIDIA driver",
+    "torch_cuda_available": false,
+    "torch_cuda_build": "12.8",
+    "torch_cuda_device_count": 0,
+    "torch_version": "2.8.0+cu128"
+  },
+  "python": "3.13.7",
+  "torch": "2.8.0+cu128",
+  "torch_cpu_threads": 1
+}

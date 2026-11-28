@@ -14,3 +14,10 @@
 - **实现：** [`U2/implementation_report.md`](../../experiments/D2-A-R7-UV/U2/implementation_report.md)及`src/radardistill/students/d2a_r7uv.py`、`src/radardistill/training/d2a_r7uv.py`。RawDense/FFTDense分别36,165/37,345可训练参数，结构、输入通道顺序、FFT边界和损失已按v1.2固定。
 - **真值隔离：** 模型只接收IQ或其固定FFT功率；连续range/Doppler真值只生成离散CUT标签并进入loss。没有教师、SNR或Oracle目标位置输入。
 - **验证状态：** U1/U2针对测试14项通过；这是实现证据，不是模型学习结果。继续U3物理、梯度、checkpoint及16场景过拟合门；仍无研究性能结论。
+
+## U3 执行证据
+
+- **目标与问题：** 验证两种冻结truth-only Dense实现能在注册训练场景上学习，并确认生成器重放、梯度、物理坐标与checkpoint链可复核。
+- **证据：** [`U3/analysis.md`](../../experiments/D2-A-R7-UV/U3/analysis.md)、[`metrics.json`](../../experiments/D2-A-R7-UV/U3/metrics.json)、[`environment.json`](../../experiments/D2-A-R7-UV/U3/environment.json)；先完整生成32场景匹配U1真值，再固定取前16场景，200 updates后RawDense/FFTDense loss降幅99.803%/99.780%，目标CUT分数均高于配对H0，目标背景margin上升；19项针对测试通过。
+- **替代解释与边界：** 固定场景重复50遍只说明可拟合，不证明独立泛化、低虚警或实际检测收益。CPU用于U3工程小运行，不满足U4正式训练。
+- **当前影响：** U3工程门PASS，H-U1/H-U2仍为PROPOSED。U4正确CUDA设备未发现；先完成CUDA-only runner/预检及冻结schedule，再等待AISAR RTX 3050 Laptop `cuda:0`资源，不能静默回退CPU。

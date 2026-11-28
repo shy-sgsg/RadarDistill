@@ -1,0 +1,188 @@
+{
+  "experiment_id": "D2-A-R7-UV",
+  "fixed_base_scene_count": 16,
+  "fixed_scene_identity_replay_matches_u1_truth": true,
+  "iq_persisted": false,
+  "limits": [
+    "CPU micro-overfit is an engineering test only, not formal U4 training or performance evidence.",
+    "Raw-IQ phase and frequency responses are diagnostic and have no pass threshold.",
+    "No U4 training, H0 threshold calibration, H0 verification, H1 performance evaluation, or blind test was run."
+  ],
+  "models": [
+    {
+      "elapsed_seconds": 23.364479331998155,
+      "final": {
+        "h0_background_loss": 0.0023870894219726324,
+        "h1_background_loss": 0.0005672915140166879,
+        "h1_positive_loss": 0.0002533885999582708,
+        "h1_target_vs_background_margin": 108.48322296142578,
+        "outputs_and_losses_finite": true,
+        "paired_h1_minus_h0_target_logit": 12.86951732635498,
+        "total_loss": 0.0013987147249281406,
+        "update": 200
+      },
+      "fixed_scene_traversals": 50,
+      "history": [
+        {
+          "h0_background_loss": 0.7397847175598145,
+          "h1_background_loss": 0.739805281162262,
+          "h1_positive_loss": 0.6198705434799194,
+          "h1_target_vs_background_margin": 0.15944644808769226,
+          "outputs_and_losses_finite": true,
+          "paired_h1_minus_h0_target_logit": -0.039947155863046646,
+          "total_loss": 0.7098113298416138,
+          "update": 0
+        },
+        {
+          "h0_background_loss": 0.06927569210529327,
+          "h1_background_loss": 0.06862982362508774,
+          "h1_positive_loss": 0.19976991415023804,
+          "h1_target_vs_background_margin": 32.36933517456055,
+          "outputs_and_losses_finite": true,
+          "paired_h1_minus_h0_target_logit": 1.3706812858581543,
+          "total_loss": 0.10173778235912323,
+          "update": 50
+        },
+        {
+          "h0_background_loss": 0.004633186385035515,
+          "h1_background_loss": 0.004462983459234238,
+          "h1_positive_loss": 0.02701302245259285,
+          "h1_target_vs_background_margin": 99.53874969482422,
+          "outputs_and_losses_finite": true,
+          "paired_h1_minus_h0_target_logit": 8.306497573852539,
+          "total_loss": 0.01018559467047453,
+          "update": 100
+        },
+        {
+          "h0_background_loss": 0.00275418465025723,
+          "h1_background_loss": 0.001658799359574914,
+          "h1_positive_loss": 0.00033374340273439884,
+          "h1_target_vs_background_margin": 120.22282409667969,
+          "outputs_and_losses_finite": true,
+          "paired_h1_minus_h0_target_logit": 11.319877624511719,
+          "total_loss": 0.001875228015705943,
+          "update": 150
+        },
+        {
+          "h0_background_loss": 0.0023870894219726324,
+          "h1_background_loss": 0.0005672915140166879,
+          "h1_positive_loss": 0.0002533885999582708,
+          "h1_target_vs_background_margin": 108.48322296142578,
+          "outputs_and_losses_finite": true,
+          "paired_h1_minus_h0_target_logit": 12.86951732635498,
+          "total_loss": 0.0013987147249281406,
+          "update": 200
+        }
+      ],
+      "initial": {
+        "h0_background_loss": 0.7397847175598145,
+        "h1_background_loss": 0.739805281162262,
+        "h1_positive_loss": 0.6198705434799194,
+        "h1_target_vs_background_margin": 0.15944644808769226,
+        "outputs_and_losses_finite": true,
+        "paired_h1_minus_h0_target_logit": -0.039947155863046646,
+        "total_loss": 0.7098113298416138
+      },
+      "microbatch_pairs": 4,
+      "model_id": "U-RawDense",
+      "paired_scene_exposures": 800,
+      "passed": true,
+      "relative_loss_reduction": 0.9980294556227495,
+      "trainable_parameter_count": 36165,
+      "unique_base_scenes": 16,
+      "updates": 200
+    },
+    {
+      "elapsed_seconds": 23.96435796597507,
+      "final": {
+        "h0_background_loss": 0.00014274354907684028,
+        "h1_background_loss": 0.002671591006219387,
+        "h1_positive_loss": 0.005226504988968372,
+        "h1_target_vs_background_margin": 23.877485275268555,
+        "outputs_and_losses_finite": true,
+        "paired_h1_minus_h0_target_logit": 24.638408660888672,
+        "total_loss": 0.002045895904302597,
+        "update": 200
+      },
+      "fixed_scene_traversals": 50,
+      "history": [
+        {
+          "h0_background_loss": 1.1559762954711914,
+          "h1_background_loss": 1.156617283821106,
+          "h1_positive_loss": 0.24446910619735718,
+          "h1_target_vs_background_margin": 0.5318399667739868,
+          "outputs_and_losses_finite": true,
+          "paired_h1_minus_h0_target_logit": 0.5407741665840149,
+          "total_loss": 0.9282597303390503,
+          "update": 0
+        },
+        {
+          "h0_background_loss": 0.0009369230247102678,
+          "h1_background_loss": 0.002357739955186844,
+          "h1_positive_loss": 0.3463149070739746,
+          "h1_target_vs_background_margin": 14.088191986083984,
+          "outputs_and_losses_finite": true,
+          "paired_h1_minus_h0_target_logit": 14.788932800292969,
+          "total_loss": 0.08763662725687027,
+          "update": 50
+        },
+        {
+          "h0_background_loss": 0.0007486140239052474,
+          "h1_background_loss": 0.0035822270438075066,
+          "h1_positive_loss": 0.022577794268727303,
+          "h1_target_vs_background_margin": 18.728574752807617,
+          "outputs_and_losses_finite": true,
+          "paired_h1_minus_h0_target_logit": 19.54316520690918,
+          "total_loss": 0.006914312019944191,
+          "update": 100
+        },
+        {
+          "h0_background_loss": 0.004861777648329735,
+          "h1_background_loss": 0.009019470773637295,
+          "h1_positive_loss": 0.00027863707509823143,
+          "h1_target_vs_background_margin": 21.706520080566406,
+          "outputs_and_losses_finite": true,
+          "paired_h1_minus_h0_target_logit": 22.422060012817383,
+          "total_loss": 0.004755415953695774,
+          "update": 150
+        },
+        {
+          "h0_background_loss": 0.00014274354907684028,
+          "h1_background_loss": 0.002671591006219387,
+          "h1_positive_loss": 0.005226504988968372,
+          "h1_target_vs_background_margin": 23.877485275268555,
+          "outputs_and_losses_finite": true,
+          "paired_h1_minus_h0_target_logit": 24.638408660888672,
+          "total_loss": 0.002045895904302597,
+          "update": 200
+        }
+      ],
+      "initial": {
+        "h0_background_loss": 1.1559762954711914,
+        "h1_background_loss": 1.156617283821106,
+        "h1_positive_loss": 0.24446910619735718,
+        "h1_target_vs_background_margin": 0.5318399667739868,
+        "outputs_and_losses_finite": true,
+        "paired_h1_minus_h0_target_logit": 0.5407741665840149,
+        "total_loss": 0.9282597303390503
+      },
+      "microbatch_pairs": 4,
+      "model_id": "U-FFTDense",
+      "paired_scene_exposures": 800,
+      "passed": true,
+      "relative_loss_reduction": 0.9977959876557876,
+      "trainable_parameter_count": 37345,
+      "unique_base_scenes": 16,
+      "updates": 200
+    }
+  ],
+  "protocol_version": "1.4",
+  "raw_iq_diagnostics": {
+    "common_phase_max_absolute_logit_change": 81.17013549804688,
+    "common_phase_mean_absolute_logit_change": 5.463068008422852,
+    "one_bin_frequency_shift_max_absolute_error_vs_roll": 500.6141662597656,
+    "one_bin_frequency_shift_mean_absolute_error_vs_roll": 46.94456481933594
+  },
+  "stage": "U3_engineering_gate",
+  "status": "PASS"
+}

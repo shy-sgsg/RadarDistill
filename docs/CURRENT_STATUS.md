@@ -2,9 +2,9 @@
 
 **更新日期：** 2026-11-28
 **工作分支：** codex/d2-a-r7-uv
-**当前执行任务：** 用户已授权完整 D2-A-R7-U/V 路线。U0/U1/U2 已完成；U1建立258,952个唯一scene ID并复扫692个历史实验文本文件，seed/ID零碰撞；U2实现RawDense（36,165参数）与FFTDense（37,345参数）及truth-only loss。当前执行U3工程门，尚无模型性能结果。正式 CUDA 训练是 U4 必须门，当前环境无可用 CUDA，AISAR 连接方式已询问用户；不回退 CPU，也不提前报告训练结果。路线和门槛见 experiments/D2-A-R7-UV/master_protocol.md。
+**当前执行任务：** 用户已授权完整 D2-A-R7-U/V 路线。U0–U3已完成；U3两模型均通过16固定Train场景、200更新的CPU工程学习门，loss分别降低99.803%与99.780%，且目标CUT相对配对H0为正、H1目标背景margin增加。该结果只说明实现能拟合固定场景，不是泛化或性能证据。U4训练入口准备中，正式训练须在AISAR RTX 3050 Laptop `cuda:0` 实际运行；当前复探无可用CUDA，未回退CPU。路线和门槛见 experiments/D2-A-R7-UV/master_protocol.md。
 **最新科研结果：** 仍为 R7-T：CA-CFAR 在 L1 pooled cell-Pfa 1e-2/1e-3 分别为 0.0100051/0.000995206；-10 dB Pd=0.992676、Joint=0.820801。fixed-CUT familywise 上界高于 nominal；Pfa_cell=1e-6 仍 NOT_VERIFIED。R7-T 历史结果保持不变。
-**当前资源边界：** AISAR Python 有 PyTorch 2.8.0+cu128，但 torch.cuda.is_available() 为 false，nvidia-smi 无法连接 driver；没有已发现的远端 SSH 或挂载。U4 等待 GPU 连接，独立工作继续。
+**当前资源边界：** U3进程当时记录`cuda_available_on_host=true`但明确在CPU执行；U3后独立复探为PyTorch 2.8.0+cu128、CUDA 12.8构建、`torch.cuda.is_available()==false`、设备数0，`nvidia-smi`无法连接driver。没有已发现的远端SSH或AISAR挂载。U4在正确GPU预检可用前不启动正式训练，继续准备可复现入口。
 
 **R6-I阶段结果：** R6-I单斜率可观测尺度校正未通过P7准入：C3 pooled Pfa只下降`0.00905`（未达到0.01门），overall Pd差`−0.01921`（95% CI `[-0.02230,-0.01611]`，未通过非劣门），C3六格familywise虚警仍失败。校正使C3 pooled Pfa从`0.09985`降至`0.09080`，但SNR=10 dB三格Pfa升至`0.1742–0.1836`；因此总体改善掩盖逐格失稳。重算的13个指标组与保存值完全一致。详见[R6-I分析](../experiments/D2-A-R6/R6-I/analysis.md)与[阶段报告](stage_reviews/D2-A-R6I_review.md)。
 **R6-H背景结果：** 三臂均在seed808下完成25,600次FP32 CUDA更新及独立开发评价。CNN-SSM相对CE-TCN的C2+C3 joint差为`+0.03016`（97.5%配对CI `[+0.02214,+0.03798]`），通过主端点，但Range RMSE比为`1.070`（区间上界`1.165`），未过1.05保护；三臂均未通过C3六格familywise Pfa门，CNN-SSM在最难C3 partial-overlap/SNR0格Pfa点值为`0.1048`。详见[R6-H分析](../experiments/D2-A-R6/R6-H/analysis.md)和[阶段报告](stage_reviews/D2-A-R6H_review.md)。
