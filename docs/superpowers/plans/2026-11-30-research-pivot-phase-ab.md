@@ -62,6 +62,8 @@
 - Create: `docs/research/pivot_phase_ab/failure_attribution_analysis.md`
 - Create: `docs/research/pivot_phase_ab/knowledge_transfer_audit.md`
 - Create: `docs/research/pivot_phase_ab/teacher_evidence_matrix.csv`
+- Modify: `docs/research/pivot_phase_ab/evidence_manifest.json` (add the directly reviewed D2-A-E001/E002/E003 source reports)
+- Modify: Task 1 `historical_route_matrix.csv`, `historical_model_budget_matrix.csv`, and `historical_evidence_synthesis.md` to distinguish D2-A-E001/R3/R4/E002/E003 evidence and planned-versus-executed budgets
 
 **Interfaces:** Consumes Task 1 matrices. Uses goal objective §A2’s ten category definitions and four evidence levels verbatim; uses source-level evidence from W3 and historical KD protocols/results.
 
