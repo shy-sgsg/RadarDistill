@@ -142,13 +142,13 @@
 
 **Interfaces:** Consumes the frozen Task 5 config and split. Produces test-once metrics and per-seed learning curves for the regularized multinomial logistic reference, truth-supervised Small/Medium MLPs, and Medium sample-size conditions.
 
-- [ ] Implement the source parser, fixed summaries, train-only preprocessing, deterministic split reader, and declared metrics without changing the frozen config.
-- [ ] Fit the logistic reference and MLPs for the declared three seeds and training-size curve; record parameters, optimizer updates, examples seen, epochs/schedule, validation checkpoints, runtime, and resource use.
-- [ ] Save train/validation task and probability-loss curves; record best-validation checkpoints under the frozen rule.
-- [ ] Run final test evaluation once after all model/epoch selection is complete; report macro-F1, accuracy, class-wise errors, NLL, multiclass Brier, 10-bin ECE, seed variability, and block-aware uncertainty where the split permits it.
-- [ ] Diagnose under/overfit, optimization stability, size effects, capacity evidence, and domain limits; if the synthetic fallback is used, keep all findings bounded to its declared data-generating model.
-- [ ] Check: inspect the saved command log, frozen config, split IDs, and environment versions; confirm the final test evaluation ran exactly once after all selection decisions.
-- [ ] Commit code and results only after confirming all metrics originate from the frozen data/split and the test was evaluated once; message `exp: run public hydraulic statistical baseline`.
+- [x] Implement the source parser, fixed summaries, train-only preprocessing, deterministic split reader, and declared metrics without changing the frozen config.
+- [x] Fit the logistic reference and MLPs for the declared three seeds and training-size curve; record parameters, optimizer updates, examples seen, epochs/schedule, validation checkpoints, runtime, and resource use.
+- [x] Save train/validation task and probability-loss curves; record best-validation checkpoints under the frozen rule.
+- [x] Run final test evaluation once after all model/epoch selection is complete; report macro-F1, accuracy, class-wise errors, NLL, multiclass Brier, 10-bin ECE, seed variability, and block-aware uncertainty where the split permits it.
+- [x] Diagnose under/overfit, optimization stability, size effects, capacity evidence, and domain limits; if the synthetic fallback is used, keep all findings bounded to its declared data-generating model.
+- [x] Check: inspect the saved command log, frozen config, split IDs, and environment versions; confirm the final test evaluation ran exactly once after all selection decisions.
+- [x] Commit code and results only after confirming all metrics originate from the frozen data/split and the test was evaluated once; message `exp: run public hydraulic statistical baseline`.
 
 ### Task 7: B4 decision, integrated report, and stage records
 
