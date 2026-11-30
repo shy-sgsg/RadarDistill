@@ -1,5 +1,9 @@
 # 当前研究状态
 
+## 独立Phase A–B研究包（2026-11-30）
+
+用户授权的独立研究包已完成Phase A证据综合和Phase B E001基础验证，工作位于分离的`codex/research-pivot-phase-ab` worktree；其B4唯一裁决为 **REFINE**。首选UCI液压设备数据未能获取，公开数据结果为**NOT_RUN**；当前数值全部来自已知规则的非雷达合成数据，不构成真实设备、GMTI或部署证据。v1.5仅为未批准提案，正式v1.4未修改，Phase C–G未获本包授权执行。综合报告见[Phase A–B报告](research/pivot_phase_ab/REPORT.md)，内部阶段记录见[工程](stage_reviews/RESEARCH_PIVOT_PHASE_AB_engineering_report.md)、[科学](stage_reviews/RESEARCH_PIVOT_PHASE_AB_science_report.md)和[方向](stage_reviews/RESEARCH_PIVOT_PHASE_AB_direction_report.md)。此记录不替代下方D2-A-R7-W主线状态。
+
 **更新日期：** 2026-11-30
 **工作分支：** codex/d2-a-r7-w
 **当前执行任务：** 用户授权的 D2-A-R7-W（W0–W5）已完成，内部裁决 **REFINE**。W核实正确关联与连续估计Joint不互相包含；U-FFTDense的L1 pooled主门通过但条件虚警偏移，V3 UFFT→L3冻结迁移门失败，V-DPCA仅有场景依赖的关联收益；当前D2-A静止杂波域没有候选教师完成独立虚警、困难任务/连续参数、知识质量和匹配迁移的完整资格链。研究方向建议优先整理能力边界、评价语义与适用性；方向B保留为有边界机制假设，方向C暂停为实验主线，已失败具体候选停止。研究总纲v1.4保持不变。综合报告见[W阶段报告](stage_reviews/D2-A-R7-W_COMPREHENSIVE_REVIEW.md)，W0–W4证据见`experiments/D2-A-R7-W/`。唯一ChatGPT审查请求将在结果包本地提交后绑定该SHA单独提交；无推送授权。

@@ -79,6 +79,14 @@
 
 W保留登记表57项原假设及编号；原始支持/反证、范围、最小证伪设计和逐项W影响见[W4假设证据矩阵](../../experiments/D2-A-R7-W/W4/hypothesis_evidence_matrix.csv)。本次审查没有将未运行项目改写为负结果。焦点状态如下：H-KD-001仅在D1-E001保持SUPPORTED；H-KD-002仍PROPOSED；H-U1当前RawDense候选NOT_SUPPORTED；H-U2、H-V1、H-V2均为范围限定的PARTIAL；H-R7B-001仅在合成几何内SUPPORTED；受测K3/K2-local教学假设在当前配置下NOT_SUPPORTED；T001教师候选停止而其未测soft-map知识质量仍INCONCLUSIVE；H-CLUTTER-002当前合取阈值迁移主张NOT_SUPPORTED；H-EFF-001仍INCONCLUSIVE。方向D被建议作为当前证据叙事，方向B保留为条件机制假设，方向C暂停为实验主线；这不构成新实验授权。总纲v1.4未变。
 
+## 独立Phase A–B研究包（2026-11-30）
+
+本节仅登记独立E001合成任务中的有界结果，不改变GMTI假设登记。v1.5仍是未采纳提案，正式总纲v1.4未修改；该结果不授权Phase C–G。
+
+| 编号 | 假设 | 理论依据 | 支持证据 | 反证/限制 | 未验证因素 | 下一项最小可证伪实验 | 状态 | 最后审查日期 |
+|---|---|---|---|---|---|---|---|---|
+| H-PB-001 | 在E001指定的两个潜变量阈值生成器与固定16个传感器摘要下，非线性真值监督MLP可比固定C=1 Logistic学习更多目标结构；Medium条件增加独立训练run groups时任务分数提高 | 标签含两个潜变量阈值交互，固定线性决策面未必能表示该规则；增加独立run可改善该生成器内估计 | 单次冻结test：Logistic macro-F1 0.2214；Small 0.6495±0.0205；Medium 0.6767±0.0138。Medium 25/50/100%训练组为0.5012/0.6036/0.6767，3个seed均单调上升 | 仅合成生成器，test只有18组、3个MLP种子；区间重叠且没有注册的配对模型差区间；Medium的NLL/Brier/ECE逊于Small；Small接近120 epoch上限；UCI公开数据NOT_RUN | 实测设备是否呈现相同规律；生成器、特征、正则和优化的因果贡献；域外泛化与校准 | 在独立公开实测设备数据上冻结按设备/运行组隔离的train/validation/test、线性参考、同一MLP对照和学习曲线，再评估指标与区间；不可用test调模型 | SUPPORTED（仅E001合成生成器） | 2026-11-30 |
+
 ## 状态定义
 
 - **PROPOSED：** 有依据但尚未检验。

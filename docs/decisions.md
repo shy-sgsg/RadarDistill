@@ -1,3 +1,11 @@
+## 2026-11-30：独立Phase A–B工作包的B4裁决为REFINE
+
+- **决定：** 对本用户授权的Phase A–B研究包，B4只选择**REFINE**。先取得可访问的真实公开非雷达设备数据，或冻结能辨识目标机制的独立基准，再判断是否形成Phase C方案。
+- **依据：** UCI液压设备数据包未取得，公开实测结果为NOT_RUN；E001仅为已知阈值生成的2,400周期合成任务，测试仅18个独立run group/3个MLP种子。固定Logistic macro-F1为0.2214，Small/Medium分别为0.6495±0.0205和0.6767±0.0138；Medium样本量曲线按25/50/100%单调上升。另一方面Small接近120 epoch上限，Medium的NLL/Brier/ECE相对Small较差，Small/Medium区间重叠且未注册配对差区间。这些结果支持有限的生成器内学习与样本量现象，但不足以支持物理结构、教师知识或域外机制结论。
+- **替代方案：** 不选CONTINUE，因为基准代表性与统计证据不足；不选PIVOT，因为合成任务仍可用于工具链和有限学习曲线诊断；不选STOP，因为现有证据未证明研究方向没有增量价值。裁决不等于承诺后续投入。
+- **范围与影响：** 正式研究总纲v1.4未修改；独立v1.5仍是未采纳草案；Phase C–G仅在预研计划中定义，不获本决定授权。该REFINE独立于D2-A-R7-W主线的方向D/REFINE记录，不覆盖它。没有推送。
+- **证据：** [Phase A–B综合报告](research/pivot_phase_ab/REPORT.md)、[E001分析](../experiments/RESEARCH-PIVOT-PHASE-AB-E001/analysis.md)、[方向阶段记录](stage_reviews/RESEARCH_PIVOT_PHASE_AB_direction_report.md)。
+
 ## 2026-11-30：D2-A-R7-W裁决 REFINE；动态路线优先方向D
 
 - **证据：** W1明确correct-associated与连续估计Joint使用不同误差和事件，不存在严格包含关系；U6 UFFT的L1主端点通过但条件Pfa偏高；V3 UFFT→L3冻结主门与Range保护失败；V-DPCA关联改善依赖SNR/场景且低SNRJoint近零。W3没有找到当前静止杂波域完成运行资格、困难任务/连续参数保护、软知识质量及匹配学生收益链的教师。D1-E001的正蒸馏结果限于单目标AWGN；`Pfa_cell=1e-6`未验证。

@@ -165,13 +165,13 @@
 
 **Interfaces:** Consumes all Tasks 1–6 artifacts. Produces a single evidence-bound phase decision and complete report/figures. Any central dynamic-file update must state that the v1.5 route is a proposal, is not adopted under charter v1.4, and does not authorize Phase C–G.
 
-- [ ] Integrate history, failure attribution, KD audit, primary literature, proposal comparison, protocol, actual experiment, diagnostics, limitations, and Phase C–G gates.
-- [ ] Include the required route, question/evidence, failure-attribution, learning-mechanism, teacher/student, and future-route diagrams; mark conceptual figures as conceptual and data figures as empirical.
-- [ ] Include actual training/validation curves, capacity/data-size comparison, method metrics, and decision tree for the executed public or synthetic baseline; label any unavailable public-data figure/experiment `NOT_RUN` and use no illustrative values as results.
-- [ ] Select exactly one B4 decision category and ground it in multiple metrics and scientific limits, not a single score.
-- [ ] Update project history/status only with additive, non-adopted proposal notes; retain all earlier decisions and conclusions.
-- [ ] Check: walk the G0–G8 acceptance checklist and trace all report numbers/figures back to immutable result artifacts; inspect `git diff -- docs/RESEARCH_CHARTER.md` and `git diff --check`.
-- [ ] Commit the report and internal stage records with message `docs: report phase AB research findings`.
+- [x] Integrate history, failure attribution, KD audit, primary literature, proposal comparison, protocol, actual experiment, diagnostics, limitations, and Phase C–G gates.
+- [x] Include the required route, question/evidence, failure-attribution, learning-mechanism, teacher/student, and future-route diagrams; mark conceptual figures as conceptual and data figures as empirical.
+- [x] Include actual training/validation curves, capacity/data-size comparison, method metrics, and decision tree for the executed public or synthetic baseline; label any unavailable public-data figure/experiment `NOT_RUN` and use no illustrative values as results.
+- [x] Select exactly one B4 decision category and ground it in multiple metrics and scientific limits, not a single score.
+- [x] Update project history/status only with additive, non-adopted proposal notes; retain all earlier decisions and conclusions.
+- [x] Check: walk the G0–G8 acceptance checklist and trace all report numbers/figures back to immutable result artifacts; inspect `git diff -- docs/RESEARCH_CHARTER.md` and `git diff --check`.
+- [x] Commit the report and internal stage records with message `docs: report phase AB research findings`.
 
 ### Task 8: Final fixed-SHA ChatGPT review request
 

@@ -1,5 +1,12 @@
 # 研究进度
 
+## 2026-11-30：完成独立Phase A–B研究包，B4裁决REFINE
+
+- **Phase A：** 汇总P0–R7-W版本化历史证据，完成F1–F10失败归因、教师知识迁移审计、五方向primary-source综述，以及独立v1.5提案、Q1–Q10到NQ1–NQ10映射和Phase C–G预研门。正式v1.4总纲保持未修改，v1.5没有采纳。
+- **Phase B：** UCI *Condition monitoring of hydraulic systems* 因下载端点大小限制和本地代理连接失败未取得，实验标记**NOT_RUN**。按预先冻结回退方案运行合成E001：2,400周期、120个run group、测试集18个独立组；固定Logistic macro-F1为0.2214，Small MLP为0.6495±0.0205，Medium为0.6767±0.0138；Medium在25/50/100%训练组下为0.5012/0.6036/0.6767。所有结论限于生成器，非实测工业设备或GMTI结果。
+- **判断与边界：** medium样本量曲线支持该合成任务的样本量效应；Small仍接近训练epoch上限，Medium的概率指标与Small存在取舍、仅18个测试组且无注册配对模型差区间。唯一B4为**REFINE**：先解决公开测量数据/基准代表性与统计证据问题。没有新增KD、模型搜索、真实数据采集、生产链更改或Phase C–G执行授权。
+- **产物：** [综合报告](research/pivot_phase_ab/REPORT.md)、[E001冻结协议](../experiments/RESEARCH-PIVOT-PHASE-AB-E001/protocol.md)、[分析](../experiments/RESEARCH-PIVOT-PHASE-AB-E001/analysis.md)、三份内部阶段记录及A/B证据包。完整结果提交后才创建一次绑定固定SHA的最终ChatGPT审查请求；本阶段不推送。
+
 ## 2026-11-29：完成 D2-A-R7-U/V 全路线与综合结果包
 
 - **完整性：** U0–U6、V0–V4均完成。U4 Raw-IQ/FFT Dense两臂各完成12,800次truth-only FP32 CUDA更新；V2 matched V-FFT/V-DPCA两臂各完成12,800次；独立U5、V2和V3 H0/H1评价均留有实际运行结果。未进行KD、final blind、真实回波、L4+或`Pfa_cell=1e-6`资格实验。

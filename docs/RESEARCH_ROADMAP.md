@@ -1,5 +1,9 @@
 # RadarDistill 动态研究路线图
 
+## 独立完成的Phase A–B任务包（2026-11-30）
+
+Phase A历史证据重建和Phase B E001已在独立任务worktree完成，B4选择 **REFINE**。UCI公开数据未取得，结果为**NOT_RUN**；实际数值限于已知生成规则的非雷达合成基准。该结果只支持有限的拟合/样本量诊断，未验证教师、物理结构、域外泛化或GMTI。v1.5路线只是未采纳提案，正式v1.4未改；本任务不授权Phase C–G。详见[综合报告](research/pivot_phase_ab/REPORT.md)及[Phase C–G预研计划](research/pivot_phase_ab/phase_C-G_research_plan.md)。此独立记录不替代本路线图中D2-A-R7-W主线判断。
+
 **更新时间：** 2026-11-30
 **权威关系：** 长期使命见 [`RESEARCH_CHARTER.md`](RESEARCH_CHARTER.md)；简要状态见 [`CURRENT_STATUS.md`](CURRENT_STATUS.md)；历史指标和冻结门以对应 protocol、metrics 与阶段审查为准。
 
