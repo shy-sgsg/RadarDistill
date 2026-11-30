@@ -1,0 +1,164 @@
+{
+  "manifest_version": 1,
+  "purpose": "Sources used for the Phase A–B research pivot; distinguishes direct project evidence from missing, linked-only, and owner-reported material.",
+  "baseline_commit": "58501d0b926e3ee18308703e91a14d667b19f9ea",
+  "required_uv_snapshot": "0b0510ce72f8e0b970d65e2cf60a1d6ff76c325c",
+  "sources": [
+    {
+      "id": "goal-objective",
+      "path": "/home/shy/.codex/attachments/b0d2dfcb-0cf0-424c-b0ef-bd0fd8e67b17/goal-objective.md",
+      "status": "direct_read",
+      "role": "Governing task scope, F1–F10 taxonomy, evidence levels, A0–A5/B0–B4 requirements, and acceptance criteria."
+    },
+    {
+      "id": "charter-v1.4",
+      "path": "docs/RESEARCH_CHARTER.md",
+      "status": "direct_read",
+      "role": "Authoritative research scope and Q1–Q10; remains unchanged."
+    },
+    {
+      "id": "dynamic-project-docs",
+      "paths": [
+        "docs/CURRENT_STATUS.md",
+        "docs/RESEARCH_ROADMAP.md",
+        "docs/research/ASSUMPTION_REGISTER.md",
+        "docs/research_proposal.md",
+        "docs/research_plan.md",
+        "docs/research_gap.md",
+        "docs/decisions.md",
+        "docs/progress.md",
+        "docs/governance/CODEX_TASK_PROTOCOL.md"
+      ],
+      "status": "direct_read",
+      "role": "Current route, hypotheses, past decisions, task governance, and experiment history."
+    },
+    {
+      "id": "w0-inventory",
+      "paths": [
+        "experiments/D2-A-R7-W/W0/evidence_inventory.csv",
+        "experiments/D2-A-R7-W/W0/evidence_manifest.json",
+        "experiments/D2-A-R7-W/W0/readiness_report.md"
+      ],
+      "status": "direct_read",
+      "role": "Audited source inventory and readiness: 185 entries, 184 available at the evidence baseline."
+    },
+    {
+      "id": "w1-semantics",
+      "paths": [
+        "experiments/D2-A-R7-W/W1/analysis.md",
+        "experiments/D2-A-R7-W/W1/metric_definition_registry.csv",
+        "experiments/D2-A-R7-W/W1/event_consistency_summary.csv",
+        "experiments/D2-A-R7-W/W1/report_corrections.md"
+      ],
+      "status": "direct_read",
+      "role": "R7 U/V event definitions, source-level recomputations, and semantic corrections."
+    },
+    {
+      "id": "w2-results",
+      "paths": [
+        "experiments/D2-A-R7-W/W2/analysis.md",
+        "experiments/D2-A-R7-W/W2/claim_evidence_matrix.csv",
+        "experiments/D2-A-R7-W/W2/false_alarm_evidence_status.csv",
+        "experiments/D2-A-R7-W/W2/frozen_gate_review.csv",
+        "experiments/D2-A-R7-W/W2/u_results_review.csv",
+        "experiments/D2-A-R7-W/W2/v_results_review.csv"
+      ],
+      "status": "direct_read",
+      "role": "U/V metrics, false-alarm scope, gate outcomes, and claim-to-evidence trace."
+    },
+    {
+      "id": "w3-kd-teachers",
+      "paths": [
+        "experiments/D2-A-R7-W/W3/analysis.md",
+        "experiments/D2-A-R7-W/W3/historical_kd_evidence.csv",
+        "experiments/D2-A-R7-W/W3/teacher_qualification_matrix.csv",
+        "experiments/D2-A-R7-W/W3/reference_applicability.csv"
+      ],
+      "status": "direct_read",
+      "role": "Historical knowledge-transfer outcomes, teacher chain, and traditional reference boundaries."
+    },
+    {
+      "id": "w4-route",
+      "paths": [
+        "experiments/D2-A-R7-W/W4/HYPOTHESIS_REASSESSMENT.md",
+        "experiments/D2-A-R7-W/W4/RESEARCH_DIRECTION_DECISION.md",
+        "experiments/D2-A-R7-W/W4/decision.json",
+        "experiments/D2-A-R7-W/W4/hypothesis_evidence_matrix.csv",
+        "experiments/D2-A-R7-W/W4/direction_comparison.csv"
+      ],
+      "status": "direct_read",
+      "role": "W reassessment of historical hypotheses and bounded internal REFINE route."
+    },
+    {
+      "id": "w-integrated-review",
+      "path": "docs/stage_reviews/D2-A-R7-W_COMPREHENSIVE_REVIEW.md",
+      "status": "direct_read",
+      "role": "Integrated W0–W5 review, U/V results and limits, teacher/KD audit, and project decision."
+    },
+    {
+      "id": "uv-stage-sources",
+      "paths": [
+        "docs/stage_reviews/D2-A-R7-UV_COMPREHENSIVE_REVIEW.md",
+        "docs/stage_reviews/D2-A-R7-S_review.md",
+        "docs/stage_reviews/D2-A-R7-T_review.md",
+        "experiments/D2-A-R7-UV/master_protocol.md",
+        "experiments/D2-A-R7-UV/U6/",
+        "experiments/D2-A-R7-UV/V1/",
+        "experiments/D2-A-R7-UV/V2/",
+        "experiments/D2-A-R7-UV/V3/"
+      ],
+      "status": "direct_read_at_required_snapshot_and_reaudited_in_W",
+      "role": "Frozen U/V protocols, training/metrics, S/T/UV reviews, and W-audited U/V result lineage."
+    },
+    {
+      "id": "historic-stage-reviews",
+      "paths": [
+        "docs/stage_reviews/P0_final_review.md",
+        "docs/stage_reviews/P0-E007_review.md",
+        "docs/stage_reviews/P1-A-E001_review.md",
+        "docs/stage_reviews/D0_review.md",
+        "docs/stage_reviews/D1-E001_review.md",
+        "docs/stage_reviews/D1-E002_review.md",
+        "docs/stage_reviews/D0-D1_overall_report.md",
+        "docs/stage_reviews/D2-A-R3_review.md",
+        "docs/stage_reviews/D2-A-R4_review.md",
+        "docs/stage_reviews/D2-A-R5A_review.md",
+        "docs/stage_reviews/D2-A-R5C_review.md",
+        "docs/stage_reviews/D2-A-R6G_review.md",
+        "docs/stage_reviews/D2-A-R7-S_review.md"
+      ],
+      "status": "direct_read_or_referenced_through_W_audit",
+      "role": "Primary stage outcomes and qualified historic claims; each synthesis row retains its specific source path."
+    },
+    {
+      "id": "historical-cross-stage-matrices",
+      "paths": [
+        "experiments/D2-A-R7/unified_performance_matrix.csv",
+        "experiments/D2-A-R7-S/S2/all_models_l0_l1_capability_matrix.csv",
+        "experiments/D2-A-R7-S/S5/teacher_qualification_matrix.csv",
+        "experiments/D2-A-R7-S/S6/charter_question_evidence_matrix.csv"
+      ],
+      "status": "direct_read_or_audited_by_R7-S_and_W",
+      "role": "Reused cross-stage tables; not recomputed where W/S audits already supply the evidence."
+    },
+    {
+      "id": "missing-r7c-analysis",
+      "path": "experiments/D2-A-R7/R7-C/analysis.md",
+      "status": "missing_at_W0_baseline",
+      "substitute": "docs/research/D2-A-R7_ENGINEERING_REFERENCE.md",
+      "role": "Missing source is preserved as missing; substitute is a traceable engineering reference and is not represented as the missing analysis."
+    },
+    {
+      "id": "external-package",
+      "path": "GMTI_APX15_CoreX_Int16_20261014/ (main worktree, untracked owner-supplied material)",
+      "status": "owner_reported_read_only_context",
+      "role": "W3 source/version/platform qualification context only; package not copied, built, or run in this task."
+    },
+    {
+      "id": "external-review-reply",
+      "path": "Prior U/V external review reply body",
+      "status": "not_in_repository",
+      "role": "Not treated as project evidence; only repository-bound result sources are used."
+    }
+  ]
+}

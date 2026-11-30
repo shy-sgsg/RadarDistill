@@ -1,0 +1,56 @@
+{
+  "snapshot_date": "2026-11-30",
+  "active_worktree": {
+    "path": "/tmp/RadarDistill-research-pivot-phase-ab",
+    "branch": "codex/research-pivot-phase-ab",
+    "head": "58501d0b926e3ee18308703e91a14d667b19f9ea",
+    "base_branch": "codex/d2-a-r7-w",
+    "preexisting_changes_in_worktree": false
+  },
+  "evidence_versions": {
+    "formal_charter": "v1.4; unchanged at evidence head",
+    "uv_named_snapshot": "0b0510ce72f8e0b970d65e2cf60a1d6ff76c325c",
+    "uv_results_base": "8e56d49cfe55bf1790b74d4ef2546b8a00e815a7",
+    "latest_w_evidence": "58501d0b926e3ee18308703e91a14d667b19f9ea",
+    "relationship": "W is the later evidence review that reuses and audits U/V; the named U/V snapshot remains a required historical source."
+  },
+  "protected_main_worktree": {
+    "path": "/home/shy/AIR/SAR+AI/project/RadarDistill",
+    "branch": "main",
+    "head": "7ed6187b39df23ebf5a72f3c3932a4aa52971b93",
+    "tracked_modifications": [
+      "tests/test_d2a_r7_performance_matrix.py"
+    ],
+    "untracked_top_level_status_entries": 1,
+    "untracked_nested_paths_reported_by_git": 827,
+    "handling": "Preserved in place; no cleanup, staging, or edits."
+  },
+  "worktrees_observed": [
+    {
+      "branch": "main",
+      "head": "7ed6187b39df23ebf5a72f3c3932a4aa52971b93"
+    },
+    {
+      "branch": "codex/d2-a-r7-uv",
+      "head": "0b0510ce72f8e0b970d65e2cf60a1d6ff76c325c"
+    },
+    {
+      "branch": "codex/d2-a-r7-w",
+      "head": "58501d0b926e3ee18308703e91a14d667b19f9ea"
+    },
+    {
+      "branch": "d2a-r7-t",
+      "head": "6942b3d5eefcd73cce496ca831f4bf19d1f90ac2"
+    },
+    {
+      "branch": "codex/research-pivot-phase-ab",
+      "head": "58501d0b926e3ee18308703e91a14d667b19f9ea"
+    }
+  ],
+  "execution_status_at_baseline": {
+    "phase_a": "NOT_STARTED",
+    "phase_b_dataset_run": "NOT_STARTED",
+    "public_raw_data_committed": false,
+    "push_authorized": false
+  }
+}
