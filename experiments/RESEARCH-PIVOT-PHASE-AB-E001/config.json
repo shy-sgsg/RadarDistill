@@ -1,0 +1,172 @@
+{
+  "experiment_id": "RESEARCH-PIVOT-PHASE-AB-E001",
+  "protocol_version": "1.0-frozen-before-fit",
+  "public_data_status": "NOT_RUN",
+  "dataset": {
+    "name": "Synthetic four-sensor condition-monitoring fallback",
+    "source_type": "generated, non-radar; no external measurement data",
+    "cycles": 2400,
+    "independent_run_groups": 120,
+    "cycles_per_run": 20,
+    "samples_per_cycle": 60,
+    "sampling_rate_hz": {
+      "pressure_kpa": 1.0,
+      "bearing_temp_c": 1.0,
+      "flow_l_min": 1.0,
+      "vibration_mm_s": 1.0
+    },
+    "raw_shape": [
+      "cycles",
+      4,
+      60
+    ],
+    "data_seed": 20261130,
+    "label_order": {
+      "0": "stable (neither synthetic stress threshold exceeded)",
+      "1": "single_component_fault (exactly one threshold exceeded)",
+      "2": "compound_fault (both thresholds exceeded)"
+    },
+    "label_threshold": 0.75,
+    "feature_exclusions": [
+      "latent stresses",
+      "run group identifier",
+      "cycle index",
+      "profile/stability metadata",
+      "virtual channels"
+    ]
+  },
+  "split": {
+    "unit": "whole independent run groups",
+    "seed": 20261201,
+    "run_group_counts": {
+      "train": 84,
+      "validation": 18,
+      "test": 18
+    },
+    "sample_counts": {
+      "train": 1680,
+      "validation": 360,
+      "test": 360
+    },
+    "assignments_file": "split_assignments.csv",
+    "group_overlap_allowed": false,
+    "test_label_use_before_fit": "support/coverage counts only",
+    "sealed_test_archive": "/tmp/RadarDistill-phase-b/E001/runtime/sealed_test.npz",
+    "train_validation_archive": "/tmp/RadarDistill-phase-b/E001/runtime/train_validation.npz"
+  },
+  "feature_extraction": {
+    "source_channels": [
+      "pressure_kpa",
+      "bearing_temp_c",
+      "flow_l_min",
+      "vibration_mm_s"
+    ],
+    "summaries_per_channel": [
+      "mean",
+      "sample_standard_deviation",
+      "least_squares_slope_over_cycle",
+      "peak_to_peak_range"
+    ],
+    "feature_count": 16,
+    "scaler": "StandardScaler fit on each training subset only"
+  },
+  "models": {
+    "statistical_reference": {
+      "name": "multinomial LogisticRegression",
+      "C": 1.0,
+      "solver": "lbfgs",
+      "max_iter": 1000,
+      "tol": 1e-05,
+      "class_weight": null
+    },
+    "small_mlp": {
+      "name": "MLPClassifier",
+      "hidden_layer_sizes": [
+        16
+      ],
+      "activation": "relu",
+      "solver": "adam",
+      "alpha": 0.0001,
+      "learning_rate_init": 0.001,
+      "batch_size": 64,
+      "shuffle": true,
+      "train_seeds": [
+        11,
+        29,
+        47
+      ]
+    },
+    "medium_mlp": {
+      "name": "MLPClassifier",
+      "hidden_layer_sizes": [
+        64,
+        32
+      ],
+      "activation": "relu",
+      "solver": "adam",
+      "alpha": 0.0001,
+      "learning_rate_init": 0.001,
+      "batch_size": 64,
+      "shuffle": true,
+      "train_seeds": [
+        11,
+        29,
+        47
+      ]
+    },
+    "parameter_counts_including_bias": {
+      "logistic": 51,
+      "small_mlp": 323,
+      "medium_mlp": 3267
+    }
+  },
+  "training": {
+    "maximum_epochs": 120,
+    "validation_frequency_epochs": 1,
+    "patience_epochs": 20,
+    "checkpoint_rule": "highest validation macro-F1; ties choose lower validation NLL; remaining ties choose earliest epoch",
+    "sample_size_curve": {
+      "architecture": "medium_mlp",
+      "fractions_of_training_run_groups": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "nested_within_seed": true,
+      "seeds": [
+        11,
+        29,
+        47
+      ]
+    },
+    "subset_group_order": "per seed, NumPy default_rng(81000 + seed) permutation of training run groups; first 25%, 50%, or 100%",
+    "updates_per_epoch": "ceil(training sample count / 64)",
+    "examples_seen": "training sample count multiplied by completed epochs",
+    "final_test_access": "only the separate final analysis script after every checkpoint and model-selection decision is fixed"
+  },
+  "metrics": {
+    "primary": "macro-F1",
+    "secondary": [
+      "accuracy",
+      "class recall",
+      "confusion matrix",
+      "negative log-likelihood",
+      "multiclass Brier score",
+      "top-label ECE with 10 fixed equal-width bins"
+    ],
+    "uncertainty": "95% percentile interval from 1000 bootstrap resamples of held-out run groups, seed 9701"
+  },
+  "resources": {
+    "device": "CPU only",
+    "parallelism": "one process; one BLAS thread",
+    "max_wall_time_seconds": 1800,
+    "max_peak_ram_bytes": 1073741824,
+    "external_dependencies_added": false
+  },
+  "stopping_rules": [
+    "stop an individual MLP run after 20 epochs without validation checkpoint improvement or at 120 epochs, whichever occurs first",
+    "stop the benchmark if any split lacks a target class, any feature or target is non-finite, or an implementation error prevents the frozen model from running",
+    "do not change the split, feature set, model, budget, checkpoint criterion, or metrics after any fit begins",
+    "do not tune on final test results; test is evaluated once in the final analysis script"
+  ]
+}

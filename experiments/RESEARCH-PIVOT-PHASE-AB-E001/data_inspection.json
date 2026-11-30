@@ -1,0 +1,89 @@
+{
+  "source_type": "synthetic_sensor_fallback",
+  "raw_data_path": "/tmp/RadarDistill-phase-b/E001/raw/synthetic_sensor_cycles.npz",
+  "training_validation_archive": "/tmp/RadarDistill-phase-b/E001/runtime/train_validation.npz",
+  "sealed_test_archive": "/tmp/RadarDistill-phase-b/E001/runtime/sealed_test.npz",
+  "public_uci_status": "NOT_RUN",
+  "inspection_stage": "pre_fit_label_support_and_schema_only",
+  "data_seed": 20261130,
+  "raw_shape": [
+    2400,
+    4,
+    60
+  ],
+  "raw_dtype": "float32",
+  "sample_count": 2400,
+  "run_group_count": 120,
+  "cycles_per_run": 20,
+  "sensor_names": [
+    "pressure_kpa",
+    "bearing_temp_c",
+    "flow_l_min",
+    "vibration_mm_s"
+  ],
+  "sampling_rate_hz": {
+    "pressure_kpa": 1.0,
+    "bearing_temp_c": 1.0,
+    "flow_l_min": 1.0,
+    "vibration_mm_s": 1.0
+  },
+  "missing_raw_values": 0,
+  "missing_engineered_values": 0,
+  "engineered_feature_names": [
+    "pressure_kpa_mean",
+    "pressure_kpa_std",
+    "pressure_kpa_slope",
+    "pressure_kpa_range",
+    "bearing_temp_c_mean",
+    "bearing_temp_c_std",
+    "bearing_temp_c_slope",
+    "bearing_temp_c_range",
+    "flow_l_min_mean",
+    "flow_l_min_std",
+    "flow_l_min_slope",
+    "flow_l_min_range",
+    "vibration_mm_s_mean",
+    "vibration_mm_s_std",
+    "vibration_mm_s_slope",
+    "vibration_mm_s_range"
+  ],
+  "engineered_feature_shape": [
+    2400,
+    16
+  ],
+  "label_order": {
+    "0": "stable",
+    "1": "single_component_fault",
+    "2": "compound_fault"
+  },
+  "stability_semantics": "No steady-state flag is generated. Label 0 means neither synthetic component stress exceeds its threshold; this is not an observed machine stabilization label.",
+  "label_counts": {
+    "stable": 697,
+    "single_component_fault": 1199,
+    "compound_fault": 504
+  },
+  "split_group_counts": {
+    "train": 84,
+    "validation": 18,
+    "test": 18
+  },
+  "split_label_support_counts": {
+    "train": {
+      "stable": 479,
+      "single_component_fault": 837,
+      "compound_fault": 364
+    },
+    "validation": {
+      "stable": 112,
+      "single_component_fault": 183,
+      "compound_fault": 65
+    },
+    "test": {
+      "stable": 106,
+      "single_component_fault": 179,
+      "compound_fault": 75
+    }
+  },
+  "split_unit": "whole independent run groups; no group crosses splits",
+  "model_fits_performed": 0
+}

@@ -1,0 +1,111 @@
+{
+  "experiment_id": "RESEARCH-PIVOT-PHASE-AB-E001",
+  "retrieval_summary_recorded_at_utc": "2026-11-30 10:34:41",
+  "selected_public_source": {
+    "name": "Condition monitoring of hydraulic systems",
+    "repository": "UCI Machine Learning Repository",
+    "url": "https://archive.ics.uci.edu/dataset/447/condition%2Bmonitoring%2Bof%2Bhyd",
+    "doi": "10.24432/C5CW21",
+    "citation": "Helwig, N., Pignanelli, E., & Schtze, A. (2015). Condition monitoring of hydraulic systems [Dataset]. UCI Machine Learning Repository.",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "official_page_facts": {
+      "cycles": 2205,
+      "advertised_archive_filename": "condition+monitoring+of+hydraulic+systems.zip",
+      "advertised_archive_size": "73.1 MB",
+      "page_displayed_file_rows": [
+        {
+          "name": "PS1.txt",
+          "displayed_size": "87.2 MB"
+        },
+        {
+          "name": "EPS1.txt",
+          "displayed_size": "83.4 MB"
+        },
+        {
+          "name": "PS2.txt",
+          "displayed_size": "78.6 MB"
+        },
+        {
+          "name": "PS6.txt",
+          "displayed_size": "74.3 MB"
+        },
+        {
+          "name": "PS5.txt",
+          "displayed_size": "74.2 MB"
+        }
+      ],
+      "note": "The displayed file rows are source-page metadata only. No file was downloaded; the exact full file list and local byte sizes are unavailable.",
+      "sensor_matrix_description": "The official page describes raw cycle-by-time matrices and profile.txt; the complete file inventory was not retrieved.",
+      "page_file_table_entry_count": 20,
+      "sensor_channels_and_sampling_rates": {
+        "PS1-PS6_pressure_bar": 100,
+        "EPS1_motor_power_W": 100,
+        "FS1-FS2_volume_flow_l_min": 10,
+        "TS1-TS4_temperature_C": 1,
+        "VS1_vibration_mm_s": 1,
+        "CE_cooling_efficiency_virtual": 1,
+        "CP_cooling_power_virtual": 1,
+        "SE_efficiency_factor_virtual": 1
+      },
+      "profile_target_columns": [
+        "cooler_condition_percent",
+        "valve_condition_percent",
+        "internal_pump_leakage_0_1_2",
+        "accumulator_pressure_bar",
+        "stable_flag_0_1"
+      ]
+    },
+    "status": "NOT_RUN",
+    "retrieval_attempts": [
+      {
+        "method": "official UCI download link through web retrieval",
+        "url": "https://archive.ics.uci.edu/static/public/447/condition%2Bmonitoring%2Bof%2Bhydraulic%2Bsystems.zip",
+        "result": "blocked",
+        "blocker": "The browser retrieval endpoint rejected the 73.1 MB archive after a 4,194,305-byte content-length limit."
+      },
+      {
+        "method": "local curl to official UCI download link",
+        "command": "curl -L --fail --show-error --max-time 90 -o /tmp/uci-hydraulic.zip 'https://archive.ics.uci.edu/static/public/447/condition%2Bmonitoring%2Bof%2Bhydraulic%2Bsystems.zip'",
+        "result": "failed",
+        "blocker": "curl could not connect to configured proxy 127.0.0.1:7897; no archive bytes were received."
+      }
+    ],
+    "downloaded_files": [],
+    "raw_file_hashes": "not recorded; not needed for this task"
+  },
+  "fallback": {
+    "type": "synthetic_non_radar_sensor_data",
+    "status": "GENERATED_AND_INSPECTED",
+    "generator": "src/radardistill/research_pivot/benchmark.py::generate_synthetic_cycles",
+    "generator_script": "scripts/research_pivot_phase_ab/generate_synthetic_sensor_data.py",
+    "seed": 20261130,
+    "generated_files": [
+      {
+        "path": "/tmp/RadarDistill-phase-b/E001/raw/synthetic_sensor_cycles.npz",
+        "role": "generated raw sensor data",
+        "size_bytes": 2075493,
+        "version_control": "excluded; stored under /tmp"
+      },
+      {
+        "path": "/tmp/RadarDistill-phase-b/E001/raw/synthetic_sensor_cycles.metadata.json",
+        "role": "generated data metadata",
+        "size_bytes": 612,
+        "version_control": "excluded; stored under /tmp"
+      },
+      {
+        "path": "/tmp/RadarDistill-phase-b/E001/runtime/train_validation.npz",
+        "role": "training and validation data; external to Git",
+        "size_bytes": 1764793,
+        "version_control": "excluded; stored under /tmp"
+      },
+      {
+        "path": "/tmp/RadarDistill-phase-b/E001/runtime/sealed_test.npz",
+        "role": "sealed final test data; external to Git",
+        "size_bytes": 312206,
+        "version_control": "excluded; stored under /tmp"
+      }
+    ],
+    "task": "three-state condition classification derived from two latent component-stress thresholds",
+    "limitation": "This is a controlled simulation, not measured industrial or radar data; any conclusion is limited to this data-generating model."
+  }
+}

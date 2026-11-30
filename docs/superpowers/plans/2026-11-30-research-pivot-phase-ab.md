@@ -121,13 +121,13 @@
 
 **Interfaces:** Consumes the official UCI hydraulic archive/metadata. Produces a versioned raw-file manifest, label-only counts, engineered per-cycle feature schema, deterministic split IDs/groups, and a frozen config for Task 6. Raw files are stored outside Git.
 
-- [ ] Fetch the official public dataset or record `NOT_RUN` with the exact blocker; record source URL, DOI, license, retrieval time, file names, and sizes. If it cannot be obtained, use a separately specified, non-radar synthetic sensor task and keep the public-data result `NOT_RUN`. Do not add hashes because they are not needed for this task.
-- [ ] Inspect cycle and profile metadata, raw sensor shapes/rates, label counts/order, missingness, and stability semantics before any model fit.
-- [ ] Define a physical-sensor-only feature set shared by both methods; exclude virtual fields, profile labels other than the pump-leakage target, cycle index, and stability metadata as predictors.
-- [ ] Freeze task, cycle/block split with adjacency protection, seeds, logistic reference, Small/Medium MLPs, max epochs, checkpoint rule, training-size subsets, metrics, resource budget, and stopping rules after label-only inspection and before any fit.
-- [ ] Store split assignments and protocol/config; ensure test labels are only used for support/coverage checks pre-fit and test predictions/metrics are not opened before the analysis script’s final evaluation step.
-- [ ] Check: review the frozen protocol against goal objective §B1 and ensure the experiment directory contains protocol/config before any model fitting begins.
-- [ ] Commit only source code and protocol/config/metadata; never add raw sensor data or cache files. Message: `exp: freeze public hydraulic benchmark protocol`.
+- [x] Fetch the official public dataset or record `NOT_RUN` with the exact blocker; record source URL, DOI, license, retrieval time, file names, and sizes. If it cannot be obtained, use a separately specified, non-radar synthetic sensor task and keep the public-data result `NOT_RUN`. Do not add hashes because they are not needed for this task.
+- [x] Inspect cycle and profile metadata, raw sensor shapes/rates, label counts/order, missingness, and stability semantics before any model fit.
+- [x] Define a physical-sensor-only feature set shared by both methods; exclude virtual fields, profile labels other than the pump-leakage target, cycle index, and stability metadata as predictors.
+- [x] Freeze task, cycle/block split with adjacency protection, seeds, logistic reference, Small/Medium MLPs, max epochs, checkpoint rule, training-size subsets, metrics, resource budget, and stopping rules after label-only inspection and before any fit.
+- [x] Store split assignments and protocol/config; ensure test labels are only used for support/coverage checks pre-fit and test predictions/metrics are not opened before the analysis script’s final evaluation step.
+- [x] Check: review the frozen protocol against goal objective §B1 and ensure the experiment directory contains protocol/config before any model fitting begins.
+- [x] Commit only source code and protocol/config/metadata; never add raw sensor data or cache files. Message: `exp: freeze public hydraulic benchmark protocol`.
 
 ### Task 6: B2 baseline fits and B3 learning/generalization diagnosis
 
