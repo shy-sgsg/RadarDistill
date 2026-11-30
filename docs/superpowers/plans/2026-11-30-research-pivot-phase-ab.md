@@ -180,11 +180,11 @@
 
 **Interfaces:** Consumes the committed Tasks 1–7 package. Binds the review request to the fixed result commit SHA and names the exact charter, proposal, report, protocols, result artifacts, figures, and stage records.
 
-- [ ] Confirm every Phase A–B work item is complete or explicitly marked `NOT_RUN`/`NOT_VERIFIED` with evidence and blocker.
-- [ ] Write the final review request once, beginning with a request to read the specified v1.4 charter and separate v1.5 proposal; include the ten required review questions from the goal objective.
-- [ ] Include the fixed result commit SHA, paths, and evidence boundaries; do not ask the reviewer to infer results from branch history.
-- [ ] Check: verify every referenced path exists at the bound SHA and the request is the only Phase A–B review request created in this work package.
-- [ ] Commit the request with message `docs: add final phase AB review request`.
+- [x] Confirm every Phase A–B work item is complete or explicitly marked `NOT_RUN`/`NOT_VERIFIED` with evidence and blocker.
+- [x] Write the final review request once, beginning with a request to read the specified v1.4 charter and separate v1.5 proposal; include the ten required review questions from the goal objective.
+- [x] Include the fixed result commit SHA, paths, and evidence boundaries; do not ask the reviewer to infer results from branch history.
+- [x] Check: verify every referenced path exists at the bound SHA and the request is the only Phase A–B review request created in this work package.
+- [x] Commit the request with message `docs: add final phase AB review request`.
 
 ## Completion mapping
 
