@@ -47,13 +47,13 @@
 
 **Interfaces:** Consumes the governing goal objective, v1.4 charter and current dynamic research docs, W0 inventory, W1–W5 evidence/reviews, U/V snapshot, and historical P0/P1/D0/D1/D2-A source reports. Produces source paths/commit identifiers and bounded evidence statements for Tasks 2–4.
 
-- [ ] Record this worktree’s branch/HEAD/status, the protected dirty main checkout, the U/V SHA, W SHA, and W0’s missing R7-C analysis with the documented substitute; make no claims about unread files.
-- [ ] Create source manifests that distinguish read, linked-only, missing, and owner-reported evidence.
-- [ ] Summarize each historical phase from P0 through R7-W: question, protocol, method, supervision, split/metric semantics, result, protections, decision, and unresolved causes.
-- [ ] Build route and hypothesis matrices with explicit source links, evidence class, and old Q1–Q10 mapping where available.
-- [ ] Summarize architecture families, teacher types, sample exposure, optimizer updates, seeds, budgets, and limitations by phase without filling gaps from inference.
-- [ ] Check: parse the JSON manifests with `python -m json.tool`; manually trace every quantitative claim in the synthesis to its source artifact.
-- [ ] Commit the reviewed A0–A1 package and this plan/spec with message `docs: record phase AB evidence baseline`.
+- [x] Record this worktree’s branch/HEAD/status, the protected dirty main checkout, the U/V SHA, W SHA, and W0’s missing R7-C analysis with the documented substitute; make no claims about unread files.
+- [x] Create source manifests that distinguish read, linked-only, missing, and owner-reported evidence.
+- [x] Summarize each historical phase from P0 through R7-W: question, protocol, method, supervision, split/metric semantics, result, protections, decision, and unresolved causes.
+- [x] Build route and hypothesis matrices with explicit source links, evidence class, and old Q1–Q10 mapping where available.
+- [x] Summarize architecture families, teacher types, sample exposure, optimizer updates, seeds, budgets, and limitations by phase without filling gaps from inference.
+- [x] Check: parse the JSON manifests with `python -m json.tool`; manually trace every quantitative claim in the synthesis to its source artifact.
+- [x] Commit the reviewed A0–A1 package and this plan/spec with message `docs: record phase AB evidence baseline`.
 
 ### Task 2: A2 failure attribution and A3 knowledge-transfer audit
 
@@ -67,12 +67,12 @@
 
 **Interfaces:** Consumes Task 1 matrices. Uses goal objective §A2’s ten category definitions and four evidence levels verbatim; uses source-level evidence from W3 and historical KD protocols/results.
 
-- [ ] For every important historical experiment from P0 through R7-W, cover the relevant F1–F10 categories and record direct evidence, supported explanations, explanations not supported, unresolved alternatives, evidence strength, and continue/stop implication; use `NOT_EVALUATED` where a category was not studied.
-- [ ] Assign `CONFIRMED`, `SUPPORTED`, `INCONCLUSIVE`, or `CONTRADICTED` only to a bounded claim; mark absent/untested chains as `NOT_EVALUATED` or `NOT_VERIFIED` instead of calling them negative results.
-- [ ] Separate teacher task ability, knowledge correctness/reliability, student transfer, and final student benefit; audit true-label, teacher-label, joint/auxiliary, and Oracle comparisons independently.
-- [ ] Preserve W’s event-semantics correction and all U/V protected metrics and failure gates.
-- [ ] Check: reconcile each matrix row against its cited protocol/result/review, then check the full row set covers F1–F10 and the six objective KD questions.
-- [ ] Commit the reviewed A2–A3 package with message `docs: audit failure mechanisms and knowledge transfer`.
+- [x] For every important historical experiment from P0 through R7-W, cover the relevant F1–F10 categories and record direct evidence, supported explanations, explanations not supported, unresolved alternatives, evidence strength, and continue/stop implication; use `NOT_EVALUATED` where a category was not studied.
+- [x] Assign `CONFIRMED`, `SUPPORTED`, `INCONCLUSIVE`, or `CONTRADICTED` only to a bounded claim; mark absent/untested chains as `NOT_EVALUATED` or `NOT_VERIFIED` instead of calling them negative results.
+- [x] Separate teacher task ability, knowledge correctness/reliability, student transfer, and final student benefit; audit true-label, teacher-label, joint/auxiliary, and Oracle comparisons independently.
+- [x] Preserve W’s event-semantics correction and all U/V protected metrics and failure gates.
+- [x] Check: reconcile each matrix row against its cited protocol/result/review, then check the full row set covers F1–F10 and the six objective KD questions.
+- [x] Commit the reviewed A2–A3 package with message `docs: audit failure mechanisms and knowledge transfer`.
 
 ### Task 3: A4 primary-source literature review
 
@@ -83,11 +83,11 @@
 
 **Interfaces:** Consumes Tasks 1–2 evidence gaps and the six required named works in goal objective §A4. Produces claim-to-paper and applicability boundaries for Task 4.
 
-- [ ] Review five directions: algorithm unrolling/physics bias; amortized and simulation-based inference; KD optimization/capacity; uncertainty transfer/calibration; progressive learning/teacher assistants.
-- [ ] Include Hinton, Stanton, Mirzadeh, Monga, Shlezinger, and Wehenkel 2025 plus directly relevant original follow-up work, using primary papers, formal proceedings, or author-hosted originals.
-- [ ] Record publication details, scientific question, method, task, actual evidence, boundary, relationship to this project’s hypotheses, and the gap between established and proposed contributions.
-- [ ] Check: open each cited source and verify the paper identity, venue/year, and every literature-derived claim against the primary text; label inaccessible or unverified details.
-- [ ] Commit the reviewed A4 package with message `docs: review primary literature for research pivot`.
+- [x] Review five directions: algorithm unrolling/physics bias; amortized and simulation-based inference; KD optimization/capacity; uncertainty transfer/calibration; progressive learning/teacher assistants.
+- [x] Include Hinton, Stanton, Mirzadeh, Monga, Shlezinger, and Wehenkel 2025 plus directly relevant original follow-up work, using primary papers, formal proceedings, or author-hosted originals.
+- [x] Record publication details, scientific question, method, task, actual evidence, boundary, relationship to this project’s hypotheses, and the gap between established and proposed contributions.
+- [x] Check: open each cited source and verify the paper identity, venue/year, and every literature-derived claim against the primary text; label inaccessible or unverified details.
+- [x] Commit the reviewed A4 package with message `docs: review primary literature for research pivot`.
 
 ### Task 4: A5 separate v1.5 proposal and Phase C–G route
 
