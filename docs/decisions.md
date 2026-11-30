@@ -1,3 +1,9 @@
+## 2026-11-30：D2-A-R7-W裁决 REFINE；动态路线优先方向D
+
+- **证据：** W1明确correct-associated与连续估计Joint使用不同误差和事件，不存在严格包含关系；U6 UFFT的L1主端点通过但条件Pfa偏高；V3 UFFT→L3冻结主门与Range保护失败；V-DPCA关联改善依赖SNR/场景且低SNRJoint近零。W3没有找到当前静止杂波域完成运行资格、困难任务/连续参数保护、软知识质量及匹配学生收益链的教师。D1-E001的正蒸馏结果限于单目标AWGN；`Pfa_cell=1e-6`未验证。
+- **决定：** 总纲v1.4保持不变；动态证据叙事优先转向方向D（能力边界、评价语义和适用性）。方向B保留为有界机制假设；方向C暂停为当前实验主线；U-RawDense、UFFT→L3、受测K3/K2-local教学及T001候选按已冻结证据停止。
+- **边界：** 不据此开展新训练、KD、算法开发、盲测、真实回波或生产链更改；需独立审查方向D的科研新颖性。详细证据见[W4裁决](research/D2-A-R7-W_RESEARCH_DIRECTION_DECISION.md)和[综合报告](stage_reviews/D2-A-R7-W_COMPREHENSIVE_REVIEW.md)。
+
 ## 2026-11-29：完成 D2-A-R7-U/V V3 独立评价与 V4 综合归档
 
 - **冻结门与结果：** V3 按 V1.0 的新身份、CAL/VER/H1 分割、checkpoint、阈值规则和统计门完成 L2/L3 评价。U-FFTDense−B1 在 L3 recalibrated CPI-Pfa 0.01、−10 dB correct-associated Pd 差 `+0.000326`（paired 95% CI `[0,+0.000814]`），未过 `+0.02` 主门；all-H1 Range RMSE ratio `1.09740`，CI上界`1.10866`超1.10保护。pooled H0 exact区间覆盖0.01不改变迁移失败结论。

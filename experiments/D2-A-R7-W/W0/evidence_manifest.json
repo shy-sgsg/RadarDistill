@@ -1,0 +1,15 @@
+{
+  "task": "D2-A-R7-W",
+  "snapshot_commit": "8e56d49cfe55bf1790b74d4ef2546b8a00e815a7",
+  "review_request_commit": "0b0510ce72f8e0b970d65e2cf60a1d6ff76c325c",
+  "review_request_parent": "8e56d49cfe55bf1790b74d4ef2546b8a00e815a7",
+  "charter_version": "v1.4",
+  "charter_blob_sha256": "89f22ae95ee050269f1af21ce2ee44204c9207a2",
+  "evidence_inventory": "experiments/D2-A-R7-W/W0/evidence_inventory.csv",
+  "inventory_record_count": 185,
+  "present_count": 184,
+  "missing_count": 1,
+  "inputs_are_read_only": true,
+  "workspace_note": "W worktree is based on the U/V review-request commit; main workspace has modified tests and untracked user-owned data. W audit has not modified main workspace.",
+  "excluded": "No historical raw IQ, training cache, or external software source was copied into W."
+}

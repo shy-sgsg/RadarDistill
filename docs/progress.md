@@ -850,3 +850,12 @@ R7-U能力分析由 scripts/build_d2a_r7uv_u6.py 从U5冻结输出生成六张�
 - **冻结入口与失败阶段：** V3仍使用V1.0独立身份（H0-CAL/H0-VER各49,152 CPI，H1-DEV 18,432 CPI）。首轮在H0-CAL exact-score memmap写入期间退出135（SIGBUS）；最后记录1,300/1,536 batches、41,600/49,152 CPI。未生成thresholds.json，H0-VER和H1-DEV没有开始，未读取任何V3性能结果。
 - **失败保全与诊断：** 原始run manifest、identity/checkpoint引用、六个partial NPY头与逻辑/allocated大小记录于[`V3/failed_attempt_01/`](../experiments/D2-A-R7-UV/V3/failed_attempt_01/)。`/tmp`是启用usrquota的8,034,988,032-byte tmpfs；故障后全局仍有1,607,000,064 bytes可用，紧随其后的sandbox创建`/tmp/.git`失败并报`Quota exceeded`。这与file-backed memmap在per-user tmpfs quota/resource exhaustion下收到SIGBUS一致；quota CLI和kernel fault record不可用，因此不声称具体hard limit已直接测得。仅在确认owner为本任务后，归档元数据并移除不可续用的partial score scratch；没有IQ落盘。
 - **技术修订与重放：** [`V3/implementation_amendment_01.json`](../experiments/D2-A-R7-UV/V3/implementation_amendment_01.json)记录runner修订前后SHA。新增可选`--score-scratch-root`，默认仍为`/tmp`；V3改用ext4工作区内的`V3/runtime_scratch`，容量检查针对所选文件系统，run manifest绑定amendment SHA。Focused CLI检查在变更前因未知参数而失败，变更后显式路径与默认路径均通过。第一次重启调用随后在数据生成和CUDA预检前被V1 frozen-file hash guard拦截；该无数据preflight失败已单独记录，runner现仅在V3 amendment ID、V1基线源码/manifest SHA及amended源码SHA完全匹配时接受这一条runner差异，其他文件仍严格校验。重放从H0-CAL batch 1开始，使用同一identity、checkpoint、阈值算法、CAL/VER/H1分割和原迁移/保护门；不复用partial scores，不重训、不调阈值或改模型。V3仍未形成科研性能结果，完成后按原门判断。
+
+
+## 2026-11-30：完成 D2-A-R7-W W0–W5 证据闭环
+
+- **范围：** 只审查R7-U/V冻结结果与历史教师/KD材料，执行CPU逐场景事件重算和报告整理；没有新训练、IQ生成、模型推理、GPU、阈值修改或final blind。总纲v1.4保持不变。
+- **评价语义：** correct-associated采用所选原生离散峰，Joint采用阈值检测和R7-T连续估计门，两者非嵌套。U-RawDense在−10dB N=2,048时事件四象限为皆有35、仅关联0、仅Joint197、皆无1,816，解释了1.71%对11.33%的表面反序。
+- **实验结果：** U-FFTDense L1低SNR正确关联增益+0.11377（95%CI[+0.09862,+0.12891]）满足冻结主门，但条件CPI-Pfa=0.02609；V3 UFFT→L3主差+0.000326（[0,+0.000814]）未达+0.02，Range ratio上界1.10866失败。V-DPCA L3关联提高但−10dB Joint约0.00016，partial-overlap关联Pd为0。`Pfa_cell=1e-6`仍NOT_VERIFIED。
+- **教师与KD：** D1-E001保留为窄范围final-blind正例；当前D2-A静止杂波没有候选完成H0、困难任务/参数、知识质量和匹配学生迁移的完整资格链。R5-C/R6-G当前K3/K2-local分支停止，T001前置门失败后软图未评估，U/V为truth-only。
+- **动态判断：** 内部裁决REFINE，方向D作为当前证据叙事优先；B保留为条件机制问题，C暂停为实验主线，具体已失败候选按冻结结果停止。科研新颖性和后续方向待独立审查；本结论不授权训练或新算法。完整报告见[W综合研究报告](stage_reviews/D2-A-R7-W_COMPREHENSIVE_REVIEW.md)，机器证据见`experiments/D2-A-R7-W/`。

@@ -1,0 +1,60 @@
+{
+  "experiment": "D2-A-R7-W",
+  "overall_ruling": "REFINE",
+  "charter": {
+    "version": "1.4",
+    "blob_sha": "89f22ae95ee050269f1af21ce2ee44204c9207a2",
+    "changed": false
+  },
+  "basis": [
+    "U-FFTDense passes a narrow L1 low-SNR pooled-CPI endpoint but its frozen L3 migration gate fails.",
+    "U-RawDense fails the registered L1 gain gate.",
+    "V-DPCA-Dense has L3 association gains but low-SNR Joint and hard-scenario failures; the comparison has no separate frozen promotion gate.",
+    "D1-E001 C/D provide narrow historical final-blind KD evidence; current D2-A K3/K2-local teaching pilots do not show student gain, and T001 stopped before soft-map evaluation.",
+    "CPI Pfa and cell Pfa differ; Pfa_cell≈1e-6 is not verified."
+  ],
+  "direction_priority": {
+    "primary": "D",
+    "retain_conditional": "B",
+    "pause_as_experimental_mainline": "C",
+    "candidate_dispositions": {
+      "A": "stop current RawDense and UFFT-to-L3 candidate; no architecture expansion"
+    }
+  },
+  "teacher_qualification": {
+    "current_D2A_static_clutter_teacher": "NONE_QUALIFIED_THROUGH_FULL_CHAIN",
+    "historical_D1_exception": "APX15 FFT subchain only, D1 AWGN final-task KD scope"
+  },
+  "branch_dispositions": {
+    "U-RawDense": "STOP_CURRENT_CANDIDATE",
+    "U-FFTDense_to_L3": "STOP_FROZEN_MIGRATION_ROUTE",
+    "R5-C_K3_K2local_teaching": "STOP_CURRENT_CONTENT_BRANCH",
+    "R6-G_K3": "STOP_CURRENT_CONFIGURATION",
+    "T001_ACE_AMF": "STOP_AFTER_G1_G2_FAILURE",
+    "R7-B_DPCA": "KEEP_AS_SYNTHETIC_PHYSICS_COMPONENT_EVIDENCE",
+    "V-DPCA-Dense": "KEEP_AS_LOCAL_ASSOCIATION_EVIDENCE_ONLY"
+  },
+  "review_questions_answered": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q5",
+    "Q6",
+    "Q7",
+    "Q8",
+    "Q9",
+    "Q10"
+  ],
+  "evidence_restrictions": [
+    "No new training, IQ generation, model inference, or GPU work was performed.",
+    "No final blind or Pfa_cell≈1e-6 qualification exists.",
+    "External U/V review reply is not present in the repository and is not treated as repo evidence."
+  ],
+  "sources": [
+    "experiments/D2-A-R7-W/W2/analysis.md",
+    "experiments/D2-A-R7-W/W3/analysis.md",
+    "experiments/D2-A-R7-W/W4/RESEARCH_DIRECTION_DECISION.md",
+    "experiments/D2-A-R7-W/W4/hypothesis_evidence_matrix.csv"
+  ]
+}

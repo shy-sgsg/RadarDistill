@@ -1,13 +1,13 @@
 # RadarDistill 动态研究路线图
 
-**更新时间：** 2026-11-29
+**更新时间：** 2026-11-30
 **权威关系：** 长期使命见 [`RESEARCH_CHARTER.md`](RESEARCH_CHARTER.md)；简要状态见 [`CURRENT_STATUS.md`](CURRENT_STATUS.md)；历史指标和冻结门以对应 protocol、metrics 与阶段审查为准。
 
 ## 当前阶段
 
-**D2-A-R7-U/V（U0–U6、V0–V4）已完成。** U-FFTDense在L1 pooled CPI-Pfa 0.01、−10 dB较B1的正确关联Pd差为+0.11377（paired 95% CI [+0.09862,+0.12891]）；但−10 dB条件H0 CPI-Pfa为0.02609。V3独立L3 recalibrated migration主差仅+0.000326（95% CI [0,0.000814]），未达+0.02；Range RMSE ratio区间上界1.10866也超1.10保护，冻结UFFT clutter migration gate **FAIL**。V-DPCA-Dense在L3对B3和匹配V-FFT-Dense有配对 association 增益，但−10 dB Joint约0.00016，partial_overlap正确关联Pd为0，不能晋级为完整任务合格检测器。V3技术失败、amendment、阈值与保护门均保留原始记录；没有重训或改科学设置。完整综合证据见[`D2-A-R7-UV报告`](stage_reviews/D2-A-R7-UV_COMPREHENSIVE_REVIEW.md)及`experiments/D2-A-R7-UV/V4/`。研究总纲v1.4只读。
+**D2-A-R7-W（W0–W5）已完成，内部裁决REFINE。** W1确认correct-associated与连续估计Joint非嵌套；U6 L1的UFFT窄范围主门通过但−10 dB条件CPI-Pfa为0.02609；V3 UFFT→L3迁移主收益和Range保护失败；V-DPCA在L3有明显场景依赖关联增益但−10 dB Joint仅约0.00016；当前D2-A静止杂波域无候选完成完整教师资格链。方向D（能力边界、评价语义与适用性）优先作为现有证据叙事，方向B保留为条件机制假设，方向C暂停为实验主线。综合报告见[`D2-A-R7-W_COMPREHENSIVE_REVIEW.md`](stage_reviews/D2-A-R7-W_COMPREHENSIVE_REVIEW.md)，证据矩阵见`experiments/D2-A-R7-W/`。研究总纲v1.4未改。任何新实验、训练或外部审查之外的研究路线均须另行授权。
 
-## D2-A-R7-U/V 证据与后续优先级
+## D2-A-R7-U/V历史证据与W审查之前的优先级
 
 | 证据 | 结果 | 路线影响 |
 |---|---|---|
@@ -17,7 +17,7 @@
 | V3 matched DPCA-Dense mechanism | L3 association比B3/V-FFT高，低SNR Joint≈0.00016；partial-overlap association=0 | 保留受限机制证据，不将检测增益当完整任务成功 |
 | 工程/统计范围 | 独立H0-CAL/VER与H1-DEV、paired 2,000-scene bootstrap完成；CUDA资源和完整系统成本边界留档 | 无KD、final blind、真实回波或`10⁻⁶`资格结论 |
 
-**当前唯一建议优先任务（待新授权）：** 对 B1、B3 及候选 Dense 输出开展独立的 pre-KD teacher correctness/knowledge-value audit，分层检查 H0 虚警、target-near/关联、Range/Doppler、Joint 和软图与物理真值的对齐；只有存在同时满足预注册任务/分层保护的知识来源，才提出 matched truth-only、teacher-knowledge 与必要 truth-assisted 学生对照。该建议不是已冻结实验；当前不执行新训练或蒸馏。
+**W状态更新（2026-11-30）：** 上述pre-KD候选教师审计已作为D2-A-R7-W的W3完成。结论是当前静止杂波域无候选完成独立H0资格、困难格任务/连续参数保护、知识质量和匹配学生收益的完整链。W内部路线建议转为方向D证据叙事，并提交一次独立审查；新的教师、KD或学生实验仍须另行授权。
 
 **研究总纲 v1.4保持只读。** U/V总协议见 experiments/D2-A-R7-UV/master_protocol.md；U6/V0证据见 experiments/D2-A-R7-UV/U6/RESEARCH_REVIEW.md 与 V0/DECISION.json。
 
@@ -150,9 +150,9 @@ protocol v1.1 下完成 86,016 个唯一 synthetic L1 CPI；每个 −10/0/+10 d
 
 R6-F v1.0.2已在新独立场景上完成六链开发评价。B（CE-TCN原生检测与估计）相对A（B3+4×FFT）的C2+C3 joint差为`+0.57813`（99%配对CI `[+0.56141,+0.59397]`），但所有链都未通过C3六格familywise Pfa≤0.10绝对门。E（J1-J）也有较强任务结果；C/F在预测候选上的profile-ML Doppler误差严重，D受B3漏检限制。R6-F只产生单seed development证据，不含蒸馏或final blind；范围和限制见[`analysis.md`](../experiments/D2-A-R6/R6-F/analysis.md)及[`metrics.json`](../experiments/D2-A-R6/R6-F/metrics.json)。
 
-## 当前唯一优先任务
+## R7-U/V完成时的历史建议（2026-11-29，已由W复核）
 
-**D2-A-R7-U/V 完成后：** 先审计候选教师输出的任务正确性和知识价值，再决定是否值得进行新的知识迁移实验。R7-U/V 的现有证据不支持直接开展 KD：UFFT L3 migration gate失败，V-DPCA低SNR Joint接近零且partial-overlap association为0。新 audit 应在生成数据前冻结独立 H0 CAL/VER 与 H1、truth/teacher输出分离、分层门槛和停止规则；若没有教师同时满足虚警、困难组任务和连续参数保护，则停止当前候选教师分支。audit及后续学生训练均需单独授权；本轮 `Pfa_cell=1e-6` 未验证。
+**历史状态更新：** 该建议已在D2-A-R7-W W3落实为只读资格审查；结果是当前静止杂波域无合格教师。没有开展新的教师输出生成或学生训练，KD主线仍暂停；`Pfa_cell=1e-6`未验证。
 
 ## 后续依赖和阶段决策
 

@@ -1,8 +1,8 @@
 # 当前研究状态
 
-**更新日期：** 2026-11-29
-**工作分支：** codex/d2-a-r7-uv
-**当前执行任务：** 用户授权的 D2-A-R7-U/V 路线 U0–U6、V0–V4 与综合报告均已完成；唯一最终 ChatGPT 审查请求按 protocol 在单独提交中绑定本结果提交 SHA。U-FFTDense 在 L1 pooled CPI-Pfa 0.01、−10 dB 相对 B1 的正确关联 Pd 差为 +0.11377（paired 95% CI [+0.09862,+0.12891]），但 V3 独立 L3 migration gate 未过：主端点差 +0.000326（CI [0,0.000814]），Range RMSE ratio 上界 1.10866 超过 1.10。V-DPCA-Dense 在 L3 的次级关联检测比较有显著增益，但 −10 dB Joint 仅 0.00016，partial-overlap 关联 Pd 为 0；不提升为完整合格检测器。第一次 V3 H0-CAL memmap SIGBUS 与资源/quota 诊断、第一次 hash guard 拒绝均保留原记录；amendment 01 只把 scratch 移至 ext4，按同一身份、checkpoint、protocol 和 gate 从 batch 1 重放。实际结果与边界见 [`V3/analysis.md`](../experiments/D2-A-R7-UV/V3/analysis.md) 和[综合报告](stage_reviews/D2-A-R7-UV_COMPREHENSIVE_REVIEW.md)。
+**更新日期：** 2026-11-30
+**工作分支：** codex/d2-a-r7-w
+**当前执行任务：** 用户授权的 D2-A-R7-W（W0–W5）已完成，内部裁决 **REFINE**。W核实正确关联与连续估计Joint不互相包含；U-FFTDense的L1 pooled主门通过但条件虚警偏移，V3 UFFT→L3冻结迁移门失败，V-DPCA仅有场景依赖的关联收益；当前D2-A静止杂波域没有候选教师完成独立虚警、困难任务/连续参数、知识质量和匹配迁移的完整资格链。研究方向建议优先整理能力边界、评价语义与适用性；方向B保留为有边界机制假设，方向C暂停为实验主线，已失败具体候选停止。研究总纲v1.4保持不变。综合报告见[W阶段报告](stage_reviews/D2-A-R7-W_COMPREHENSIVE_REVIEW.md)，W0–W4证据见`experiments/D2-A-R7-W/`。唯一ChatGPT审查请求将在结果包本地提交后绑定该SHA单独提交；无推送授权。
 **训练与资源边界：** U 两臂在 AISAR RTX 3050 Laptop `cuda:0` 各完成 12,800 updates；V 两臂各完成 12,800 匹配更新，V3 独立评价完成 H0-CAL/H0-VER/H1-DEV，峰值 CUDA allocated/reserved 为 75,174,912/100,663,296 bytes。U/V 详细训练、split 和 stage-specific runtime 见各自 `training_summary.json`、`runtime.json` 与 V4 表 D。没有新增训练、KD、final blind、真实回波或 `Pfa_cell=1e-6` 资格实验。
 
 **R6-I阶段结果：** R6-I单斜率可观测尺度校正未通过P7准入：C3 pooled Pfa只下降`0.00905`（未达到0.01门），overall Pd差`−0.01921`（95% CI `[-0.02230,-0.01611]`，未通过非劣门），C3六格familywise虚警仍失败。校正使C3 pooled Pfa从`0.09985`降至`0.09080`，但SNR=10 dB三格Pfa升至`0.1742–0.1836`；因此总体改善掩盖逐格失稳。重算的13个指标组与保存值完全一致。详见[R6-I分析](../experiments/D2-A-R6/R6-I/analysis.md)与[阶段报告](stage_reviews/D2-A-R6I_review.md)。
@@ -13,13 +13,13 @@
 **R6-G训练与评价：** 三臂均在RTX 3050 Laptop `cuda:0`完成冻结的51,200 updates，FP32、有效batch64、microbatch4，无OOM。最佳验证checkpoint分别为43,200、43,200、46,400；训练曲线未证明51,200步之外的收敛极限。独立评价的H0 calibration/verification各120,000、H1 development 6,144，指标记录与配对预测已完成。owner-scoped清理移除14,641,188,309 bytes（13.636 GiB）的R6-G训练IQ与辅助响应缓存；整个项目目录现约1.3 GB（1.26 GiB），低于20 GiB。训练记录、checkpoint、scene manifest、预测、指标和分析保留；未触碰用户未跟踪源码包或其他阶段数据。
 **R6-H训练与评价：** G0/G1均通过。三臂使用51,200对训练场景、5,000对验证场景、有效batch64、microbatch4，每臂25,600 updates；各presence暴露819,200次、训练集平均重访16次。训练在AISAR环境RTX 3050 Laptop `cuda:0`顺序完成；训练耗时15.93/9.25/17.46小时。独立H0校准/验证各120,000、H1开发6,144。owner清理删除可重建缓存11,233,318,401 bytes（约10.46 GiB）；工作区实测约1,359,208,153 bytes（1.27 GiB）。训练记录、曲线、checkpoint、scene manifest、指标与分析保留，清理明细见[`cleanup.json`](../experiments/D2-A-R6/R6-H/cleanup.json)。
 **R6-I执行记录：** 固定seed808检查点和四个独立split按AISAR RTX 3050 Laptop `cuda:0` FP32推理；60,000 H0拟合、60,000 H0阈值校准、120,000 H0验证、6,144 H1开发，未训练、未生成final blind。预测文件完整，恢复指标时未重生成数据。汇总字段与分析字段问题已修复，12项定向测试通过；从缓存复算与保存的13组指标逐项完全一致。恢复细节见[`runtime_recovery.json`](../experiments/D2-A-R6/R6-I/runtime_recovery.json)。
-**当前与下一步：** D2-A-R7-U/V 结果包已完成，冻结 V3 UFFT migration gate 失败并停止当前迁移候选。唯一建议的后续研究工作是先为 B1、B3 或其他候选输出做独立教师正确性/知识价值审计；只有任务、分层虚警和连续参数保护通过后，再另行讨论 matched truth-only、teacher-knowledge 与 truth-assisted 对照。该建议尚未形成新协议或授权；`Pfa_cell=1e-6`、final blind、真实回波及完整系统时延仍NOT_VERIFIED/NOT_RUN。
+**当前与下一步：** D2-A-R7-W的pre-KD教师资格审查已完成，当前D2-A静止杂波域无候选完成完整教师资格链。内部建议优先以方向D组织已有证据并提交一次独立审查；后续新实验、训练、KD、final blind、真实回波或系统测试均须另行明确授权与冻结协议。`Pfa_cell=1e-6`及完整系统成本仍未验证。
 
 **R5-D 预备：** 已准备 teacher/student 分层错误矩阵与 Doppler 响应评价及组件干预输入构造器；这些仍是诊断工具，没有开展同场景匹配模型机制比较。R5-C教学结果不构成开展教师可靠性/时机搜索的依据。
 
 ## 当前结论
 
-RadarDistill 的长期目标仍是通过物理模型和渐进式知识迁移实现可靠 GMTI 检测与参数估计，并在满足任务质量后评估完整链效率。D2-A-R7-U/V 完成了 L1 Dense CUT 学生训练、L2/L3 静止杂波独立评估和受限物理–学习协同对照。证据支持保留任务级混合路线，但当前 UFFT clutter migration 未过门，DPCA-Dense 的低 SNR Joint 与部分重叠场景仍是瓶颈。下一阶段优先建议为教师输出可靠度与知识价值审计；不得将此建议写作已开展的蒸馏结果。
+RadarDistill的长期目标仍是研究物理模型与渐进式知识迁移怎样支持可靠GMTI检测和参数估计，并在质量满足后评价完整链效率。D2-A-R7-W形成了事件语义、U/V实际表现、教师资格和KD证据闭环。内部裁决为 **REFINE**：保留总纲v1.4，收缩当前具体分支；方向D是当前证据叙事建议，但其科研新颖性仍需独立审查。D1-E001保留为窄范围历史蒸馏正例，不构成当前静止杂波教师资格；`Pfa_cell=1e-6`、真实回波和完整系统成本未验证。
 
 ### D2-A-R6-H 复数 SSM 与 CNN-SSM 架构筛选
 
@@ -99,7 +99,7 @@ H0 场景标签独立性检查逐元素通过；噪声/杂波尺度按 A、SNR�
 
 首轮phase/频移诊断的256例全部是C0。原结果保留，另按每条件64例做后验分层复核：冻结 A/B/C phase agreement 为0.916/0.925/0.916；pilot S0/S1 为0.905/0.909，不能支持 phase-augmented S1 跨条件不变。相同2048个pilot H1的配对 bootstrap 中，S1−S0 Doppler RMSE为`−6.29 Hz`（95% CI `[-9.16,-2.84]`），Pd为`−0.0117`、joint success为`−0.0313`且区间低于0，range RMSE区间跨0。单seed的频率改善以检测/联合任务退化为代价，不启动新seed、KD或blind。阶段建议 **REFINE**，先进行独立 ChatGPT 方向审查。
 
-## 当前唯一优先任务
+## D2-A-R7-T阶段门历史归档
 
 **D2-A-R7-T 已完成。** 86,016 个 L1 合成 CPI、G0–G4 通过、G5 有限工作点已刻画、G6 H1 任务已测量。CA-CFAR 在本 AWGN 生成器中的 pooled/分层 cell-Pfa 稳定；raw FFT 的 pooled Pfa 掩盖了低 SNR 过虚警和高 SNR 零事件。低 SNR CA-CFAR Pd 高而 target-near/Joint 较低，提供了候选关联方向的实测动机。`Pfa_cell=1e-6` 未验证。
 

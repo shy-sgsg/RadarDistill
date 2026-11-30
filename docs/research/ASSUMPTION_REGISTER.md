@@ -1,6 +1,6 @@
 # 研究假设登记表
 
-**更新时间：** 2026-11-28
+**更新时间：** 2026-11-30
 状态只描述本登记假设在所列证据范围内的可信度；不得外推到未测场景。变更状态时保留旧状态和理由。
 
 | 编号 | 假设 | 理论依据 | 支持证据 | 反证/限制 | 未验证因素 | 下一项最小可证伪实验 | 状态 | 最后审查日期 |
@@ -74,6 +74,10 @@
 | H-U2 | 固定FFT物理频率表示的Dense学习器在匹配数据与预算下可能提供有效检测统计 | 固定native频率坐标与非相干FFT功率可形成有用归纳偏置 | L1：U-FFTDense−B1正确关联Pd +0.11377（95% paired CI [+0.09862,+0.12891]），参数/Joint护栏通过；但−10dB条件H0 CPI-Pfa=0.02609。独立V3：−10dB L3 recal CPI-Pfa workpoint差仅+0.000326（CI [0,+0.000814]），主点门+0.02失败；all-H1 range RMSE ratio 1.0974，CI上限1.10866超过1.10。 | L1 pooled工作点收益未迁移到静止杂波；UFFT条件虚警偏移且range保护失败 | FFT与Raw网络结构不同，表示本身的因果贡献未识别 | 保留L1局部证据；停止当前UFFT→L3迁移路线；后续优先审计teacher output，不由该结果授权新训练 | PARTIAL（限L1；L3迁移门失败） | 2026-11-29 |
 | H-V1 | 学习式Dense检测与传统连续参数精估计组合可在参数护栏下改善联合任务 | 若学习器改善候选选择，物理精估计可保留参数质量 | U6 L1：UFFT−B1 Joint差+0.11230（95% paired CI [+0.09717,+0.12793]），all-H1 range/doppler RMSE ratio上界0.86393/0.90118。V3：UFFT→L3 −10dB primary gate失败；V-DPCA−B3 Joint差在−10/0/+10dB为+0.000163/+0.02620/+0.22770，低SNR association增益未转化为Joint。 | L1有收益，较高SNR DPCA-Dense条件有正Joint差；复杂低SNR未证明稳健联合任务改善 | 低SNR静止杂波中的关联和连续Doppler精度仍不足；detected-H1与all-H1分母不同 | 保留共同R7-T估计器作为参考；不宣称完整联合任务已稳健改善；新路线先确定教师/输出质量 | PARTIAL（L1及有限DPCA场景/SNR） | 2026-11-29 |
 | H-V2 | 学习检测增益可能向L2/L3静止杂波迁移，也可能因背景统计与谱重叠失稳 | L1 AWGN与静止杂波统计不同；可辨识条件限制上限 | V3 L3 recal CPI-Pfa 0.01 pooled exact H0 intervals均覆盖名义0.01；DPCA分层CPI-Pfa为0.00537–0.01880。DPCA−B3正确关联Pd差−10/0/+10dB为+0.07096/+0.57259/+0.93587，Joint差为+0.000163/+0.02620/+0.22770；−10dB partial-overlap正确关联差为0。UFFT L3迁移gate失败。 | DPCA-Dense在特定工作点/场景关联收益明确，但分层Pfa、低SNR Joint、Doppler和partial-overlap不支持普遍迁移 | 单seed、单CNR/几何；V3 pooled exact Pfa覆盖名义值不代表分层稳定 | 保留机制证据，不追加V-A机制或训练；新授权下先审计候选teacher/检测输出可靠性和局部知识 | PARTIAL（DPCA特定条件；非普遍稳健迁移） | 2026-11-29 |
+
+## D2-A-R7-W复核（2026-11-30）
+
+W保留登记表57项原假设及编号；原始支持/反证、范围、最小证伪设计和逐项W影响见[W4假设证据矩阵](../../experiments/D2-A-R7-W/W4/hypothesis_evidence_matrix.csv)。本次审查没有将未运行项目改写为负结果。焦点状态如下：H-KD-001仅在D1-E001保持SUPPORTED；H-KD-002仍PROPOSED；H-U1当前RawDense候选NOT_SUPPORTED；H-U2、H-V1、H-V2均为范围限定的PARTIAL；H-R7B-001仅在合成几何内SUPPORTED；受测K3/K2-local教学假设在当前配置下NOT_SUPPORTED；T001教师候选停止而其未测soft-map知识质量仍INCONCLUSIVE；H-CLUTTER-002当前合取阈值迁移主张NOT_SUPPORTED；H-EFF-001仍INCONCLUSIVE。方向D被建议作为当前证据叙事，方向B保留为条件机制假设，方向C暂停为实验主线；这不构成新实验授权。总纲v1.4未变。
 
 ## 状态定义
 
