@@ -100,13 +100,13 @@
 
 **Interfaces:** Consumes Tasks 1–3; carries forward old Q1–Q10 status and evidence while defining NQ1–NQ10, falsifiable hypotheses, independent validation, metrics, gates, and stopping rules.
 
-- [ ] Draft the v1.5 text using the objective’s proposed title, six goals, ten new questions, priority order, seven-phase route, and explicit stop conditions.
-- [ ] Compare v1.4 and v1.5 section by section; distinguish retained evidence, proposed scope changes, and unresolved review questions.
-- [ ] Map each NQ1–NQ10 to the old Q1–Q10, historical evidence, falsifiable hypothesis, validation, metrics, and decision consequence.
-- [ ] Define Phase C–G dependencies and promotion gates without authorizing their experiments in this task.
-- [ ] State whether the evidence supports CONTINUE/REFINE/PIVOT/STOP for this independent research proposal and why; do not present it as a formal v1.4 decision.
-- [ ] Check: compare the draft against the formal charter and verify the authoritative charter has no diff; review each new question for a falsifiable hypothesis and explicit stop condition.
-- [ ] Commit the reviewed A5 proposal with message `docs: draft research charter v1.5 proposal`.
+- [x] Draft the v1.5 text using the objective’s proposed title, six goals, ten new questions, priority order, seven-phase route, and explicit stop conditions.
+- [x] Compare v1.4 and v1.5 section by section; distinguish retained evidence, proposed scope changes, and unresolved review questions.
+- [x] Map each NQ1–NQ10 to the old Q1–Q10, historical evidence, falsifiable hypothesis, validation, metrics, and decision consequence.
+- [x] Define Phase C–G dependencies and promotion gates without authorizing their experiments in this task.
+- [x] State whether the evidence supports CONTINUE/REFINE/PIVOT/STOP for this independent research proposal and why; do not present it as a formal v1.4 decision.
+- [x] Check: compare the draft against the formal charter and verify the authoritative charter has no diff; review each new question for a falsifiable hypothesis and explicit stop condition.
+- [x] Commit the reviewed A5 proposal with message `docs: draft research charter v1.5 proposal`.
 
 ### Task 5: B0 dataset inspection and B1 frozen protocol
 
