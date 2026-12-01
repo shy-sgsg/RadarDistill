@@ -1,7 +1,7 @@
 experiment:
   id: D2-A-R9
   protocol_version: "1.0"
-  status: draft_pending_preflight
+  status: frozen_before_model_fitting
   title: CUT-level SCNR and converged dual-channel GMTI detector comparison
   source_config: experiments/D2-A-E001/config.yaml
   parent_experiment: experiments/D2-A-R8

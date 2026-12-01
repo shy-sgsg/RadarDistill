@@ -103,16 +103,16 @@
 - Task 3 FittedR9PatchMLP, fit_patch_model, and CUDA device enforcement.
 - Existing R8 feature maps, CA-CFAR scores, threshold helpers, and scene-bootstrap calculations.
 
-- [ ] Write test_r9_factor_and_split_counts, test_r9_split_ids_are_disjoint, and test_r9_preflight_refuses_missing_cuda.
-- [ ] Run focused pytest; expect failure because R9 grid and runner APIs do not exist.
-- [ ] Implement exact 162-cell H1/27-cell H0 grids, seed namespaces, sample counts, manifests, and SCNR audit.
-- [ ] Implement paired training patches and independent validation H0/H1 CUT samples with 8 H0 negatives, 8 H1 negatives, and 16 positive repeats per paired training scene.
-- [ ] Implement independent calibration, verification and H1 development flows with frozen CA-CFAR thresholds and Pfa units.
-- [ ] Implement a preflight using 128 deterministic scenes and measured GPU train/inference throughput to project all stages; do not fit formal models.
-- [ ] Run focused pytest; expect all runner grid, split, and preflight tests to pass.
-- [ ] Run the deterministic 128-scene SCNR audit; expect every requested CUT SCNR to be within ±0.05 dB.
-- [ ] Run conda run -n AISAR python scripts/run_d2a_r9.py --preflight; require status preflight_passed, cuda:0, and projected total runtime ≤12 hours.
-- [ ] Save preflight evidence, set protocol/config status to frozen, and commit the freeze before any formal model fitting.
+- [x] Write test_r9_factor_and_split_counts, test_r9_split_ids_are_disjoint, and test_r9_preflight_refuses_missing_cuda.
+- [x] Run focused pytest; expect failure because R9 grid and runner APIs do not exist.
+- [x] Implement exact 162-cell H1/27-cell H0 grids, seed namespaces, sample counts, manifests, and SCNR audit.
+- [x] Implement paired training patches and independent validation H0/H1 CUT samples with 8 H0 negatives, 8 H1 negatives, and 16 positive repeats per paired training scene.
+- [x] Implement independent calibration, verification and H1 development flows with frozen CA-CFAR thresholds and Pfa units.
+- [x] Implement a preflight using 128 deterministic scenes and measured GPU train/inference throughput to project all stages; do not fit formal models.
+- [x] Run focused pytest; expect all runner grid, split, and preflight tests to pass.
+- [x] Run the deterministic 128-scene SCNR audit; expect every requested CUT SCNR to be within ±0.05 dB.
+- [x] Run conda run -n AISAR python scripts/run_d2a_r9.py --preflight; require status preflight_passed, cuda:0, and projected total runtime ≤12 hours.
+- [x] Save preflight evidence, set protocol/config status to frozen, and commit the freeze before any formal model fitting.
 
 ### Task 5: Run the frozen experiment and verify the measurements
 

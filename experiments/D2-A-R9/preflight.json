@@ -1,0 +1,109 @@
+{
+  "status": "preflight_passed",
+  "preflight_is_not_training_or_selection_data": true,
+  "deterministic_scene_count": 128,
+  "seed_range": [
+    16000000,
+    16000127
+  ],
+  "split_seed_ranges": {
+    "train": [
+      11000000,
+      11082943
+    ],
+    "validation": [
+      12000000,
+      12020735
+    ],
+    "calibration": [
+      13000000,
+      13055295
+    ],
+    "verification": [
+      14000000,
+      14055295
+    ],
+    "development": [
+      15000000,
+      15082943
+    ]
+  },
+  "cut_scnr_audit": {
+    "requested_levels_db": [
+      10.0,
+      11.0,
+      12.0,
+      13.0,
+      14.0,
+      15.0
+    ],
+    "sample_count": 128,
+    "maximum_absolute_error_db": 1.1984004650855695e-06,
+    "fraction_outside_tolerance": 0.0
+  },
+  "device": {
+    "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "index": 0,
+    "free_disk_bytes_at_start": 4663779328,
+    "memory_after_preflight": {
+      "free_bytes": 2352021504,
+      "total_bytes": 3942383616
+    },
+    "peak_allocated_bytes": 27324416
+  },
+  "timings": {
+    "generation_seconds_per_scene": 0.016044350818901876,
+    "feature_seconds_per_map": 0.0006687310274173797,
+    "cfar_seconds_per_map": 0.0007089803125381877,
+    "full_map_inference_seconds": 0.0038514435873366892,
+    "training_patch_build_seconds_per_pair": 0.001769928028807044,
+    "one_patch_score_seconds": 0.005791245604632423,
+    "training_step_seconds": 0.0032737907704358804,
+    "validation_pass_seconds": 0.07362013298552483
+  },
+  "projection": {
+    "paired_training_scenes": 82944,
+    "validation_pairs": 20736,
+    "h0_calibration_scenes": 55296,
+    "h0_verification_scenes": 55296,
+    "h1_development_scenes": 82944,
+    "total_scene_generations": 297216,
+    "feature_map_passes": 400896,
+    "ca_cfar_maps": 193536,
+    "learned_dense_map_inferences": 552960,
+    "training_rows_per_arm_per_epoch": 2654208,
+    "optimizer_updates_per_epoch_per_arm": 2592,
+    "maximum_training_epochs_per_arm": 500,
+    "estimated_training_seconds_all_arms": 16971.331353939604,
+    "estimated_total_seconds_before_margin": 26149.94422492639,
+    "estimated_total_hours_with_25pct_margin": 9.079841744766107,
+    "training_cache_bytes": 1555407360
+  },
+  "maximum_allowed_projected_hours": 12.0,
+  "git_sha": "b6025b164775c4914a620be201f42d65c7a99bc9",
+  "environment": {
+    "git_sha": "b6025b164775c4914a620be201f42d65c7a99bc9",
+    "python": "3.13.7 | packaged by Anaconda, Inc. | (main, Sep  9 2025, 19:59:03) [GCC 11.2.0]",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "cpu_model": "AMD Ryzen 5 5600H with Radeon Graphics",
+    "logical_cpu_count": 12,
+    "numpy": "2.3.4",
+    "scipy": "1.16.3",
+    "scikit_learn": "1.8.0",
+    "pytorch": "2.8.0+cu128",
+    "cuda_runtime": "12.8",
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "device_index": 0
+  },
+  "resource": {
+    "process_max_rss_bytes": 1188409344,
+    "user_cpu_seconds": 8.552376,
+    "system_cpu_seconds": 1.928113,
+    "cuda_device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "cuda_memory": {
+      "free_bytes": 2352021504,
+      "total_bytes": 3942383616
+    },
+    "cuda_max_allocated_bytes": 27324416
+  }
+}

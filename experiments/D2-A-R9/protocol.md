@@ -1,7 +1,7 @@
 # D2-A-R9：RD CUT SCNR 与充分训练的双通道 GMTI 检测比较
 
 - **协议版本：** 1.0
-- **当前状态：** 待 GPU 资源预检；正式拟合前须提交冻结版本
+- **当前状态：** 已冻结，GPU 资源预检通过；正式拟合前版本为本次冻结提交
 - **日期：** 2026-12-01
 - **研究总纲：** docs/RESEARCH_CHARTER.md v1.4，不修改
 - **任务对齐：** docs/task_alignments/D2-A-R9_alignment.md
@@ -62,6 +62,6 @@ H1 主统计为真值中心 ±1 Doppler × ±1 range 区域至少一个 CUT 越�
 
 ## 6. 资源、闸门和解释
 
-提权可见的实测设备为 NVIDIA GeForce RTX 3050 Laptop GPU，4 GiB；AISAR 环境 PyTorch 2.8.0+cu128 可初始化 cuda:0。50,689 参数 MLP GPU 预检为约 1.5 ms/1024-sample training step、0.9 ms/4160-CUT forward；约 4.8 万参数 patch ResCNN 对应约 30 ms、43 ms。正式 preflight 仍须使用冻结数据规模估算整个运行并报告可用 GPU 内存、总时长和阶段分解；若超过 12 小时，拟合前更新 protocol/config。
+提权可见的正式资源预检记录在 [`preflight.json`](preflight.json)：AISAR 使用 Python 3.13.7、PyTorch 2.8.0+cu128、CUDA 12.8 和 NVIDIA GeForce RTX 3050 Laptop GPU。128 个确定性场景的 CUT SCNR 全部通过 ±0.05 dB 门，最大绝对偏差为 1.20×10⁻⁶ dB。预检实测每 1,024 行训练更新 3.27 ms、完整 4,160 CUT 推理 3.85 ms、场景生成 16.04 ms、feature-map 0.669 ms、CA-CFAR map 0.709 ms；训练特征缓存需求约 1.56 GB。预检时 GPU 空闲显存约 2.35 GB，峰值已分配显存约 27 MB；/tmp 剩余空间约 4.66 GB。按每个学习臂上限 500 epochs 投影，含 25% 余量的全流程时间为 9.08 小时，低于 12 小时门槛。预检代码 SHA 与本冻结提交前的 runner 代码提交一致；预检数据不进入模型训练或选择。
 
-在正式拟合前，CUT SCNR、split ID、配置和 GPU 检查全部通过。任何阈值、网络、epoch、SCNR、样本量或 Pfa 改动都必须在读取 H0 verification/H1 development 结果前更新 protocol 并提交。高 SCNR 下 Pd 饱和是有效结果，但不支持方法等价或普遍上限结论。单个训练 seed 不估计训练随机性，结论仅适用于当前合成模型和固定 seed。
+在正式拟合前，CUT SCNR、split ID、配置和 GPU 检查全部通过；本 protocol/config 与 preflight evidence 在本次冻结提交中固定。任何阈值、网络、epoch、SCNR、样本量或 Pfa 改动都必须在读取 H0 verification/H1 development 结果前更新 protocol 并提交。高 SCNR 下 Pd 饱和是有效结果，但不支持方法等价或普遍上限结论。单个训练 seed 不估计训练随机性，结论仅适用于当前合成模型和固定 seed。
