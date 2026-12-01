@@ -7,6 +7,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import run_d2a_r8 as runner
+
 from run_d2a_r8 import (
     CAL_METHODS,
     METHODS,
@@ -59,6 +61,24 @@ def test_r8_random_cut_and_negative_patch_sampler_are_reproducible_and_target_sa
 
 def test_r8_balanced_training_row_count_matches_frozen_update_budget():
     assert training_row_count(_config()) == 442368
+
+
+def test_r8_calibration_cut_uses_ca_score_and_reference_count_interface(monkeypatch):
+    class FixedScorer:
+        def score_patches(self, patches):
+            assert patches.shape == (1, 36)
+            return np.asarray([0.25])
+
+    features = {method: np.zeros((4, 130, 32), dtype=np.float32) for method in runner.FEATURE_METHODS}
+    monkeypatch.setattr(runner, "build_r8_feature_maps", lambda iq, signal_config: features)
+    models = {method: FixedScorer() for method in runner.FEATURE_METHODS}
+
+    scores = runner._score_calibration_cut(
+        np.zeros((2, 130, 32), dtype=np.complex128), {}, models, (10, 12)
+    )
+
+    assert np.isclose(scores[runner.CALIBRATED_METHOD], 1.0)
+    assert all(scores[method] == 0.25 for method in runner.FEATURE_METHODS)
 
 
 def test_r8_result_rows_include_calibration_count_and_keep_h0_h1_metrics_separate():

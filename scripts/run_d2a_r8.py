@@ -256,7 +256,7 @@ def _score_calibration_cut(
     cut: tuple[int, int],
 ) -> dict[str, float]:
     features = build_r8_feature_maps(iq, signal_config)
-    ca_score, _, _ = ca_cfar_score_map(_dpca_power_from_features(features))
+    ca_score, _ = ca_cfar_score_map(_dpca_power_from_features(features))
     doppler, ranges = np.asarray([cut[0]]), np.asarray([cut[1]])
     values = {CALIBRATED_METHOD: float(ca_score[cut])}
     for method in FEATURE_METHODS:

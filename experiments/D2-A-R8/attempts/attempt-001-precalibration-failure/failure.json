@@ -1,0 +1,18 @@
+{
+  "attempt": 1,
+  "protocol_version": "1.1",
+  "status": "training_completed_calibration_aborted",
+  "training_artifacts_preserved": [
+    "environment.json",
+    "models.joblib",
+    "training_history.json",
+    "training_scene_manifest.csv"
+  ],
+  "training_scene_pairs": 13824,
+  "calibration_scenes_completed": 0,
+  "thresholds_created": false,
+  "verification_or_development_run": false,
+  "exception": "ValueError: not enough values to unpack (expected 3, got 2)",
+  "root_cause": "scripts/run_d2a_r8.py:_score_calibration_cut unpacked three values from ca_cfar_score_map, whose contract returns (score, reference_count). The sibling _score_maps caller uses the two-value contract correctly.",
+  "resolution_commit": "pending: align calibration caller with the two-value CA-CFAR interface and add a regression test before rerunning the frozen protocol."
+}
