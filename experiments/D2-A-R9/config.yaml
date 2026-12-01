@@ -1,0 +1,139 @@
+experiment:
+  id: D2-A-R9
+  protocol_version: "1.0"
+  status: draft_pending_preflight
+  title: CUT-level SCNR and converged dual-channel GMTI detector comparison
+  source_config: experiments/D2-A-E001/config.yaml
+  parent_experiment: experiments/D2-A-R8
+  data_are_synthetic: true
+  final_blind_generation: false
+  production_chain_integration: false
+
+radar:
+  channel_count: 2
+  receive_channels: [0, 1]
+  pulses: 130
+  prf_hz: 1300.0
+  range_cells: 32
+  range_doppler_cells_per_cpi: 4160
+  rd_window: rectangular
+
+target:
+  scnr_db: [10.0, 11.0, 12.0, 13.0, 14.0, 15.0]
+  radial_velocity_mps: 4.0
+  range_cell_interval: [4.0, 28.0]
+  azimuth_deg_interval: [88.86, 91.14]
+  phase_interval_rad: [0.0, 6.283185307179586]
+  scnr_definition: two_channel_target_component_power_over_h0_background_power_at_nearest_truth_rd_cut_before_dpca
+  scnr_channel_aggregation: sum_power_over_channels_0_and_1
+  scnr_range_index: nearest_truth_range_cell
+  scnr_doppler_index: nearest_truth_doppler_bin
+  normalization_tolerance_db: 0.05
+  report_realized_full_cpi_scnr: true
+
+clutter:
+  scatterer_count: 32
+  pre_error_cnr_db: 10.0
+  distributions:
+    homogeneous:
+      model: iid_circular_complex_gaussian_reflectivity
+    compound_gaussian:
+      model: complex_gaussian_speckle_times_gamma_texture
+      gamma_shape: 0.5
+      gamma_mean: 1.0
+    range_edge:
+      model: heterogeneous_range_power_step
+      transition_cell: 16
+      high_side_excess_db: 10.0
+
+motion_error:
+  relative_platform_speed_rms: [0.0, 0.01, 0.05]
+  nominal_dpca_compensation: frozen_source_geometry
+
+system_error:
+  channel: 1
+  levels:
+    ideal: {gain_std_db: 0.0, phase_std_deg: 0.0, range_delay_std_cell: 0.0}
+    mild: {gain_std_db: 0.5, phase_std_deg: 5.0, range_delay_std_cell: 0.05}
+    severe: {gain_std_db: 1.5, phase_std_deg: 20.0, range_delay_std_cell: 0.20}
+
+methods:
+  classical:
+    dpca_pair: [0, 1]
+    ca_cfar_doppler_training_radius: 5
+    ca_cfar_range_training_radius: 3
+    ca_cfar_guard_radius: [1, 1]
+    analytic_and_empirical_thresholds: true
+  learned:
+    feature_window: [3, 3]
+    feature_planes: 4
+    input_features: 36
+    architecture: deep_mlp
+    hidden_layer_sizes: [256, 128, 64]
+    parameter_count: 50689
+    activation: relu
+    loss: binary_cross_entropy_with_logits
+    optimizer: AdamW
+    learning_rate: 0.001
+    weight_decay: 0.0001
+    batch_size: 1024
+    precision: FP32
+    device: cuda:0
+    seed: 8809
+    shared_initialization_across_methods: true
+    negative_patches_per_h0: 8
+    negative_patches_per_h1: 8
+    positive_oversampling: 16
+    standardization: training_split_only_per_feature
+    convergence:
+      minimum_epochs: 20
+      maximum_epochs: 500
+      validation_metric: binary_cross_entropy
+      validation_min_delta: 0.00001
+      lr_reduce_patience_epochs: 8
+      lr_reduce_factor: 0.5
+      minimum_learning_rate: 0.0000625
+      plateau_patience_after_minimum_lr_epochs: 32
+      checkpoint_selection: minimum_independent_validation_loss
+    methods: [dpca_power, dpca_power_plus_phase, two_channel_magnitude_plus_phase, raw_two_channel_complex]
+
+operating_points:
+  pfa_cell: [0.05, 0.01, 0.001]
+  threshold_comparison: strict_greater_than
+  calibration_random_cut_per_scene: 1
+  target_detection_neighborhood: {doppler_radius_cells: 1, range_radius_cells: 1}
+
+splits:
+  train_pairs_per_full_factor_cell: 512
+  validation_pairs_per_full_factor_cell: 128
+  h0_calibration_per_nuisance_cell: 2048
+  h0_verification_per_nuisance_cell: 2048
+  h1_development_per_full_factor_cell: 512
+  seed_ranges:
+    train: [11000000, 11999999]
+    validation: [12000000, 12999999]
+    calibration: [13000000, 13999999]
+    verification: [14000000, 14999999]
+    development: [15000000, 15999999]
+    preflight: [16000000, 16009999]
+
+analysis:
+  cluster_unit: base_scene
+  bootstrap_replicates: 1000
+  bootstrap_seed: 2026120109
+  confidence: 0.95
+  report_pfa_cell: true
+  report_pfa_cpi: true
+  report_mean_false_cells_per_cpi: true
+  report_independent_random_cut_exact_interval: true
+  report_scatterer_edge_location_strata: true
+  report_requested_and_realized_rd_cut_scnr: true
+  report_full_cpi_scnr_as_secondary: true
+
+resource_limits:
+  device: cuda:0
+  device_unavailable_behavior: fail_without_cpu_fallback
+  maximum_preflight_full_run_estimate_hours: 12.0
+  maximum_training_epochs_per_arm: 500
+  save_full_iq_cubes: false
+  save_full_dense_score_cubes: false
