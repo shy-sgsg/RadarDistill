@@ -13,7 +13,7 @@ This is a preliminary representation comparison. It does not claim that DPCA/ATI
 
 ## Methods
 
-All learned arms use the same 3×3 local range-Doppler patch, 4 feature planes, feature standardization fitted on training scenes only, and one MLP (`36 → 16 → 1`, 609 parameters, fixed seed and update budget). Unused planes are zero-filled, so representation changes do not change model size. Training uses eight negative patches from H0, eight negatives from H1, and one positive target patch per paired training scene; repeat each positive patch 16 times to balance the sampled training labels. This gives 442,368 training rows per arm, 432 batches per epoch, and 17,280 optimizer updates over 40 epochs.
+All learned arms use the same 3×3 local range-Doppler patch, 4 feature planes, feature standardization fitted on training scenes only, and one MLP (`36 → 16 → 1`, 609 parameters, fixed seed and update budget). Unused planes are zero-filled, so representation changes do not change model size. Training uses eight negative patches from H0, eight negatives from H1, and one positive target patch per paired training scene; repeat each positive patch 16 times to balance the sampled training labels. This gives 442,368 training rows per arm, 432 batches per epoch, and 17,280 optimizer updates over 40 epochs. Use Adam with learning rate 1e-3 and L2 alpha=1e-4; disable early stopping and use a fixed 40-epoch budget.
 
 1. **DPCA power learner:** log DPCA residual RD power.
 2. **DPCA power + interferometric phase:** log DPCA residual RD power plus `sin(Δφ), cos(Δφ)`, where `Δφ = angle(X0 · conj(X1))` from the original two-channel RD maps.

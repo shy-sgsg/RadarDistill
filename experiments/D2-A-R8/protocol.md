@@ -1,6 +1,6 @@
 # D2-A-R8: Dual-Channel Input Representation and Robustness Comparison
 
-**Protocol:** v1.0.2  
+**Protocol:** v1.0.3  
 **Status:** frozen before model fitting  
 **Date:** 2026-12-01  
 **Charter:** `docs/RESEARCH_CHARTER.md` v1.4 (unchanged)  
@@ -32,7 +32,7 @@ Actual along-track platform speed differs from the nominal DPCA geometry by a ze
 | `learn_mag_phase` | log power in each original channel + phase sine/cosine | Requested amplitude+phase input |
 | `learn_raw_complex` | real/imaginary parts of each original channel complex RD map | Requested raw dual-channel complex input |
 
-All learned methods use 3×3 neighborhoods, four feature planes, train-only standardization, the same 16-hidden-unit MLP and seed, and the same scene/patch examples. Each model has 609 trainable parameters. Per paired training scene, sample eight negative patches from H0, eight negative patches from H1, and one positive target patch from H1; repeat each positive patch 16 times to balance training labels. This produces 442,368 rows per arm. The MLP is trained for 40 epochs with batch size 1024, Adam, learning rate 1e-3, and fixed random seed 8808: 432 batches per epoch and 17,280 optimizer updates per arm. No early stopping or test-selected checkpoint is used. Use zero planes to pad the three-plane DPCA+phase representation. Version 1.0.2 freezes the exact patch balance and update budget; this was set before any model fitting.
+All learned methods use 3×3 neighborhoods, four feature planes, train-only standardization, the same 16-hidden-unit MLP and seed, and the same scene/patch examples. Each model has 609 trainable parameters. Per paired training scene, sample eight negative patches from H0, eight negative patches from H1, and one positive target patch from H1; repeat each positive patch 16 times to balance training labels. This produces 442,368 rows per arm. The MLP is trained for 40 epochs with batch size 1024, Adam, learning rate 1e-3, L2 alpha=1e-4, and fixed random seed 8808: 432 batches per epoch and 17,280 optimizer updates per arm. Early stopping is disabled and no test-selected checkpoint is used. Use zero planes to pad the three-plane DPCA+phase representation. Versions 1.0.1 and 1.0.2 clarified pre-error CNR and the exact patch/update budget; version 1.0.3 pins L2 alpha before any model fitting.
 
 ## 4. Factors, data splits, and counts
 
