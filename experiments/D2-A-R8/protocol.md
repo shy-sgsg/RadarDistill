@@ -1,7 +1,7 @@
 # D2-A-R8: Dual-Channel Input Representation and Robustness Comparison
 
-**Protocol:** v1.0  
-**Status:** frozen before model fitting  
+**Protocol:** v1.0.1  
+**Status:** pre-fit clarification frozen before model fitting  
 **Date:** 2026-12-01  
 **Charter:** `docs/RESEARCH_CHARTER.md` v1.4 (unchanged)  
 **Alignment:** `docs/task_alignments/D2-A-R8_alignment.md`  
@@ -15,9 +15,9 @@ The idea of combining DPCA/coherent-difference response with ATI phase has prior
 
 ## 2. Signal and scene generation
 
-Start from D2-A-E001 source parameters and first two receive centers. Generate `[2,130,32]` range-compressed complex IQ at PRF=1300 Hz using the existing exact per-pulse two-way path-phase synthesizer. Retain range sinc response and Gaussian azimuth mainlobe. Static clutter uses 32 point scatterers. Noise is independent circular-complex Gaussian. H0/H1 share exactly the same clutter/noise realization; H1 adds a target at the same range/azimuth distribution with 4 m/s radial motion and randomized complex phase.
+Start from D2-A-E001 source parameters and first two receive centers. Generate `[2,130,32]` range-compressed complex IQ at PRF=1300 Hz using the existing exact per-pulse two-way path-phase synthesizer. Retain range sinc response and Gaussian azimuth mainlobe. Static clutter uses 32 point scatterers. Noise is independent circular-complex Gaussian. Before channel errors, scene-average CNR is fixed to 10 dB. H0/H1 share exactly the same clutter/noise realization; H1 adds a target at the same range/azimuth distribution with 4 m/s radial motion and randomized complex phase.
 
-After channel errors, normalize H1 target component power to achieve the requested full-CPI `SCNR = mean(|target|²) / (mean(|clutter|²)+mean(|noise|²))`. Save requested and realized SCNR. Clutter models are homogeneous CN scatterers, compound-Gaussian scatterers with unit-mean Gamma texture of shape 0.5, and range-edge clutter with a 10 dB power step at cell 16. The heterogeneity is applied before scene-level CNR normalization; it therefore preserves the range contrast.
+After channel errors, normalize H1 target component power to achieve the requested full-CPI `SCNR = mean(|target|²) / (mean(|clutter|²)+mean(|noise|²))`. Save requested and realized SCNR. Clutter models are homogeneous CN scatterers, compound-Gaussian scatterers with unit-mean Gamma texture of shape 0.5, and range-edge clutter with a 10 dB power step at cell 16. The heterogeneity is applied before scene-level CNR normalization; it therefore preserves the range contrast. Version 1.0.1 clarifies the fixed 10 dB pre-error CNR omitted in v1.0; this was corrected before any model fitting or operating-point evaluation.
 
 Actual along-track platform speed differs from the nominal DPCA geometry by a zero-mean Gaussian fractional perturbation at 0%, 1%, or 5% RMS. Channel 1 receives zero, mild, or severe independent per-scene gain/phase/range-delay errors as defined in `config.yaml`. The DPCA compensator always uses nominal geometry. No test-time correction uses hidden truth or generated error values.
 

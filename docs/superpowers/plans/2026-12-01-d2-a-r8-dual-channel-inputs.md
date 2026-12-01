@@ -48,7 +48,7 @@
 - Test: `tests/test_d2a_r8_simulation.py`
 
 **Interfaces:**
-- Produces `generate_r8_scene(seed, scnr_db, clutter_id, motion_id, system_id, config) -> R8Scene` with paired H0/H1 IQ, clutter/noise/target components, target truth, realized SCNR, and stable scene ID.
+- Produces `generate_r8_scene(seed, scnr_db, clutter_id, motion_error_rms, system_id, source_config, experiment_config) -> R8Scene` with paired H0/H1 IQ, clutter/noise/target components, target truth, realized SCNR, and stable scene ID.
 
 - [ ] Write the targeted physics tests from Review Focus and run them to observe the intended failure.
 - [ ] Implement exact two-channel path phase through `synthesize_scatterer_echoes`; keep errors and clutter models isolated to R8.

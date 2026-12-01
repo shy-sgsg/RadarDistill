@@ -25,7 +25,7 @@ The target detection event is a threshold crossing in a fixed 3×3 physical CUT 
 
 ## Matched scene design
 
-Use the first two receive phase centers from D2-A-E001, 130 pulses at PRF 1300 Hz, 32 native range cells, and the existing geometry-driven exact per-pulse path-phase synthesizer. Scene components are generated as matched H0/H1 counterfactuals. Target power is normalized after observation errors so measured component SCNR follows the frozen SCNR level; store the realized component SCNR for every H1 scene.
+Use the first two receive phase centers from D2-A-E001, 130 pulses at PRF 1300 Hz, 32 native range cells, and the existing geometry-driven exact per-pulse path-phase synthesizer. Scene components are generated as matched H0/H1 counterfactuals. Before receive errors, set scene-average clutter-to-noise ratio to 10 dB. Target power is normalized after observation errors so measured component SCNR follows the frozen SCNR level; store the realized component SCNR for every H1 scene.
 
 | Factor | Frozen levels |
 |---|---|

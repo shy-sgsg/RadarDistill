@@ -28,6 +28,7 @@ target:
 
 clutter:
   scatterer_count: 32
+  pre_error_cnr_db: 10.0
   distributions:
     homogeneous:
       model: iid_circular_complex_gaussian_reflectivity
