@@ -1,6 +1,6 @@
 experiment:
   id: D2-A-R8
-  protocol_version: "1.0"
+  protocol_version: "1.0.2"
   status: frozen_before_model_fitting
   title: Dual-channel input representation and robustness comparison
   source_config: experiments/D2-A-E001/config.yaml
@@ -68,6 +68,10 @@ methods:
     learning_rate: 0.001
     epochs: 40
     batch_size: 1024
+    negative_patches_per_h0: 8
+    negative_patches_per_h1: 8
+    positive_oversampling: 16
+    optimizer_updates_per_arm: 17280
     seed: 8808
     feature_scaling: training_split_only_standard_scaler
     early_stopping: false
