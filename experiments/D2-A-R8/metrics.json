@@ -1,0 +1,146 @@
+{
+  "experiment": {
+    "id": "D2-A-R8",
+    "protocol_version": "1.1",
+    "status": "frozen_before_model_fitting",
+    "title": "Dual-channel input representation and robustness comparison",
+    "source_config": "experiments/D2-A-E001/config.yaml",
+    "data_are_synthetic": true,
+    "final_blind_generation": false,
+    "production_chain_integration": false
+  },
+  "status": "completed_exploratory_development",
+  "summary_recovered_from_saved_scene_outputs": true,
+  "methods": [
+    "dpca_ca_cfar_analytic",
+    "dpca_ca_cfar_calibrated",
+    "learn_dpca_power",
+    "learn_dpca_phase",
+    "learn_mag_phase",
+    "learn_raw_complex"
+  ],
+  "learned_methods": {
+    "learn_dpca_power": {
+      "parameters": 609,
+      "epochs_completed": 20,
+      "optimizer_updates": 8640,
+      "training_examples_per_epoch": 442368,
+      "training_example_exposures": 8847360,
+      "final_loss": 0.001249319001647847,
+      "converged": false
+    },
+    "learn_dpca_phase": {
+      "parameters": 609,
+      "epochs_completed": 20,
+      "optimizer_updates": 8640,
+      "training_examples_per_epoch": 442368,
+      "training_example_exposures": 8847360,
+      "final_loss": 0.0011460556548686526,
+      "converged": false
+    },
+    "learn_mag_phase": {
+      "parameters": 609,
+      "epochs_completed": 20,
+      "optimizer_updates": 8640,
+      "training_examples_per_epoch": 442368,
+      "training_example_exposures": 8847360,
+      "final_loss": 0.013998986237840317,
+      "converged": false
+    },
+    "learn_raw_complex": {
+      "parameters": 609,
+      "epochs_completed": 20,
+      "optimizer_updates": 8640,
+      "training_examples_per_epoch": 442368,
+      "training_example_exposures": 8847360,
+      "final_loss": 0.012402744899422542,
+      "converged": false
+    }
+  },
+  "factors": {
+    "full_h1_factor_cells": 108,
+    "h0_nuisance_cells": 27,
+    "requested_scnr_db": [
+      -15.0,
+      -10.0,
+      -5.0,
+      0.0
+    ],
+    "clutter_models": [
+      "homogeneous",
+      "compound_gaussian",
+      "range_edge"
+    ],
+    "motion_error_rms": [
+      0.0,
+      0.01,
+      0.05
+    ],
+    "system_error_levels": [
+      "ideal",
+      "mild",
+      "severe"
+    ]
+  },
+  "sample_counts": {
+    "paired_train_scenes": 13824,
+    "h0_calibration_scenes": 27648,
+    "h0_verification_scenes": 27648,
+    "h1_development_scenes": 27648,
+    "h0_verification_native_cuts": 115015680
+  },
+  "thresholds": {
+    "dpca_ca_cfar_calibrated": {
+      "0.05": 3.03913173057757,
+      "0.01": 5.1223364019304585,
+      "0.001": 14.488540227763016
+    },
+    "learn_dpca_power": {
+      "0.05": 2.9125135370122734e-07,
+      "0.01": 1.5915653648335137e-06,
+      "0.001": 0.0012437824625521898
+    },
+    "learn_dpca_phase": {
+      "0.05": 3.1672431077822694e-07,
+      "0.01": 2.461510348439333e-06,
+      "0.001": 0.002304566092789173
+    },
+    "learn_mag_phase": {
+      "0.05": 1.5583555068587884e-05,
+      "0.01": 0.03129824623465538,
+      "0.001": 0.9977166652679443
+    },
+    "learn_raw_complex": {
+      "0.05": 0.0024978159926831722,
+      "0.01": 0.010735785588622093,
+      "0.001": 0.9985558390617371
+    }
+  },
+  "scnr_realization": {
+    "tolerance_db": 0.25,
+    "train_fraction_outside_tolerance": 0.0,
+    "train_max_abs_deviation_db": 4.536206793712956e-08,
+    "h1_development_fraction_outside_tolerance": 0.0,
+    "h1_development_max_abs_deviation_db": 5.9134808658101135e-08
+  },
+  "runtime": {
+    "training_generation_and_fit_seconds": 164.67083501303568,
+    "calibration_seconds": 284.9,
+    "h0_verification_seconds": 448.1,
+    "h1_development_seconds": 456.3,
+    "measured_core_stage_seconds_sum": 1353.9708350130356,
+    "summary_recovery_seconds": 25.326078001002315,
+    "timing_precision": "Training timer from training_history.json; final progress timers captured at each stage completion for calibration, H0 verification, and H1 development; console timers rounded to 0.1 seconds."
+  },
+  "resource_measurement": {
+    "training_process_peak_rss_bytes": null,
+    "note": "Not persisted because the original run stopped during result CSV serialization before its final resource summary."
+  },
+  "result_table_rows": 2898,
+  "scene_summary_files": [
+    "h0_verification_scenes.csv",
+    "h1_development_scenes.csv"
+  ],
+  "no_final_blind": true,
+  "pfa_1e_minus_6_qualification": "NOT_VERIFIED"
+}

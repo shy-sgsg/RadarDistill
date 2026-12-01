@@ -1,0 +1,19 @@
+{
+  "data_run_git_sha": "e9d21a97be15a82b8b896b7914327a8e00fc36cd",
+  "summary_recovery_git_sha": "4d6de99512611103c3c6ddb296b79b090ecbb5dc",
+  "status": "completed_exploratory_development_after_summary_recovery",
+  "runtime": {
+    "training_generation_and_fit_seconds": 164.67083501303568,
+    "calibration_seconds": 284.9,
+    "h0_verification_seconds": 448.1,
+    "h1_development_seconds": 456.3,
+    "measured_core_stage_seconds_sum": 1353.9708350130356,
+    "summary_recovery_seconds": 25.326078001002315,
+    "timing_precision": "Training timer from training_history.json; final progress timers captured at each stage completion for calibration, H0 verification, and H1 development; console timers rounded to 0.1 seconds."
+  },
+  "resource_measurement": {
+    "training_process_peak_rss_bytes": null,
+    "note": "Not persisted because the original run stopped during result CSV serialization before its final resource summary."
+  },
+  "recovered_from_saved_outputs": true
+}

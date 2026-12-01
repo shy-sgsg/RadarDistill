@@ -1,0 +1,16 @@
+{
+  "status": "completed_from_saved_evaluation_outputs",
+  "data_generation_and_model_fit_git_sha": "e9d21a97be15a82b8b896b7914327a8e00fc36cd",
+  "summary_recovery_git_sha": "4d6de99512611103c3c6ddb296b79b090ecbb5dc",
+  "failure": "Simulation, fitting, calibration, H0 verification, and H1 development completed; result serialization then rejected differing H0/H1 metric columns.",
+  "recovery": "Rebuilt result.csv and metrics.json from persisted scene-level outputs, training history, thresholds, and environment. No scenes, fits, calibration thresholds, or predictions were regenerated.",
+  "scene_counts_verified": {
+    "train_pairs": 13824,
+    "h0_calibration": 27648,
+    "h0_verification": 27648,
+    "h1_development": 27648
+  },
+  "result_table_rows": 2898,
+  "summary_recovery_seconds": 25.326078001002315,
+  "stage_timing_record": "run_stage_timing.json"
+}
