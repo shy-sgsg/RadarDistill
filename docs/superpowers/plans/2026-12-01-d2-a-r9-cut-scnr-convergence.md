@@ -90,7 +90,7 @@
 - [x] Verify save/resume of model and optimizer state on the current AISAR PyTorch build.
 - [x] Run focused pytest; expect the shape/count and CPU error-path tests to pass.
 - [x] Run a visible escalated CUDA smoke test; expect the trainer to report cuda:0, finite loss, and the frozen parameter count.
-- [ ] Commit the model module and focused tests.
+- [x] Commit the model module and focused tests.
 
 ### Task 4: Implement R9 splits, audit runner, and resource preflight
 
