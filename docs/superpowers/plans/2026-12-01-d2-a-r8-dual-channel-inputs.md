@@ -78,7 +78,7 @@
 - [ ] Write a failing small-runner check for stable splits, complete factor coverage, and result schema.
 - [ ] Implement stream-based fit/calibration/verification/development runs without storing full IQ/CUT-score cubes.
 - [ ] Save config/environment/training history, metrics, per-condition results, thresholds, and paired scene summaries under `experiments/D2-A-R8/`.
-- [ ] Run only the protocol-declared targeted checks and a small throughput/memory preflight before the full run.
+- [ ] Run only the protocol-declared targeted checks and a small throughput/memory preflight before the full run. If the frozen estimate exceeds 2 h, stop before fitting and issue a protocol revision before affected fitting.
 - [ ] Commit runner and targeted checks before full fit/evaluation.
 
 ### Task 5: Run the frozen experiment and report the route decision
@@ -91,7 +91,7 @@
 - Create: `docs/stage_reviews/D2-A-R8_review.md`
 - Modify: `docs/CURRENT_STATUS.md`, `docs/RESEARCH_ROADMAP.md`, `docs/research/ASSUMPTION_REGISTER.md`, `docs/decisions.md`, `docs/progress.md`
 
-- [ ] Run the exact frozen sample plan; record any protocol deviation before interpreting outcomes.
+- [ ] Run the exact frozen v1.1 sample plan (20 matched epochs/arm); record any protocol deviation before interpreting outcomes.
 - [ ] Calculate pooled and conditional Pd/Pfa metrics with scene-level uncertainty; retain the complete condition matrix and negative findings.
 - [ ] State whether each representation merits a separately powered follow-up, while preserving R7 results and the charter.
 - [ ] Review the final branch diff against the plan and spec; run fresh targeted verification.

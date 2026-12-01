@@ -1,6 +1,6 @@
 # D2-A-R8: Dual-Channel Input Representation and Robustness Comparison
 
-**Protocol:** v1.0.3  
+**Protocol:** v1.1
 **Status:** frozen before model fitting  
 **Date:** 2026-12-01  
 **Charter:** `docs/RESEARCH_CHARTER.md` v1.4 (unchanged)  
@@ -32,7 +32,7 @@ Actual along-track platform speed differs from the nominal DPCA geometry by a ze
 | `learn_mag_phase` | log power in each original channel + phase sine/cosine | Requested amplitude+phase input |
 | `learn_raw_complex` | real/imaginary parts of each original channel complex RD map | Requested raw dual-channel complex input |
 
-All learned methods use 3×3 neighborhoods, four feature planes, train-only standardization, the same 16-hidden-unit MLP and seed, and the same scene/patch examples. Each model has 609 trainable parameters. Per paired training scene, sample eight negative patches from H0, eight negative patches from H1, and one positive target patch from H1; repeat each positive patch 16 times to balance training labels. This produces 442,368 rows per arm. The MLP is trained for 40 epochs with batch size 1024, Adam, learning rate 1e-3, L2 alpha=1e-4, and fixed random seed 8808: 432 batches per epoch and 17,280 optimizer updates per arm. Early stopping is disabled and no test-selected checkpoint is used. Use zero planes to pad the three-plane DPCA+phase representation. Versions 1.0.1 and 1.0.2 clarified pre-error CNR and the exact patch/update budget; version 1.0.3 pins L2 alpha before any model fitting.
+All learned methods use 3×3 neighborhoods, four feature planes, train-only standardization, the same 16-hidden-unit MLP and seed, and the same scene/patch examples. Each model has 609 trainable parameters. Per paired training scene, sample eight negative patches from H0, eight negative patches from H1, and one positive target patch from H1; repeat each positive patch 16 times to balance training labels. This produces 442,368 rows per arm. The MLP is trained for 20 epochs with batch size 1024, Adam, learning rate 1e-3, L2 alpha=1e-4, and fixed random seed 8808: 432 batches per epoch and 8,640 optimizer updates per arm (8,847,360 row exposures). Early stopping is disabled and no test-selected checkpoint is used. Use zero planes to pad the three-plane DPCA+phase representation. Versions 1.0.1 and 1.0.2 clarified pre-error CNR and the exact patch/update budget; version 1.0.3 pins L2 alpha before any model fitting. The v1.0.3 preflight estimated 2.5803 hours including margin, exceeding the frozen 2-hour stop gate; it stopped before fitting on experimental scenes. Version 1.1 halves the matched epoch/update budget for all learned arms while retaining the full factor grid, splits, calibration, evaluation, and three Pfa levels. This reduces training exposure and confines interpretation to a short-budget exploratory screen; no convergence or capacity-limit claim is allowed.
 
 ## 4. Factors, data splits, and counts
 
@@ -59,7 +59,7 @@ Primary H1 detection is any threshold exceedance within a fixed ±1 Doppler × �
 
 Report pooled and conditional results for every method/Pfa; factor-conditioned Pd and false-alarm metrics; range-edge low/high half; thresholds; α; component powers and realized SCNR; paired confidence intervals versus calibrated CA; training examples, exposures, optimizer updates, parameters, loss curve, runtime, and environment. Pfa=0.001 results are preliminary at the planned independent scene count; condition-specific tail intervals must remain visible.
 
-Stop before fitting if ideal-geometry DPCA does not reduce static-clutter RD residual power by at least 10 dB in its controlled single-scatterer check. Stop the full run if >1% H1 scenes miss requested SCNR by more than 0.25 dB, IDs overlap splits, or preflight walltime estimate exceeds 2 hours. Do not tune after viewing H0 verification/H1 development. Any protocol change requires a new protocol version before affected data/model fitting; retain prior outputs.
+Stop before fitting if ideal-geometry DPCA does not reduce static-clutter RD residual power by at least 10 dB in its controlled single-scatterer check. Stop the full run if >1% H1 scenes miss requested SCNR by more than 0.25 dB, IDs overlap splits, or preflight walltime estimate exceeds 2 hours. Do not tune after viewing H0 verification/H1 development. Any protocol change requires a new protocol version before affected data/model fitting; retain prior outputs. Revision history: v1.0.3 was frozen before fitting but failed the preflight resource gate; v1.1 is frozen before fitting with 20 matched epochs/arm and 8,640 optimizer updates/arm, solely to satisfy that preregistered gate.
 
 ## 7. Interpretation and prior art
 

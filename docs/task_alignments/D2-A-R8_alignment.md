@@ -47,4 +47,4 @@ Results may rank a candidate representation for a larger follow-up and update th
 
 ## Initial status
 
-`PROPOSED → TESTING` only after the protocol/config commit. No experiment results exist at task-alignment time.
+`PROPOSED → TESTING` only after the protocol/config commit. Before any model fitting, the v1.0.3 preflight projected 2.5803 hours including margin against the preregistered 2-hour stop gate. The run stopped before fitting; its preflight record is retained as `preflight_v1.0.3.json`. Protocol v1.1 reduces all four matched learned arms from 40 to 20 epochs (17,280 to 8,640 updates each) and retains all factors, splits, sample counts, and Pfa points. The tradeoff is lower training exposure and an explicitly preliminary short-budget comparison; no model convergence claim is permitted. This revision was committed before any full-fit or evaluation output.
