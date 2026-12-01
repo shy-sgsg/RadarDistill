@@ -70,7 +70,7 @@
 - [x] Implement generate_r9_scene by reusing R8 scene geometry and rescaling only the target component after the two-channel truth-CUT powers are measured.
 - [x] Verify the R8 generator and all R8 artifacts are unchanged.
 - [x] Run the same focused pytest command; expect all simulation tests to pass.
-- [ ] Commit the tested simulator and its focused tests.
+- [x] Commit the tested simulator and its focused tests.
 
 ### Task 3: Add the matched deep GPU MLP with validation plateau
 
@@ -83,13 +83,13 @@
 - FittedR9PatchMLP exposes parameter_count, score_patches(patches), and score_map(feature_maps) with all learned inference on cuda:0.
 - Task 4 consumes the fitted wrapper and its per-epoch convergence history.
 
-- [ ] Write test_deep_mlp_parameter_count_is_50689, test_score_map_returns_physical_rd_shape, test_training_requires_cuda0, and test_training_checkpoint_tracks_validation_plateau.
-- [ ] Run the focused pytest command; expect failure because the R9 model API does not exist yet.
-- [ ] Implement the 36→256→128→64→1 ReLU network, shared seeded initialization, train-only scaling, FP32 AdamW training, and cuda:0-only scoring.
-- [ ] Implement per-epoch independent validation BCE, best-checkpoint save/restore, learning-rate reductions, training history, optimizer updates, and exposure accounting.
-- [ ] Verify save/resume of model and optimizer state on the current AISAR PyTorch build.
-- [ ] Run focused pytest; expect the shape/count and CPU error-path tests to pass.
-- [ ] Run a visible escalated CUDA smoke test; expect the trainer to report cuda:0, finite loss, and the frozen parameter count.
+- [x] Write test_deep_mlp_parameter_count_is_50689, test_score_map_returns_physical_rd_shape, test_training_requires_cuda0, and test_training_checkpoint_tracks_validation_plateau.
+- [x] Run the focused pytest command; expect failure because the R9 model API does not exist yet.
+- [x] Implement the 36→256→128→64→1 ReLU network, shared seeded initialization, train-only scaling, FP32 AdamW training, and cuda:0-only scoring.
+- [x] Implement per-epoch independent validation BCE, best-checkpoint save/restore, learning-rate reductions, training history, optimizer updates, and exposure accounting.
+- [x] Verify save/resume of model and optimizer state on the current AISAR PyTorch build.
+- [x] Run focused pytest; expect the shape/count and CPU error-path tests to pass.
+- [x] Run a visible escalated CUDA smoke test; expect the trainer to report cuda:0, finite loss, and the frozen parameter count.
 - [ ] Commit the model module and focused tests.
 
 ### Task 4: Implement R9 splits, audit runner, and resource preflight
