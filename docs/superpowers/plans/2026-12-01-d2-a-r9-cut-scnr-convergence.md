@@ -6,7 +6,7 @@
 
 **Architecture:** Keep the D2-A-R8 physical scene and representation code immutable. Add an R9 scene wrapper that sets two-channel raw RD truth-CUT SCNR after signal generation, a GPU-only deep MLP trainer with external scene-level validation, and an R9 runner that reuses the R8 CA-CFAR definitions and statistical conventions.
 
-**Tech Stack:** Python 3.11 in AISAR, NumPy, scikit-learn utilities, PyTorch 2.8.0+cu128, CUDA 12.8 runtime on RTX 3050 Laptop GPU.
+**Tech Stack:** Python 3.13.7 in AISAR, NumPy 2.3.4, scikit-learn 1.8.0, PyTorch 2.8.0+cu128, CUDA 12.8 runtime on RTX 3050 Laptop GPU.
 
 **Spec:** docs/superpowers/specs/2026-12-01-d2-a-r9-cut-scnr-convergence-design.md and experiments/D2-A-R9/protocol.md
 
