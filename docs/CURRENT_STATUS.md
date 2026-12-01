@@ -1,9 +1,9 @@
 # 当前研究状态
 
-**更新日期：** 2026-11-26
-**工作分支：** `main`
-**当前执行任务：** D2-A-R7-S证据审计与跨阶段科研综合已完成，阶段结论REFINE。独立审计确认统一矩阵28,058条记录、76列，R7-D共同L0/L1能力表485条（47个checkpoint、7种传统方法）；来源指针与47个checkpoint哈希核验通过，未解决矩阵审计finding为0。R7-S没有训练、蒸馏或生成final blind；Pfa_cell仍无实测资格。详细结论、逐模型检测/距离/Doppler/Joint表和教师资格见[阶段报告](stage_reviews/D2-A-R7-S_review.md)。研究总纲v1.4未改。
-**最新科研结果：** R7-S独立审计确认统一历史性能矩阵28,058行/76列、R7-D同场景能力表485行（47个checkpoint、7种传统方法）；来源指针和checkpoint SHA复核通过，未解决finding为0。现有学生在无杂波L0/L1表现依SNR和任务变化；传统FFT/profile-ML在中高SNR参数精度明显更强。跨阶段无数值型Pfa_cell，K3/K2-local没有truth-only之外教学收益证据。详见[R7-S综合阶段报告](stage_reviews/D2-A-R7-S_review.md)。
+**更新日期：** 2026-12-01
+**工作分支：** `codex/d2-a-r8-dual-channel-inputs`
+**当前执行任务：** D2-A-R8 双通道GMTI检测输入表示初步比较已完成，阶段结论 **REFINE**。v1.1 在108个H1全因子条件上比较DPCA→CA-CFAR、DPCA功率、DPCA功率+原通道相位、双通道幅度+相位和原始双通道复数输入；共13,824 paired train、27,648 H0 calibration、27,648 H0 verification、27,648 H1 development。没有生成final blind，研究总纲v1.4未改。
+**最新科研结果：** Pfa=0.001时，校准CA、DPCA功率学习器和DPCA+相位学习器的H1目标3×3邻域Pd均为1.0；加入相位没有观测到增益，端点存在饱和。幅相/原始复数学习器Pd为0.751/0.812，但在严重系统误差层仍有较稳定的dense Pfa_cell（0.000962/0.001106），而DPCA功率与DPCA+相位漂移至0.003554/0.003454。完整分层见[D2-A-R8分析](../experiments/D2-A-R8/analysis.md)、[结果表](../experiments/D2-A-R8/result.csv)与[阶段报告](stage_reviews/D2-A-R8_review.md)。
 **R6-I阶段结果：** R6-I单斜率可观测尺度校正未通过P7准入：C3 pooled Pfa只下降`0.00905`（未达到0.01门），overall Pd差`−0.01921`（95% CI `[-0.02230,-0.01611]`，未通过非劣门），C3六格familywise虚警仍失败。校正使C3 pooled Pfa从`0.09985`降至`0.09080`，但SNR=10 dB三格Pfa升至`0.1742–0.1836`；因此总体改善掩盖逐格失稳。重算的13个指标组与保存值完全一致。详见[R6-I分析](../experiments/D2-A-R6/R6-I/analysis.md)与[阶段报告](stage_reviews/D2-A-R6I_review.md)。
 **R6-H背景结果：** 三臂均在seed808下完成25,600次FP32 CUDA更新及独立开发评价。CNN-SSM相对CE-TCN的C2+C3 joint差为`+0.03016`（97.5%配对CI `[+0.02214,+0.03798]`），通过主端点，但Range RMSE比为`1.070`（区间上界`1.165`），未过1.05保护；三臂均未通过C3六格familywise Pfa门，CNN-SSM在最难C3 partial-overlap/SNR0格Pfa点值为`0.1048`。详见[R6-H分析](../experiments/D2-A-R6/R6-H/analysis.md)和[阶段报告](stage_reviews/D2-A-R6H_review.md)。
 **阶段判断：** R6-H为 **REFINE**。复数SSM未过预注册joint点增益门；CNN-SSM主端点收益伴随range保护与C3虚警失败，未成为合格低虚警候选。当前候选组不进入P7多种子确认训练；该结论限于受测实现和seed808，不外推到全部SSM/混合架构。final blind未生成，研究总纲v1.3与历史冻结结果不变。
@@ -12,7 +12,7 @@
 **R6-G训练与评价：** 三臂均在RTX 3050 Laptop `cuda:0`完成冻结的51,200 updates，FP32、有效batch64、microbatch4，无OOM。最佳验证checkpoint分别为43,200、43,200、46,400；训练曲线未证明51,200步之外的收敛极限。独立评价的H0 calibration/verification各120,000、H1 development 6,144，指标记录与配对预测已完成。owner-scoped清理移除14,641,188,309 bytes（13.636 GiB）的R6-G训练IQ与辅助响应缓存；整个项目目录现约1.3 GB（1.26 GiB），低于20 GiB。训练记录、checkpoint、scene manifest、预测、指标和分析保留；未触碰用户未跟踪源码包或其他阶段数据。
 **R6-H训练与评价：** G0/G1均通过。三臂使用51,200对训练场景、5,000对验证场景、有效batch64、microbatch4，每臂25,600 updates；各presence暴露819,200次、训练集平均重访16次。训练在AISAR环境RTX 3050 Laptop `cuda:0`顺序完成；训练耗时15.93/9.25/17.46小时。独立H0校准/验证各120,000、H1开发6,144。owner清理删除可重建缓存11,233,318,401 bytes（约10.46 GiB）；工作区实测约1,359,208,153 bytes（1.27 GiB）。训练记录、曲线、checkpoint、scene manifest、指标与分析保留，清理明细见[`cleanup.json`](../experiments/D2-A-R6/R6-H/cleanup.json)。
 **R6-I执行记录：** 固定seed808检查点和四个独立split按AISAR RTX 3050 Laptop `cuda:0` FP32推理；60,000 H0拟合、60,000 H0阈值校准、120,000 H0验证、6,144 H1开发，未训练、未生成final blind。预测文件完整，恢复指标时未重生成数据。汇总字段与分析字段问题已修复，12项定向测试通过；从缓存复算与保存的13组指标逐项完全一致。恢复细节见[`runtime_recovery.json`](../experiments/D2-A-R6/R6-I/runtime_recovery.json)。
-**当前与下一步：** D2-A-R7-S已完成：所有已存学生/教师/传统结果按来源、虚警单位和任务能力重新核查；没有任何方法具备Pfa_cell资格，当前K3/K2-local教学也没有truth-only之外收益证据。下一项唯一优先建议是另行预注册L1 dense CUT分数输出、物理CUT定义和独立H0校准/验证预算，再根据测量结果重审G5。该建议尚未启动新实验、学生训练、蒸馏或final blind。阶段结论为REFINE，研究总纲保持v1.4不变。
+**当前与下一步：** 按用户调整近期方向的要求，近期开拓多通道GMTI检测在通道/运动误差下的条件虚警控制与Pd–Pfa权衡。R8显示全局校准可使pooled Pfa_cell接近目标，但DPCA类分数在严重系统误差下漂移；输入表示之间的Pd差异只在Pfa=0.001显现，DPCA类Pd饱和。下一步建议先独立预注册有效CUT级SCNR审计、能区分检测器的SCNR/Pfa工作点和更强的独立H0预算，再选少量候选做匹配对照。该后续实验未启动；当前不做多seed确认、蒸馏或final blind。阶段报告见[D2-A-R8_review.md](stage_reviews/D2-A-R8_review.md)，研究总纲保持v1.4不变。
 
 **R5-D 预备：** 已准备 teacher/student 分层错误矩阵与 Doppler 响应评价及组件干预输入构造器；这些仍是诊断工具，没有开展同场景匹配模型机制比较。R5-C教学结果不构成开展教师可靠性/时机搜索的依据。
 

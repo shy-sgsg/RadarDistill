@@ -1,3 +1,11 @@
+## 2026-12-01：完成 D2-A-R8 双通道表示初筛并调整近期方向
+
+- **证据：** D2-A-R8 v1.1在CPU上完成13,824 paired train scenes、H0 calibration/verification各27,648、H1 development27,648；覆盖SCNR −15/−10/−5/0 dB、3种杂波、3档运动误差、3档系统误差和Pfa 0.05/0.01/0.001。Pfa=0.001下校准CA、DPCA功率和DPCA+相位的H1目标邻域Pd均为1.0，phase无额外Pd证据；幅相/原始复数为0.751/0.812。严重系统误差下，DPCA类dense Pfa_cell升至0.00308–0.00355，而幅相/原始复数为0.00096/0.00111，但后者Pd较低。全局平均不能代表分层阈值稳定性。
+- **结论：REFINE。** 用户提出的输入表示问题已完成初筛；不主张phase fusion是创新，也不晋级DPCA+相位。DPCA→CA与DPCA-only继续作为基线；幅相/复数候选只保留用于系统误差下虚警稳定性研究。短预算学习器尚未收敛，且多数检测端点饱和，不能得出架构或普遍性能排名。
+- **近期重点：** 转向多通道GMTI检测在运动/通道系统误差下的条件虚警控制与Pd–Pfa权衡。下一项建议先独立审计full-CPI SCNR与post-RD目标CUT有效SCNR的映射，预注册具区分度的低SCNR/Pfa点、按系统误差分层的独立H0校准/验证样本数与资源预算；再以少数匹配表示做新实验。此后续方案未启动。
+- **执行记录：** v1.0.3预检超2小时后在正式拟合前停止，v1.1预算修改先提交并通过预检。正式运行的两次代码错误与输出恢复均记录在`experiments/D2-A-R8/run_recovery.json`及`attempts/`；第二次运行的场景级结果、模型与阈值均保留，恢复汇总未重跑拟合/评估。无final blind，未改研究总纲。
+- **产物：** [协议](../experiments/D2-A-R8/protocol.md)、[分析](../experiments/D2-A-R8/analysis.md)、[阶段报告](stage_reviews/D2-A-R8_review.md)、完整[结果表](../experiments/D2-A-R8/result.csv)。
+
 ## 2026-11-26：完成 R7-A–E；R7-F暂不启动
 
 - **证据：** R7-D在AISAR RTX 3050 Laptop CUDA上完成47个历史checkpoint和7种传统方法的新L0/L1共同场景复评。R6-J4混合学生只在部分中低SNR获得最高受测学生检测/Joint点值；传统FFT/profile-ML的中高SNR连续Doppler误差更低。所有R7-D方法均为CPI级检测分数，没有dense CUT图。R7-A正式cell级校准/验证未完成，故`Pfa_cell≈1e-6`仍未验证。R7-B仅支持声明合成几何内的DPCA实现；7kg工程链未获输入/版本/许可/正确性比较资格。

@@ -1,6 +1,6 @@
 # D2-A-R8 Dual-Channel Input Comparison Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Run a reproducible CPU-only preliminary comparison of four matched dual-channel RD input representations and DPCA→CA-CFAR across SCNR, clutter, motion/system mismatch, and Pfa.
 
@@ -37,9 +37,9 @@
 - Create: `experiments/D2-A-R8/protocol.md`
 - Create: `experiments/D2-A-R8/config.yaml`
 
-- [ ] Record the request, R7 evidence, prior-art boundary, factor grid, splits, Pfa levels, metrics, resource limits, and stop conditions.
-- [ ] Validate YAML syntax and cross-check every sample count against the design.
-- [ ] Commit the frozen protocol before fitting any model.
+- [x] Record the request, R7 evidence, prior-art boundary, factor grid, splits, Pfa levels, metrics, resource limits, and stop conditions.
+- [x] Validate YAML syntax and cross-check every sample count against the design.
+- [x] Commit the frozen protocol before fitting any model.
 
 ### Task 2: Implement the controlled two-channel simulator
 
@@ -50,10 +50,10 @@
 **Interfaces:**
 - Produces `generate_r8_scene(seed, scnr_db, clutter_id, motion_error_rms, system_id, source_config, experiment_config) -> R8Scene` with paired H0/H1 IQ, clutter/noise/target components, target truth, realized SCNR, and stable scene ID.
 
-- [ ] Write the targeted physics tests from Review Focus and run them to observe the intended failure.
-- [ ] Implement exact two-channel path phase through `synthesize_scatterer_echoes`; keep errors and clutter models isolated to R8.
-- [ ] Verify static-clutter DPCA residual, realization matching, SCNR tolerance, range-edge behavior, and split-seed uniqueness.
-- [ ] Commit simulator and targeted checks.
+- [x] Write the targeted physics tests from Review Focus and run them to observe the intended failure.
+- [x] Implement exact two-channel path phase through `synthesize_scatterer_echoes`; keep errors and clutter models isolated to R8.
+- [x] Verify static-clutter DPCA residual, realization matching, SCNR tolerance, range-edge behavior, and split-seed uniqueness.
+- [x] Commit simulator and targeted checks.
 
 ### Task 3: Implement matched feature and detector paths
 
@@ -64,10 +64,10 @@
 **Interfaces:**
 - Produces four `[Doppler, range, feature]` RD representations, 3×3 patch sampling, same-width MLP fitting/scoring, and analytic/calibrated 2D CA-CFAR score maps.
 
-- [ ] Add failing checks for feature shape, wrapped phase encoding, CA-CFAR reference counts, and calibration threshold direction.
-- [ ] Implement one feature extraction/scoring path for every representation; fix hidden width, seed, epoch budget, sample selection, and parameter count.
-- [ ] Verify common CUTs and patches are used across methods and that thresholds consume calibration H0 only.
-- [ ] Commit the matched evaluation implementation.
+- [x] Add failing checks for feature shape, wrapped phase encoding, CA-CFAR reference counts, and calibration threshold direction.
+- [x] Implement one feature extraction/scoring path for every representation; fix hidden width, seed, epoch budget, sample selection, and parameter count.
+- [x] Verify common CUTs and patches are used across methods and that thresholds consume calibration H0 only.
+- [x] Commit the matched evaluation implementation.
 
 ### Task 4: Add the experiment runner and bounded preflight
 
@@ -75,11 +75,11 @@
 - Create: `scripts/run_d2a_r8.py`
 - Create: `tests/test_run_d2a_r8.py`
 
-- [ ] Write a failing small-runner check for stable splits, complete factor coverage, and result schema.
-- [ ] Implement stream-based fit/calibration/verification/development runs without storing full IQ/CUT-score cubes.
-- [ ] Save config/environment/training history, metrics, per-condition results, thresholds, and paired scene summaries under `experiments/D2-A-R8/`.
-- [ ] Run only the protocol-declared targeted checks and a small throughput/memory preflight before the full run. If the frozen estimate exceeds 2 h, stop before fitting and issue a protocol revision before affected fitting.
-- [ ] Commit runner and targeted checks before full fit/evaluation.
+- [x] Write a failing small-runner check for stable splits, complete factor coverage, and result schema.
+- [x] Implement stream-based fit/calibration/verification/development runs without storing full IQ/CUT-score cubes.
+- [x] Save config/environment/training history, metrics, per-condition results, thresholds, and paired scene summaries under `experiments/D2-A-R8/`.
+- [x] Run only the protocol-declared targeted checks and a small throughput/memory preflight before the full run. If the frozen estimate exceeds 2 h, stop before fitting and issue a protocol revision before affected fitting.
+- [x] Commit runner and targeted checks before full fit/evaluation.
 
 ### Task 5: Run the frozen experiment and report the route decision
 
@@ -91,8 +91,8 @@
 - Create: `docs/stage_reviews/D2-A-R8_review.md`
 - Modify: `docs/CURRENT_STATUS.md`, `docs/RESEARCH_ROADMAP.md`, `docs/research/ASSUMPTION_REGISTER.md`, `docs/decisions.md`, `docs/progress.md`
 
-- [ ] Run the exact frozen v1.1 sample plan (20 matched epochs/arm); record any protocol deviation before interpreting outcomes.
-- [ ] Calculate pooled and conditional Pd/Pfa metrics with scene-level uncertainty; retain the complete condition matrix and negative findings.
-- [ ] State whether each representation merits a separately powered follow-up, while preserving R7 results and the charter.
-- [ ] Review the final branch diff against the plan and spec; run fresh targeted verification.
-- [ ] Commit the report and dynamic-route updates, then push `codex/d2-a-r8-dual-channel-inputs` as requested.
+- [x] Run the exact frozen v1.1 sample plan (20 matched epochs/arm); record any protocol deviation before interpreting outcomes.
+- [x] Calculate pooled and conditional Pd/Pfa metrics with scene-level uncertainty; retain the complete condition matrix and negative findings.
+- [x] State whether each representation merits a separately powered follow-up, while preserving R7 results and the charter.
+- [x] Review the final branch diff against the plan and spec; run fresh targeted verification.
+- [x] Commit the report and dynamic-route updates, then push `codex/d2-a-r8-dual-channel-inputs` as requested.
