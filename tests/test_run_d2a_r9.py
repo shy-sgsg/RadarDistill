@@ -49,3 +49,14 @@ def test_r9_preflight_refuses_missing_cuda(tmp_path, monkeypatch):
         runner.run_preflight(tmp_path, config, source, sample_scenes=1)
 
     assert not (tmp_path / "experiments/D2-A-R9/preflight.json").exists()
+
+
+def test_saved_h1_metadata_restores_requested_scnr_factor():
+    row = {
+        "requested_rd_cut_scnr_db": "12.0",
+        "clutter_id": "homogeneous",
+    }
+
+    restored = runner._normalize_h1_metadata(row)
+
+    assert restored["scnr_db"] == 12.0
