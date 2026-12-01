@@ -1,0 +1,17 @@
+{
+  "train_scene_generation_seconds": 1594.7,
+  "validation_scene_generation_seconds": 375.9,
+  "h0_calibration_seconds": 1764.4,
+  "h0_verification_seconds": 1536.3,
+  "h1_development_seconds": 2114.2,
+  "source": "runner progress output at completed phase boundaries; rounded to 0.1 s",
+  "model_fit_seconds_by_method": {
+    "learn_dpca_power": 592.6928431559936,
+    "learn_dpca_phase": 531.6569029930397,
+    "learn_mag_phase": 535.8445323630003,
+    "learn_raw_complex": 618.9646761500044
+  },
+  "model_fit_seconds_all_methods": 2279.158954662038,
+  "known_phase_total_seconds": 9664.658954662038,
+  "recovery_note": "Only post-evaluation aggregation failed; saved per-scene outcomes and model checkpoints were reused."
+}

@@ -1,0 +1,16 @@
+{
+  "train_scene_count": 82944,
+  "validation_scene_count": 20736,
+  "requested_rd_cut_scnr_levels_db": [
+    10.0,
+    11.0,
+    12.0,
+    13.0,
+    14.0,
+    15.0
+  ],
+  "tolerance_db": 0.05,
+  "maximum_absolute_train_validation_error_db": 1.8844091567160604e-06,
+  "fraction_outside_tolerance": 0.0,
+  "all_within_tolerance": true
+}

@@ -1,0 +1,26 @@
+{
+  "status": "completed_after_aggregate_recovery",
+  "evaluation_code_sha": "cf755916d4a8a45aa5f8348c091169f4ac3ca734",
+  "finalization_code_sha": "84f7853b9e53f3f2796eda6229ea4ecacfc03a25",
+  "recovered_at_utc": "2026-12-01T18:00:48Z",
+  "known_phase_total_seconds": 9664.658954662038,
+  "resource": {
+    "formal_run_resource_capture": "not persisted before the summary-stage interruption",
+    "preflight_device": {
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "index": 0,
+      "free_disk_bytes_at_start": 4663779328,
+      "memory_after_preflight": {
+        "free_bytes": 2352021504,
+        "total_bytes": 3942383616
+      },
+      "peak_allocated_bytes": 27324416
+    },
+    "preflight_projection_hours_with_margin": 9.079841744766107
+  },
+  "checkpoint_repair": {
+    "status": "checkpoints_repaired_saved_evaluation_preserved",
+    "repair_code_sha": "8f33cb5bc85f4a0b699297a51e449e0e2703892c",
+    "evaluation_reused": true
+  }
+}

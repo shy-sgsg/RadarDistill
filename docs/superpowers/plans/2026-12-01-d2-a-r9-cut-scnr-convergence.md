@@ -119,14 +119,14 @@
 **Files:**
 - Create/update: experiments/D2-A-R9 outputs only.
 
-- [ ] Generate the frozen train, validation, H0 calibration, H0 verification and H1 development splits; save manifests and SCNR audits.
-- [ ] Verify all IDs are disjoint and every train/validation/development scene is within ±0.05 dB of requested two-channel RD CUT SCNR.
-- [ ] Fit each learned representation sequentially on cuda:0 until the frozen validation plateau; save best and last checkpoints and epoch histories.
-- [ ] Calibrate thresholds only from H0 calibration scenes; evaluate dense H0 verification and H1 development after all checkpoint choices are fixed.
-- [ ] Save scene-level outcomes, aggregate result.csv, thresholds, metrics, runtime, environment, model state and completion manifest.
-- [ ] Independently recompute the principal Pd, Pfa and SCNR summaries from saved scene outputs and verify no post-development tuning occurred.
-- [ ] Run conda run -n AISAR python scripts/run_d2a_r9.py --verify-artifacts; expect disjoint IDs, all SCNR gates passing, all four models converged, and stored summaries matching scene files.
-- [ ] Commit only reviewed R9 protocol outputs and code provenance; omit generated training caches and external source bundles.
+- [x] Generate the frozen train, validation, H0 calibration, H0 verification and H1 development splits; save manifests and SCNR audits.
+- [x] Verify all IDs are disjoint and every train/validation/development scene is within ±0.05 dB of requested two-channel RD CUT SCNR.
+- [x] Fit each learned representation sequentially on cuda:0 until the frozen validation plateau; save best and last checkpoints and epoch histories.
+- [x] Calibrate thresholds only from H0 calibration scenes; evaluate dense H0 verification and H1 development after all checkpoint choices are fixed.
+- [x] Save scene-level outcomes, aggregate result.csv, thresholds, metrics, runtime, environment, model state and completion manifest.
+- [x] Independently recompute the principal Pd, Pfa and SCNR summaries from saved scene outputs and verify no post-development tuning occurred.
+- [x] Run conda run -n AISAR python scripts/run_d2a_r9.py --verify-artifacts; expect disjoint IDs, all SCNR gates passing, all four models converged, and stored summaries matching scene files.
+- [x] Commit only reviewed R9 protocol outputs and code provenance; omit generated training caches and external source bundles.
 
 ### Task 6: Analyze results and update the dynamic route
 

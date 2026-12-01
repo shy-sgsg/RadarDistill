@@ -1,0 +1,186 @@
+{
+  "experiment": {
+    "id": "D2-A-R9",
+    "protocol_version": "1.0",
+    "status": "frozen_before_model_fitting",
+    "title": "CUT-level SCNR and converged dual-channel GMTI detector comparison",
+    "source_config": "experiments/D2-A-E001/config.yaml",
+    "parent_experiment": "experiments/D2-A-R8",
+    "data_are_synthetic": true,
+    "final_blind_generation": false,
+    "production_chain_integration": false
+  },
+  "status": "completed_exploratory_development_with_aggregate_recovery",
+  "methods": [
+    "dpca_ca_cfar_analytic",
+    "dpca_ca_cfar_calibrated",
+    "learn_dpca_power",
+    "learn_dpca_phase",
+    "learn_mag_phase",
+    "learn_raw_complex"
+  ],
+  "learned_methods": {
+    "learn_dpca_power": {
+      "parameters": 50689,
+      "epochs_completed": 65,
+      "converged": true,
+      "stop_reason": "validation_plateau",
+      "optimizer_updates": 168480,
+      "training_example_exposures": 172523520,
+      "best_epoch": 1,
+      "best_validation_loss": 0.08900324595563205,
+      "fit_seconds": 592.6928431559936
+    },
+    "learn_dpca_phase": {
+      "parameters": 50689,
+      "epochs_completed": 65,
+      "converged": true,
+      "stop_reason": "validation_plateau",
+      "optimizer_updates": 168480,
+      "training_example_exposures": 172523520,
+      "best_epoch": 1,
+      "best_validation_loss": 0.09345304657831605,
+      "fit_seconds": 531.6569029930397
+    },
+    "learn_mag_phase": {
+      "parameters": 50689,
+      "epochs_completed": 65,
+      "converged": true,
+      "stop_reason": "validation_plateau",
+      "optimizer_updates": 168480,
+      "training_example_exposures": 172523520,
+      "best_epoch": 1,
+      "best_validation_loss": 0.09408438918583187,
+      "fit_seconds": 535.8445323630003
+    },
+    "learn_raw_complex": {
+      "parameters": 50689,
+      "epochs_completed": 65,
+      "converged": true,
+      "stop_reason": "validation_plateau",
+      "optimizer_updates": 168480,
+      "training_example_exposures": 172523520,
+      "best_epoch": 1,
+      "best_validation_loss": 0.08667910798096362,
+      "fit_seconds": 618.9646761500044
+    }
+  },
+  "factors": {
+    "full_h1_factor_cells": 162,
+    "h0_nuisance_cells": 27,
+    "requested_rd_cut_scnr_db": [
+      10.0,
+      11.0,
+      12.0,
+      13.0,
+      14.0,
+      15.0
+    ],
+    "clutter_models": [
+      "homogeneous",
+      "compound_gaussian",
+      "range_edge"
+    ],
+    "motion_error_rms": [
+      0.0,
+      0.01,
+      0.05
+    ],
+    "system_error_levels": [
+      "ideal",
+      "mild",
+      "severe"
+    ]
+  },
+  "sample_counts": {
+    "train_pairs": 82944,
+    "validation_pairs": 20736,
+    "calibration_scenes": 55296,
+    "verification_scenes": 55296,
+    "development_scenes": 82944,
+    "training_rows_per_arm": 2654208,
+    "validation_rows_per_arm": 41472,
+    "h0_verification_native_cuts": 230031360
+  },
+  "scnr_realization": {
+    "definition": "two_channel_target_component_power_over_h0_background_power_at_nearest_truth_rd_cut_before_dpca",
+    "tolerance_db": 0.05,
+    "train_max_abs_error_db": 1.8844091567160604e-06,
+    "validation_max_abs_error_db": 1.4086728956641537e-06,
+    "development_max_abs_error_db": 1.6473896700119894e-06,
+    "fraction_outside_tolerance": 0.0
+  },
+  "thresholds": {
+    "dpca_ca_cfar_calibrated": {
+      "0.05": 3.146661080324279,
+      "0.01": 5.263513836362045,
+      "0.001": 18.22099843703829
+    },
+    "learn_dpca_power": {
+      "0.05": 0.3258139193058014,
+      "0.01": 0.8621448278427124,
+      "0.001": 0.9965848922729492
+    },
+    "learn_dpca_phase": {
+      "0.05": 0.2785274386405945,
+      "0.01": 0.8523181080818176,
+      "0.001": 0.9933224320411682
+    },
+    "learn_mag_phase": {
+      "0.05": 0.3351137340068817,
+      "0.01": 0.8489798903465271,
+      "0.001": 0.9952535629272461
+    },
+    "learn_raw_complex": {
+      "0.05": 0.21383725106716156,
+      "0.01": 0.6980701088905334,
+      "0.001": 0.9872050285339355
+    }
+  },
+  "runtime": {
+    "train_scene_generation_seconds": 1594.7,
+    "validation_scene_generation_seconds": 375.9,
+    "h0_calibration_seconds": 1764.4,
+    "h0_verification_seconds": 1536.3,
+    "h1_development_seconds": 2114.2,
+    "source": "runner progress output at completed phase boundaries; rounded to 0.1 s",
+    "model_fit_seconds_by_method": {
+      "learn_dpca_power": 592.6928431559936,
+      "learn_dpca_phase": 531.6569029930397,
+      "learn_mag_phase": 535.8445323630003,
+      "learn_raw_complex": 618.9646761500044
+    },
+    "model_fit_seconds_all_methods": 2279.158954662038,
+    "known_phase_total_seconds": 9664.658954662038,
+    "recovery_note": "Only post-evaluation aggregation failed; saved per-scene outcomes and model checkpoints were reused."
+  },
+  "resource": {
+    "formal_run_resource_capture": "not persisted before the summary-stage interruption",
+    "preflight_device": {
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "index": 0,
+      "free_disk_bytes_at_start": 4663779328,
+      "memory_after_preflight": {
+        "free_bytes": 2352021504,
+        "total_bytes": 3942383616
+      },
+      "peak_allocated_bytes": 27324416
+    },
+    "preflight_projection_hours_with_margin": 9.079841744766107
+  },
+  "result_table_rows": 3906,
+  "scene_summary_files": [
+    "h0_verification_scenes.csv",
+    "h1_development_scenes.csv"
+  ],
+  "aggregate_recovery": {
+    "original_error": "KeyError: scnr_db missing from H1 summary metadata",
+    "recovered_from": [
+      "h0_verification_scenes.csv",
+      "h1_development_scenes.csv"
+    ],
+    "training_or_scoring_repeated": false
+  },
+  "no_final_blind": true,
+  "pfa_1e_minus_6_qualification": "NOT_VERIFIED"
+}

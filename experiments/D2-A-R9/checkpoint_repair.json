@@ -1,0 +1,41 @@
+{
+  "status": "checkpoints_repaired_saved_evaluation_preserved",
+  "repair_code_sha": "8f33cb5bc85f4a0b699297a51e449e0e2703892c",
+  "elapsed_seconds": 3207.609950670041,
+  "training_validation_scene_counts": {
+    "training": 82944,
+    "validation": 20736
+  },
+  "method_checkpoints": {
+    "learn_dpca_power": {
+      "best_epoch": 1,
+      "last_epoch": 65,
+      "best_weights_bitwise_identical_to_evaluated_checkpoint": true,
+      "best_validation_loss": 0.08900324595563205,
+      "refit_seconds": 326.983272373036
+    },
+    "learn_dpca_phase": {
+      "best_epoch": 1,
+      "last_epoch": 65,
+      "best_weights_bitwise_identical_to_evaluated_checkpoint": true,
+      "best_validation_loss": 0.09345304657831605,
+      "refit_seconds": 310.49605948803946
+    },
+    "learn_mag_phase": {
+      "best_epoch": 1,
+      "last_epoch": 65,
+      "best_weights_bitwise_identical_to_evaluated_checkpoint": true,
+      "best_validation_loss": 0.09408438918583187,
+      "refit_seconds": 266.5126832849928
+    },
+    "learn_raw_complex": {
+      "best_epoch": 1,
+      "last_epoch": 65,
+      "best_weights_bitwise_identical_to_evaluated_checkpoint": true,
+      "best_validation_loss": 0.08667910798096362,
+      "refit_seconds": 264.0200417780434
+    }
+  },
+  "evaluation_reused": true,
+  "reason": "All refit best model states matched the evaluated checkpoints bitwise; only last/latest checkpoints were repaired."
+}

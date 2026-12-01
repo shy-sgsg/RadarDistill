@@ -1,0 +1,33 @@
+{
+  "calibration_scene_count": 55296,
+  "one_uniform_random_physical_cut_per_scene": true,
+  "threshold_comparison": "strict_score_greater_than_threshold",
+  "thresholds": {
+    "dpca_ca_cfar_calibrated": {
+      "0.05": 3.146661080324279,
+      "0.01": 5.263513836362045,
+      "0.001": 18.22099843703829
+    },
+    "learn_dpca_power": {
+      "0.05": 0.3258139193058014,
+      "0.01": 0.8621448278427124,
+      "0.001": 0.9965848922729492
+    },
+    "learn_dpca_phase": {
+      "0.05": 0.2785274386405945,
+      "0.01": 0.8523181080818176,
+      "0.001": 0.9933224320411682
+    },
+    "learn_mag_phase": {
+      "0.05": 0.3351137340068817,
+      "0.01": 0.8489798903465271,
+      "0.001": 0.9952535629272461
+    },
+    "learn_raw_complex": {
+      "0.05": 0.21383725106716156,
+      "0.01": 0.6980701088905334,
+      "0.001": 0.9872050285339355
+    }
+  },
+  "analytic_ca_alpha_uses_available_reference_count_per_cut": true
+}
