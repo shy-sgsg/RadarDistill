@@ -1,4 +1,5 @@
 from pathlib import Path
+import csv
 import sys
 
 import numpy as np
@@ -13,6 +14,7 @@ from run_d2a_r8 import (
     CAL_METHODS,
     METHODS,
     PFA_POINTS,
+    _write_csv,
     _group_rows_h0,
     _group_rows_h1,
     full_factor_grid,
@@ -79,6 +81,19 @@ def test_r8_calibration_cut_uses_ca_score_and_reference_count_interface(monkeypa
 
     assert np.isclose(scores[runner.CALIBRATED_METHOD], 1.0)
     assert all(scores[method] == 0.25 for method in runner.FEATURE_METHODS)
+
+
+def test_r8_csv_writer_preserves_fields_from_h0_and_h1_rows(tmp_path):
+    path = tmp_path / "mixed_results.csv"
+
+    _write_csv(path, [{"split": "h0", "pfa_cell": 0.01}, {"split": "h1", "pd": 0.8}])
+
+    with path.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    assert rows == [
+        {"split": "h0", "pfa_cell": "0.01", "pd": ""},
+        {"split": "h1", "pfa_cell": "", "pd": "0.8"},
+    ]
 
 
 def test_r8_result_rows_include_calibration_count_and_keep_h0_h1_metrics_separate():
