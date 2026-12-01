@@ -49,10 +49,10 @@
 - Create: design spec, task alignment, protocol, and config listed above.
 - Test: review config parsing and verify R8 design/protocol files remain unchanged.
 
-- [ ] Review every factor, split count, Pfa, local SCNR formula, convergence rule, GPU requirement, and stopping gate against the design spec.
-- [ ] Record initial R8 evidence, alternatives, decision impact, success/failure meanings, and stop conditions.
-- [ ] Parse config and check 162 H1 cells, 27 H0 cells, six SCNR levels, 82,944 train pairs, 50,689 parameters, and 12-hour preflight ceiling.
-- [ ] Commit the plan, design spec, alignment, protocol draft, and config before implementation.
+- [x] Review every factor, split count, Pfa, local SCNR formula, convergence rule, GPU requirement, and stopping gate against the design spec.
+- [x] Record initial R8 evidence, alternatives, decision impact, success/failure meanings, and stop conditions.
+- [x] Parse config and check 162 H1 cells, 27 H0 cells, six SCNR levels, 82,944 train pairs, 50,689 parameters, and 12-hour preflight ceiling.
+- [x] Commit the plan, design spec, alignment, protocol draft, and config before implementation.
 
 ### Task 2: Add local RD CUT SCNR simulation with tests first
 
@@ -65,11 +65,11 @@
 - R9Scene exposes the R8 physical scene fields plus requested_scnr_db, realized_rd_cut_scnr_db, realized_full_cpi_scnr_db, rd_cut_target_power, and rd_cut_background_power.
 - Task 4 consumes this scene to build features, labels, manifests, and SCNR audits.
 
-- [ ] Write test_generate_r9_scene_realizes_two_channel_rd_cut_scnr, test_rd_cut_scnr_uses_truth_indices_and_both_channels, and test_r9_h0_h1_share_background_and_target_component.
-- [ ] Run conda run -n AISAR python -m pytest tests/test_d2a_r9_simulation.py -q; expect failure because the R9 scene generator and fields do not exist yet.
-- [ ] Implement generate_r9_scene by reusing R8 scene geometry and rescaling only the target component after the two-channel truth-CUT powers are measured.
-- [ ] Verify the R8 generator and all R8 artifacts are unchanged.
-- [ ] Run the same focused pytest command; expect all simulation tests to pass.
+- [x] Write test_generate_r9_scene_realizes_two_channel_rd_cut_scnr, test_rd_cut_scnr_uses_truth_indices_and_both_channels, and test_r9_h0_h1_share_background_and_target_component.
+- [x] Run conda run -n AISAR python -m pytest tests/test_d2a_r9_simulation.py -q; expect failure because the R9 scene generator and fields do not exist yet.
+- [x] Implement generate_r9_scene by reusing R8 scene geometry and rescaling only the target component after the two-channel truth-CUT powers are measured.
+- [x] Verify the R8 generator and all R8 artifacts are unchanged.
+- [x] Run the same focused pytest command; expect all simulation tests to pass.
 - [ ] Commit the tested simulator and its focused tests.
 
 ### Task 3: Add the matched deep GPU MLP with validation plateau
