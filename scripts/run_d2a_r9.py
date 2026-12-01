@@ -13,6 +13,7 @@ import resource
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
@@ -1546,9 +1547,41 @@ def verify_artifacts(root: Path, config: dict[str, Any]) -> dict[str, Any]:
             failures.append(f"{method} parameter count differs from 50,689")
         if not history.get("converged", False):
             failures.append(f"{method} did not reach the frozen validation plateau")
-        for checkpoint in (out / "checkpoints" / method / "best.pt", out / "checkpoints" / method / "latest.pt"):
+        for checkpoint in (
+            out / "checkpoints" / method / "best.pt",
+            out / "checkpoints" / method / "last.pt",
+            out / "checkpoints" / method / "latest.pt",
+        ):
             if not checkpoint.is_file():
                 failures.append(f"{method} checkpoint missing: {checkpoint.name}")
+        if all(
+            (out / "checkpoints" / method / filename).is_file()
+            for filename in ("best.pt", "last.pt", "latest.pt")
+        ):
+            best_checkpoint = torch.load(
+                out / "checkpoints" / method / "best.pt", map_location="cpu", weights_only=False
+            )
+            last_checkpoint = torch.load(
+                out / "checkpoints" / method / "last.pt", map_location="cpu", weights_only=False
+            )
+            latest_checkpoint = torch.load(
+                out / "checkpoints" / method / "latest.pt", map_location="cpu", weights_only=False
+            )
+            if int(last_checkpoint.get("epoch", -1)) != int(history["epochs_completed"]):
+                failures.append(f"{method} last checkpoint epoch differs from training history")
+            if any(
+                not torch.equal(last_checkpoint["model_state"][key], latest_checkpoint["model_state"][key])
+                for key in last_checkpoint["model_state"]
+            ):
+                failures.append(f"{method} latest checkpoint does not match the saved last state")
+            if int(best_checkpoint.get("best_epoch", -1)) != int(history["best_epoch"]):
+                failures.append(f"{method} best checkpoint epoch differs from training history")
+            same_best_and_last = all(
+                torch.equal(best_checkpoint["model_state"][key], last_checkpoint["model_state"][key])
+                for key in best_checkpoint["model_state"]
+            )
+            if int(history["best_epoch"]) < int(history["epochs_completed"]) and same_best_and_last:
+                failures.append(f"{method} last checkpoint unexpectedly matches an earlier best epoch")
         convergence[method] = {
             "epochs_completed": history.get("epochs_completed"),
             "converged": history.get("converged", False),
@@ -1584,6 +1617,138 @@ def verify_artifacts(root: Path, config: dict[str, Any]) -> dict[str, Any]:
     return report
 
 
+def refit_checkpoints(root: Path, config: dict[str, Any], source: dict[str, Any]) -> dict[str, Any]:
+    """Regenerate only training inputs and checkpoints, preserving evaluation outputs."""
+    out = root / "experiments/D2-A-R9"
+    if config["experiment"].get("status") != "frozen_before_model_fitting":
+        raise RuntimeError("R9 checkpoint refit requires the frozen experiment config")
+    preflight_path = out / "preflight.json"
+    if not preflight_path.is_file() or json.loads(preflight_path.read_text(encoding="utf-8")).get("status") != "preflight_passed":
+        raise RuntimeError("R9 checkpoint refit requires a passing GPU resource preflight")
+    require_cuda_device(str(config["resource_limits"]["device"]))
+
+    history_path = out / "training_history.json"
+    if not history_path.is_file():
+        raise RuntimeError("R9 checkpoint refit requires saved training history")
+    original_history = json.loads(history_path.read_text(encoding="utf-8"))
+    original_manifests = {
+        name: _read_csv(out / f"{name}_scene_manifest.csv")
+        for name in ("training", "validation")
+    }
+    audit_path = out / "training_scnr_audit.json"
+    original_audit = json.loads(audit_path.read_text(encoding="utf-8"))
+    checkpoint_root = out / "checkpoints"
+    for method in FEATURE_METHODS:
+        if method not in original_history or not (checkpoint_root / method / "best.pt").is_file():
+            raise RuntimeError(f"R9 checkpoint refit lacks the saved history or best checkpoint for {method}")
+
+    signal_config = make_r8_signal_config(source)
+    started = time.perf_counter()
+    repaired: dict[str, Any] = {}
+    replacement_paths: dict[str, tuple[Path, Path]] = {}
+    try:
+        data_paths, data_info = _generate_training_and_validation(root, config, source, signal_config)
+        for name in ("training", "validation"):
+            regenerated = _read_csv(out / f"{name}_scene_manifest.csv")
+            previous = original_manifests[name]
+            if [(row["base_scene_id"], row["scene_seed"]) for row in regenerated] != [
+                (row["base_scene_id"], row["scene_seed"]) for row in previous
+            ]:
+                raise RuntimeError(f"R9 {name} scene identities changed during checkpoint refit")
+
+        train_labels = np.load(data_paths["train:labels"], mmap_mode="r")
+        validation_labels = np.load(data_paths["validation:labels"], mmap_mode="r")
+        initial_state = make_initial_state(int(config["methods"]["learned"]["seed"]))
+        with tempfile.TemporaryDirectory(prefix="radardistill-r9-refit-", dir=str(root.parent)) as temporary:
+            temporary_root = Path(temporary)
+            for method in FEATURE_METHODS:
+                temporary_checkpoints = temporary_root / method
+                print(f"R9 checkpoint refit {method} on cuda:0", flush=True)
+                fitted = fit_patch_model(
+                    np.load(data_paths[f"train:{method}"], mmap_mode="r+"),
+                    train_labels,
+                    np.load(data_paths[f"validation:{method}"], mmap_mode="r+"),
+                    validation_labels,
+                    initial_state=initial_state,
+                    seed=int(config["methods"]["learned"]["seed"]),
+                    config=config["methods"]["learned"],
+                    checkpoint_dir=temporary_checkpoints,
+                )
+                saved_best = torch.load(
+                    checkpoint_root / method / "best.pt", map_location="cpu", weights_only=False
+                )
+                refit_best = torch.load(
+                    temporary_checkpoints / "best.pt", map_location="cpu", weights_only=False
+                )
+                if saved_best["model_state"].keys() != refit_best["model_state"].keys() or any(
+                    not torch.equal(saved_best["model_state"][key], refit_best["model_state"][key])
+                    for key in saved_best["model_state"]
+                ):
+                    raise RuntimeError(f"{method} refit best weights differ; saved evaluation must not be reused")
+                previous = original_history[method]
+                if (
+                    int(fitted.history["epochs_completed"]) != int(previous["epochs_completed"])
+                    or int(fitted.history["best_epoch"]) != int(previous["best_epoch"])
+                    or not np.isclose(
+                        float(fitted.history["best_validation_loss"]),
+                        float(previous["best_validation_loss"]),
+                        rtol=0.0,
+                        atol=1e-7,
+                    )
+                ):
+                    raise RuntimeError(f"{method} refit convergence differs from saved training history")
+                last_checkpoint = torch.load(
+                    temporary_checkpoints / "last.pt", map_location="cpu", weights_only=False
+                )
+                if int(last_checkpoint["epoch"]) != int(fitted.history["epochs_completed"]):
+                    raise RuntimeError(f"{method} refit last checkpoint is not the final epoch")
+                replacement_paths[method] = (
+                    temporary_checkpoints / "last.pt",
+                    temporary_checkpoints / "latest.pt",
+                )
+                repaired[method] = {
+                    "best_epoch": int(fitted.history["best_epoch"]),
+                    "last_epoch": int(fitted.history["epochs_completed"]),
+                    "best_weights_bitwise_identical_to_evaluated_checkpoint": True,
+                    "best_validation_loss": float(fitted.history["best_validation_loss"]),
+                    "refit_seconds": float(fitted.history["fit_seconds"]),
+                }
+
+            for method, (last_path, latest_path) in replacement_paths.items():
+                shutil.copy2(last_path, checkpoint_root / method / "last.pt")
+                shutil.copy2(latest_path, checkpoint_root / method / "latest.pt")
+        del train_labels, validation_labels
+    except Exception:
+        for name, rows in original_manifests.items():
+            _write_csv(out / f"{name}_scene_manifest.csv", rows)
+        _write_json(audit_path, original_audit)
+        raise
+
+    report = {
+        "status": "checkpoints_repaired_saved_evaluation_preserved",
+        "repair_code_sha": _git_sha(root),
+        "elapsed_seconds": float(time.perf_counter() - started),
+        "training_validation_scene_counts": {
+            "training": data_info["scnr_audit"]["train_scene_count"],
+            "validation": data_info["scnr_audit"]["validation_scene_count"],
+        },
+        "method_checkpoints": repaired,
+        "evaluation_reused": True,
+        "reason": "All refit best model states matched the evaluated checkpoints bitwise; only last/latest checkpoints were repaired.",
+    }
+    _write_json(out / "checkpoint_repair.json", report)
+    completion_path = out / "run_completion.json"
+    if completion_path.is_file():
+        completion = json.loads(completion_path.read_text(encoding="utf-8"))
+        completion["checkpoint_repair"] = {
+            "status": report["status"],
+            "repair_code_sha": report["repair_code_sha"],
+            "evaluation_reused": True,
+        }
+        _write_json(completion_path, completion)
+    return report
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -1591,6 +1756,7 @@ def main() -> None:
     mode.add_argument("--run", action="store_true", help="run the frozen train/calibration/verification/development splits")
     mode.add_argument("--finalize-saved-run", action="store_true", help="rebuild aggregate outputs from completed saved scene files")
     mode.add_argument("--verify-artifacts", action="store_true", help="audit saved splits, convergence and pooled metrics")
+    mode.add_argument("--refit-checkpoints", action="store_true", help="regenerate training data and repair last-epoch GPU checkpoints")
     parser.add_argument("--sample-scenes", type=int, default=128)
     args = parser.parse_args()
     config, source = load_configs()
@@ -1603,6 +1769,9 @@ def main() -> None:
         run_experiment(ROOT, config, source)
     elif args.finalize_saved_run:
         report = finalize_saved_run(ROOT, config)
+        print(json.dumps(_json_safe(report), indent=2, ensure_ascii=False), flush=True)
+    elif args.refit_checkpoints:
+        report = refit_checkpoints(ROOT, config, source)
         print(json.dumps(_json_safe(report), indent=2, ensure_ascii=False), flush=True)
     else:
         report = verify_artifacts(ROOT, config)

@@ -413,6 +413,7 @@ def fit_patch_model(
 
     if best_state is None:
         raise RuntimeError("R9 training completed without a validation checkpoint")
+    last_state = _cpu_state(model)
     model.load_state_dict(best_state)
     model.eval()
     history["converged"] = bool(converged)
@@ -432,7 +433,7 @@ def fit_patch_model(
         "seed": int(seed),
         "parameters": parameter_count(model),
         "epoch": int(history["epochs_completed"]),
-        "model_state": _cpu_state(model),
+        "model_state": last_state,
         "optimizer_state": optimizer.state_dict(),
         "generator_state": generator.get_state(),
         "history": history,
@@ -446,4 +447,5 @@ def fit_patch_model(
         "feature_scale": scale,
     }
     _atomic_torch_save(final_payload, latest_path)
+    _atomic_torch_save(final_payload, checkpoint_root / "last.pt")
     return FittedR9PatchMLP(model, mean, scale, history)

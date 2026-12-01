@@ -105,3 +105,20 @@ def test_fit_patch_model_reaches_validation_plateau_and_resumes_saved_checkpoint
     assert completed.history["epochs_completed"] == resumed.history["epochs_completed"]
     assert (tmp_path / "best.pt").is_file()
     assert (tmp_path / "latest.pt").is_file()
+    assert (tmp_path / "last.pt").is_file()
+    best_checkpoint = torch.load(tmp_path / "best.pt", map_location="cpu", weights_only=False)
+    last_checkpoint = torch.load(tmp_path / "last.pt", map_location="cpu", weights_only=False)
+    latest_checkpoint = torch.load(tmp_path / "latest.pt", map_location="cpu", weights_only=False)
+    assert last_checkpoint["epoch"] == resumed.history["epochs_completed"]
+    states_differ = any(
+        not torch.equal(best_checkpoint["model_state"][key], last_checkpoint["model_state"][key])
+        for key in best_checkpoint["model_state"]
+    )
+    if best_checkpoint["best_epoch"] < last_checkpoint["epoch"]:
+        assert states_differ
+    else:
+        assert not states_differ
+    assert all(
+        torch.equal(last_checkpoint["model_state"][key], latest_checkpoint["model_state"][key])
+        for key in best_checkpoint["model_state"]
+    )
