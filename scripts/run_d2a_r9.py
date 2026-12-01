@@ -1244,11 +1244,179 @@ def run_experiment(root: Path, config: dict[str, Any], source: dict[str, Any]) -
     print(f"D2-A-R9 complete in {runtime['total_seconds'] / 3600.0:.2f} hours", flush=True)
 
 
+def _read_csv(path: Path) -> list[dict[str, str]]:
+    with path.open("r", encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def _verify_aggregate_rows(
+    out: Path,
+    h0_rows: list[dict[str, str]],
+    h1_rows: list[dict[str, str]],
+    result_rows: list[dict[str, str]],
+    cell_count: int,
+) -> list[str]:
+    failures: list[str] = []
+    pooled = {
+        (row["split"], row["method"], row["pfa_target"]): row
+        for row in result_rows
+        if row["group_factor"] == "pooled" and row["group_level"] == "all"
+    }
+    method_pfas = [
+        (method, str(pfa))
+        for method in METHODS
+        for pfa in PFA_POINTS
+    ]
+    for method, pfa in method_pfas:
+        tag = PFA_TAGS[float(pfa)]
+        h0_selected = h0_rows
+        false_count = sum(int(row[f"{method}__{tag}__false_cuts"]) for row in h0_selected)
+        random_count = sum(int(row[f"{method}__{tag}__random_cut_false"]) for row in h0_selected)
+        cpi_count = sum(int(row[f"{method}__{tag}__false_cpi"]) for row in h0_selected)
+        h0_summary = pooled.get(("h0_verification", method, pfa))
+        if h0_summary is None:
+            failures.append(f"missing pooled H0 result row for {method} at Pfa={pfa}")
+            continue
+        n_h0 = len(h0_selected)
+        expected_h0 = {
+            "false_cut_count": false_count,
+            "native_cut_count": n_h0 * cell_count,
+            "pfa_cell": false_count / (n_h0 * cell_count),
+            "random_cut_pfa": random_count / n_h0,
+            "pfa_cpi": cpi_count / n_h0,
+            "mean_false_cuts_per_cpi": false_count / n_h0,
+        }
+        for field, expected in expected_h0.items():
+            actual = float(h0_summary[field])
+            if abs(actual - float(expected)) > 1e-12:
+                failures.append(f"H0 pooled {field} mismatch for {method} at Pfa={pfa}")
+
+        region_count = sum(int(row[f"{method}__{tag}__target_region_hit"]) for row in h1_rows)
+        truth_count = sum(int(row[f"{method}__{tag}__truth_cut_hit"]) for row in h1_rows)
+        h1_summary = pooled.get(("h1_development", method, pfa))
+        if h1_summary is None:
+            failures.append(f"missing pooled H1 result row for {method} at Pfa={pfa}")
+            continue
+        n_h1 = len(h1_rows)
+        expected_h1 = {
+            "target_region_detections": region_count,
+            "target_region_pd": region_count / n_h1,
+            "truth_cut_detections": truth_count,
+            "truth_cut_pd": truth_count / n_h1,
+        }
+        for field, expected in expected_h1.items():
+            actual = float(h1_summary[field])
+            if abs(actual - float(expected)) > 1e-12:
+                failures.append(f"H1 pooled {field} mismatch for {method} at Pfa={pfa}")
+    return failures
+
+
+def verify_artifacts(root: Path, config: dict[str, Any]) -> dict[str, Any]:
+    """Recompute split, SCNR, convergence and pooled results from saved artifacts."""
+    out = root / "experiments/D2-A-R9"
+    sizes = split_sizes(config)
+    tolerance = float(config["target"]["normalization_tolerance_db"])
+    split_paths = {
+        "train": out / "training_scene_manifest.csv",
+        "validation": out / "validation_scene_manifest.csv",
+        "calibration": out / "calibration_scores.csv",
+        "verification": out / "h0_verification_scenes.csv",
+        "development": out / "h1_development_scenes.csv",
+    }
+    missing = [str(path) for path in [*split_paths.values(), out / "training_history.json", out / "result.csv"] if not path.is_file()]
+    if missing:
+        report = {"status": "verification_failed_missing_artifacts", "missing": missing}
+        _write_json(out / "artifact_verification.json", report)
+        return report
+
+    split_rows = {name: _read_csv(path) for name, path in split_paths.items()}
+    expected_counts = {
+        "train": sizes["train_pairs"],
+        "validation": sizes["validation_pairs"],
+        "calibration": sizes["calibration_scenes"],
+        "verification": sizes["verification_scenes"],
+        "development": sizes["development_scenes"],
+    }
+    failures: list[str] = []
+    for split, expected in expected_counts.items():
+        if len(split_rows[split]) != expected:
+            failures.append(f"{split} has {len(split_rows[split])} rows; expected {expected}")
+
+    ids = {split: [row["base_scene_id"] for row in rows] for split, rows in split_rows.items()}
+    id_sets = {split: set(values) for split, values in ids.items()}
+    for split, values in ids.items():
+        if len(values) != len(id_sets[split]):
+            failures.append(f"{split} contains duplicate base_scene_id values")
+    for left, right in itertools.combinations(id_sets, 2):
+        if id_sets[left].intersection(id_sets[right]):
+            failures.append(f"{left} and {right} base_scene_id sets overlap")
+
+    scnr_counts: dict[str, int] = {}
+    for split in ("train", "validation", "development"):
+        errors = [
+            abs(float(row["realized_rd_cut_scnr_db"]) - float(row["requested_rd_cut_scnr_db"]))
+            for row in split_rows[split]
+        ]
+        bad = sum(value > tolerance for value in errors)
+        scnr_counts[split] = len(errors)
+        if bad:
+            failures.append(f"{split} has {bad} scenes outside the ±{tolerance:g} dB CUT SCNR tolerance")
+
+    training_history = json.loads((out / "training_history.json").read_text(encoding="utf-8"))
+    convergence: dict[str, Any] = {}
+    for method in FEATURE_METHODS:
+        history = training_history.get(method)
+        if history is None:
+            failures.append(f"training history missing learned method {method}")
+            continue
+        if int(history.get("parameters", -1)) != 50689:
+            failures.append(f"{method} parameter count differs from 50,689")
+        if not history.get("converged", False):
+            failures.append(f"{method} did not reach the frozen validation plateau")
+        for checkpoint in (out / "checkpoints" / method / "best.pt", out / "checkpoints" / method / "latest.pt"):
+            if not checkpoint.is_file():
+                failures.append(f"{method} checkpoint missing: {checkpoint.name}")
+        convergence[method] = {
+            "epochs_completed": history.get("epochs_completed"),
+            "converged": history.get("converged", False),
+            "stop_reason": history.get("stop_reason"),
+            "best_epoch": history.get("best_epoch"),
+            "best_validation_loss": history.get("best_validation_loss"),
+        }
+
+    result_rows = _read_csv(out / "result.csv")
+    failures.extend(
+        _verify_aggregate_rows(
+            out,
+            split_rows["verification"],
+            split_rows["development"],
+            result_rows,
+            int(config["radar"]["range_doppler_cells_per_cpi"]),
+        )
+    )
+    status = "verification_passed" if not failures else "verification_failed"
+    report = {
+        "status": status,
+        "checked_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "expected_split_counts": expected_counts,
+        "split_id_counts": {split: len(values) for split, values in ids.items()},
+        "split_ids_disjoint": not any("overlap" in failure for failure in failures),
+        "scnr_checked_counts": scnr_counts,
+        "scnr_tolerance_db": tolerance,
+        "learned_method_convergence": convergence,
+        "pooled_results_recomputed_from_scene_rows": not any("pooled" in failure for failure in failures),
+        "failures": failures,
+    }
+    _write_json(out / "artifact_verification.json", report)
+    return report
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--preflight", action="store_true", help="measure CUDA throughput and full-run feasibility")
     mode.add_argument("--run", action="store_true", help="run the frozen train/calibration/verification/development splits")
+    mode.add_argument("--verify-artifacts", action="store_true", help="audit saved splits, convergence and pooled metrics")
     parser.add_argument("--sample-scenes", type=int, default=128)
     args = parser.parse_args()
     config, source = load_configs()
@@ -1257,8 +1425,13 @@ def main() -> None:
         print(json.dumps(_json_safe(result), indent=2, ensure_ascii=False), flush=True)
         if result["status"] != "preflight_passed":
             raise SystemExit(2)
-    else:
+    elif args.run:
         run_experiment(ROOT, config, source)
+    else:
+        report = verify_artifacts(ROOT, config)
+        print(json.dumps(_json_safe(report), indent=2, ensure_ascii=False), flush=True)
+        if report["status"] != "verification_passed":
+            raise SystemExit(2)
 
 
 if __name__ == "__main__":
