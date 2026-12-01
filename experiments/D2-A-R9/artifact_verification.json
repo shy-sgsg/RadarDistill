@@ -1,6 +1,6 @@
 {
   "status": "verification_passed",
-  "checked_at_utc": "2026-12-01T19:11:31Z",
+  "checked_at_utc": "2026-12-01T19:40:32Z",
   "expected_split_counts": {
     "train": 82944,
     "validation": 20736,

@@ -1,0 +1,179 @@
+{
+  "train": {
+    "scene_count": 82944,
+    "distributions": {
+      "realized_rd_cut_scnr_db": {
+        "mean": 12.500000001008111,
+        "std": 1.7078354209910391,
+        "min": 9.999998621735873,
+        "p2_5": 9.999999636846852,
+        "p25": 11.000000006356297,
+        "median": 12.49999988332722,
+        "p75": 13.999999994469274,
+        "p97_5": 15.000000357080129,
+        "max": 15.000001318175855
+      },
+      "realized_full_cpi_scnr_db": {
+        "mean": -32.50828228271162,
+        "std": 4.223503185755004,
+        "min": -55.86181220128333,
+        "p2_5": -41.5253961466704,
+        "p25": -35.1368506304969,
+        "median": -32.26025597608655,
+        "p75": -29.59867279089005,
+        "p97_5": -24.92211945148831,
+        "max": -16.219051850248082
+      }
+    },
+    "by_requested_cut_scnr_db": {
+      "10": {
+        "scene_count": 13824,
+        "mean_realized_rd_cut_scnr_db": 9.999999998470049,
+        "max_absolute_error_db": 1.4218092854179076e-06
+      },
+      "11": {
+        "scene_count": 13824,
+        "mean_realized_rd_cut_scnr_db": 11.000000007140486,
+        "max_absolute_error_db": 1.502812683185084e-06
+      },
+      "12": {
+        "scene_count": 13824,
+        "mean_realized_rd_cut_scnr_db": 12.000000002081729,
+        "max_absolute_error_db": 1.6286548678579038e-06
+      },
+      "13": {
+        "scene_count": 13824,
+        "mean_realized_rd_cut_scnr_db": 13.000000003721484,
+        "max_absolute_error_db": 1.5133548121326612e-06
+      },
+      "14": {
+        "scene_count": 13824,
+        "mean_realized_rd_cut_scnr_db": 13.9999999990811,
+        "max_absolute_error_db": 1.8844091567160604e-06
+      },
+      "15": {
+        "scene_count": 13824,
+        "mean_realized_rd_cut_scnr_db": 14.99999999555383,
+        "max_absolute_error_db": 1.4204596752165344e-06
+      }
+    }
+  },
+  "validation": {
+    "scene_count": 20736,
+    "distributions": {
+      "realized_rd_cut_scnr_db": {
+        "mean": 12.499999998548128,
+        "std": 1.7078663083359427,
+        "min": 9.999998849963136,
+        "p2_5": 9.999999623369233,
+        "p25": 11.000000009648707,
+        "median": 12.49999990836778,
+        "p75": 13.999999990085708,
+        "p97_5": 15.000000350466642,
+        "max": 15.000001370175776
+      },
+      "realized_full_cpi_scnr_db": {
+        "mean": -32.50715254313885,
+        "std": 4.21971258103147,
+        "min": -54.16959534720901,
+        "p2_5": -41.4622881081418,
+        "p25": -35.0606883193008,
+        "median": -32.26123126224177,
+        "p75": -29.658818826516175,
+        "p97_5": -24.895745954042273,
+        "max": -16.991521979686848
+      }
+    },
+    "by_requested_cut_scnr_db": {
+      "10": {
+        "scene_count": 3456,
+        "mean_realized_rd_cut_scnr_db": 9.999999990633016,
+        "max_absolute_error_db": 1.178564328796483e-06
+      },
+      "11": {
+        "scene_count": 3456,
+        "mean_realized_rd_cut_scnr_db": 11.000000008274457,
+        "max_absolute_error_db": 1.3312924593833486e-06
+      },
+      "12": {
+        "scene_count": 3456,
+        "mean_realized_rd_cut_scnr_db": 11.999999996855903,
+        "max_absolute_error_db": 1.2254084538199095e-06
+      },
+      "13": {
+        "scene_count": 3456,
+        "mean_realized_rd_cut_scnr_db": 13.000000009567728,
+        "max_absolute_error_db": 1.4086728956641537e-06
+      },
+      "14": {
+        "scene_count": 3456,
+        "mean_realized_rd_cut_scnr_db": 13.999999992609894,
+        "max_absolute_error_db": 1.3928891320347248e-06
+      },
+      "15": {
+        "scene_count": 3456,
+        "mean_realized_rd_cut_scnr_db": 14.999999993347773,
+        "max_absolute_error_db": 1.3701757755057997e-06
+      }
+    }
+  },
+  "development": {
+    "scene_count": 82944,
+    "distributions": {
+      "realized_rd_cut_scnr_db": {
+        "mean": 12.500000003288573,
+        "std": 1.7078354220933976,
+        "min": 9.999998585270173,
+        "p2_5": 9.999999648855608,
+        "p25": 11.000000005055806,
+        "median": 12.4999999945761,
+        "p75": 14.000000003832678,
+        "p97_5": 15.000000360855541,
+        "max": 15.000001348282119
+      },
+      "realized_full_cpi_scnr_db": {
+        "mean": -32.47940900857959,
+        "std": 4.221274101881791,
+        "min": -59.35463038400275,
+        "p2_5": -41.45535174766732,
+        "p25": -35.11923524413256,
+        "median": -32.26209911095464,
+        "p75": -29.56076840684584,
+        "p97_5": -24.8759586348275,
+        "max": -17.918262197420024
+      }
+    },
+    "by_requested_cut_scnr_db": {
+      "10": {
+        "scene_count": 13824,
+        "mean_realized_rd_cut_scnr_db": 10.000000009868481,
+        "max_absolute_error_db": 1.4925654632236274e-06
+      },
+      "11": {
+        "scene_count": 13824,
+        "mean_realized_rd_cut_scnr_db": 11.000000000856572,
+        "max_absolute_error_db": 1.475716651100356e-06
+      },
+      "12": {
+        "scene_count": 13824,
+        "mean_realized_rd_cut_scnr_db": 11.99999999833899,
+        "max_absolute_error_db": 1.5033924523066844e-06
+      },
+      "13": {
+        "scene_count": 13824,
+        "mean_realized_rd_cut_scnr_db": 13.000000002128457,
+        "max_absolute_error_db": 1.5265291892774258e-06
+      },
+      "14": {
+        "scene_count": 13824,
+        "mean_realized_rd_cut_scnr_db": 14.00000000455001,
+        "max_absolute_error_db": 1.6473896700119894e-06
+      },
+      "15": {
+        "scene_count": 13824,
+        "mean_realized_rd_cut_scnr_db": 15.000000003988923,
+        "max_absolute_error_db": 1.348282118840416e-06
+      }
+    }
+  }
+}

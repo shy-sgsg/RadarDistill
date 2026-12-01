@@ -1,11 +1,15 @@
 # RadarDistill 动态研究路线图
 
-**更新时间：** 2026-12-01
+**更新时间：** 2026-12-02
 **权威关系：** 长期使命见 [`RESEARCH_CHARTER.md`](RESEARCH_CHARTER.md)；简要状态见 [`CURRENT_STATUS.md`](CURRENT_STATUS.md)；历史指标和冻结门以对应 protocol、metrics 与阶段审查为准。
 
 ## 当前阶段
 
-**D2-A-R8 已完成本轮明确授权的初步输入表示筛选，结论REFINE。** v1.1在108个H1条件上比较DPCA→CA-CFAR、DPCA功率、DPCA+双通道相位、双通道幅相和原始复数输入；配对train 13,824，H0校准/验证各27,648，H1开发27,648。结果显示Pfa=0.001时前三者Pd均饱和为1.0，DPCA+相位未体现增益；DPCA类全局阈值在严重系统误差下Pfa_cell升至约0.0035，幅相/复数输入的分层Pfa较稳但Pd较低。完整条件指标见[D2-A-R8分析](../experiments/D2-A-R8/analysis.md)与[阶段报告](stage_reviews/D2-A-R8_review.md)。总纲v1.4未改。
+**D2-A-R9 CUT-SCNR和收敛训练比较已完成，结论REFINE。** v1.0将目标CUT有效SCNR固定在10–15 dB、每1 dB一档，覆盖162个H1全因子格；六方法共用82,944 H1 development，H0 calibration/verification各55,296。Pfa目标0.01时DPCA power+phase/raw complex pooled邻域Pd为0.958/0.957，truth-CUT为0.945/0.947；Pfa目标0.001时两者相对经验校准CA的Pd较高，但方法实际Pfa仍有偏差。四个学习臂全部到达冻结验证平台，最佳checkpoint均为epoch 1，后续训练出现明显泛化损失。没有final blind，研究总纲v1.4未改。详见[R9分析](../experiments/D2-A-R9/analysis.md)、[结果表](../experiments/D2-A-R9/result.csv)和[阶段报告](stage_reviews/D2-A-R9_review.md)。
+
+**下一优先建议（尚未授权/启动）：** 将CUT SCNR下探到Pd不饱和区，并保留独立H0校准/验证和按真实Pfa比较；对训练泛化先做小型、匹配的单因素采样/正则诊断。当前证据不支持继续扩大同一MLP或只增加训练轮数。具体SCNR网格、样本量和诊断因素须在新protocol中另行冻结。
+
+**D2-A-R8已完成前序初步表示筛选，结论REFINE。** v1.1在108个H1条件上比较DPCA→CA-CFAR、DPCA功率、DPCA+双通道相位、双通道幅相和原始复数输入；配对train 13,824，H0校准/验证各27,648，H1开发27,648。结果显示Pfa=0.001时前三者Pd均饱和为1.0，DPCA+相位未体现增益；DPCA类全局阈值在严重系统误差下Pfa_cell升至约0.0035，幅相/复数输入的分层Pfa较稳但Pd较低。完整条件指标见[D2-A-R8分析](../experiments/D2-A-R8/analysis.md)与[阶段报告](stage_reviews/D2-A-R8_review.md)。总纲v1.4未改。
 
 **D2-A-R7 A–E执行与R7-S证据综合均已完成。** R7-A统计接口、10项边界测试、历史口径审计和32场景资源预检完成；正式cell级低虚警校准/验证未执行。R7-B在1,280个新场景复核DPCA，杂波抑制15.478 dB（95% CI 15.420–15.540）、相干0.8486→0.9858，限于声明的合成几何。R7-C未使7kg工程软件取得可比资格。R7-D在RTX 3050 CUDA上复评47个checkpoint和7种传统方法；R7-E记录适用性边界。R7-S完成28,058行统一矩阵来源审计（未解决finding=0）及485行L0/L1同场景能力表；总结表明中高SNR传统精估计更强、当前K3/K2教学未有truth-only外增益。`Pfa_cell≈1e-6`仍未验证；R7-S结论REFINE，没有训练、蒸馏或final blind。详见[D2-A-R7-S阶段报告](stage_reviews/D2-A-R7-S_review.md)。
 

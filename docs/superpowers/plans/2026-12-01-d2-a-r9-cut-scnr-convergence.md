@@ -134,9 +134,9 @@
 - Create: experiments/D2-A-R9/analysis.md and docs/stage_reviews/D2-A-R9_review.md.
 - Modify: docs/CURRENT_STATUS.md, docs/RESEARCH_ROADMAP.md, docs/decisions.md, docs/progress.md, docs/research/ASSUMPTION_REGISTER.md.
 
-- [ ] Report Pd by SCNR, clutter, motion error, system error and Pfa with paired intervals; report target-neighborhood and truth-CUT Pd separately.
-- [ ] Report pooled and conditional dense Pfa_cell, random-cut Pfa, Pfa_CPI and false CUT counts separately.
-- [ ] Report actual CUT SCNR and full-CPI SCNR distributions, train exposures, updates, epochs, parameters, seed, learning rate, validation curve, checkpoint and GPU/runtime.
-- [ ] State whether each method converged by the frozen validation criterion; do not call a max-epoch model converged.
-- [ ] Update recent research focus only from observed results; preserve R8 and the research charter.
-- [ ] Run focused R9 tests, audit the final diff and artifact sizes, then commit documentation and results.
+- [x] Report Pd by SCNR, clutter, motion error, system error and Pfa with paired intervals; report target-neighborhood and truth-CUT Pd separately.
+- [x] Report pooled and conditional dense Pfa_cell, random-cut Pfa, Pfa_CPI and false CUT counts separately.
+- [x] Report actual CUT SCNR and full-CPI SCNR distributions, train exposures, updates, epochs, parameters, seed, learning rate, validation curve, checkpoint and GPU/runtime.
+- [x] State whether each method converged by the frozen validation criterion; do not call a max-epoch model converged.
+- [x] Update recent research focus only from observed results; preserve R8 and the research charter.
+- [x] Run focused R9 tests, audit the final diff and artifact sizes, then commit documentation and results.

@@ -718,3 +718,11 @@ P0-E005 已执行，继续价值门仍未通过，**P1 不启动**。显式相�
 - **能力结论：** 无杂波L0/L1中受测学生随SNR和任务表现不同；J4在部分中低SNR受测学生检测/Joint点值较强但为固定DPCA/FFT混合模型，且Doppler和困难条件保护失败；传统FFT/profile-ML在中高SNR参数精估计明显更强。全H1与命中子集估计误差分别保留。
 - **虚警/教师：** 全矩阵没有数值型Pfa_cell记录；不能把历史Pfa_CPI换算为cell级。R3显示幅度尺度nuisance对绝对分数有影响，T1/T2未通过固定阈值G2。B3只通过合成几何下物理组件诊断；K3/K2-local在困难重叠条件知识定位很弱，R5-C/R6-G均无教师相对truth-only的预设收益。7kg仍未资格。
 - **路线与交付：** R7-S阶段结论REFINE；未训练、未蒸馏、未生成final blind；总纲v1.4保持不变。唯一下一项优先建议为单独预注册L1 dense CUT分数、物理CUT边界和独立H0校准/验证预算，再重审G5。完整报告[`D2-A-R7-S_review.md`](stage_reviews/D2-A-R7-S_review.md)直接链接了用户要求的跨阶段总表和共同条件能力表。
+
+## 2026-12-02：完成 D2-A-R9 CUT-SCNR与收敛训练开发比较
+
+- **协议和执行：** D2-A-R9 v1.0在提交冻结protocol后运行。有效RD-CUT SCNR为10–15 dB、每1 dB一级；162个H1因子格每格512场景，train 82,944、validation 20,736、H0校准/验证各55,296。四个50,689参数MLP按seed8809、FP32、batch1024、RTX 3050 Laptop `cuda:0`顺序训练至冻结validation plateau。
+- **学习结果：** 四臂均在65 epochs收敛到`validation_plateau`，168,480 updates及172,523,520 training exposures/臂；best epoch均为1。epoch65训练BCE为.0355/.000011/.00220/.000065，validation BCE为.478/1.616/2.356/1.814。说明当前模型/采样条件有显著过拟合；不支持仅靠追加epoch或继续扩大同一MLP。
+- **测量结果：** train/validation/development RD-CUT SCNR最大绝对误差1.88e−6/1.41e−6/1.65e−6 dB。Pfa=.01下pooled目标邻域Pd为analytic CA/DPCA phase/raw complex .955/.958/.957；Pfa=.001下phase/raw complex相对经验CA的paired邻域Pd差+.229/+.240，actual dense Pfa_cell约.00108/.00105。analytic CA在名义.001下实际Pfa_cell=.003594，不能当作等虚警比较。所有条件统计与限制见[`experiments/D2-A-R9/analysis.md`](../experiments/D2-A-R9/analysis.md)。
+- **恢复与核验：** 汇总字段缺失在不重跑拟合/评分的情况下从已保存scene行恢复。检查点审计随后发现best被重复写入latest；修复保存逻辑后重建训练输入并复训，四个best权重逐位匹配原评估权重，只补写last/latest。`--verify-artifacts`通过，split ID两两不相交、SCNR门通过、模型plateau与汇总复算一致。聚焦R9测试11 passed。
+- **交付与路线：** 实验结果和best/last/latest checkpoint提交于`770b89d`；缓存与外部源码包未提交。阶段为REFINE，建议另立协议下探至Pd非饱和CUT SCNR并对训练泛化差距作小型匹配诊断。没有final blind、KD、实测或生产链集成；研究总纲v1.4不变。

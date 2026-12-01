@@ -1,9 +1,9 @@
 # 当前研究状态
 
-**更新日期：** 2026-12-01
-**工作分支：** `codex/d2-a-r8-dual-channel-inputs`
-**当前执行任务：** D2-A-R8 双通道GMTI检测输入表示初步比较已完成，阶段结论 **REFINE**。v1.1 在108个H1全因子条件上比较DPCA→CA-CFAR、DPCA功率、DPCA功率+原通道相位、双通道幅度+相位和原始双通道复数输入；共13,824 paired train、27,648 H0 calibration、27,648 H0 verification、27,648 H1 development。没有生成final blind，研究总纲v1.4未改。
-**最新科研结果：** Pfa=0.001时，校准CA、DPCA功率学习器和DPCA+相位学习器的H1目标3×3邻域Pd均为1.0；加入相位没有观测到增益，端点存在饱和。幅相/原始复数学习器Pd为0.751/0.812，但在严重系统误差层仍有较稳定的dense Pfa_cell（0.000962/0.001106），而DPCA功率与DPCA+相位漂移至0.003554/0.003454。完整分层见[D2-A-R8分析](../experiments/D2-A-R8/analysis.md)、[结果表](../experiments/D2-A-R8/result.csv)与[阶段报告](stage_reviews/D2-A-R8_review.md)。
+**更新日期：** 2026-12-02
+**工作分支：** `codex/d2-a-r9-cut-scnr-convergence`
+**当前执行任务：** D2-A-R9 CUT级SCNR和收敛训练比较已完成，阶段结论 **REFINE**。在10–15 dB RD-CUT SCNR、162个H1全因子格和82,944个开发场景上比较六种检测器。Pfa目标0.01时pooled目标邻域Pd为analytic CA 0.955、DPCA相位0.958、raw complex 0.957；0.001时相位/raw complex为0.857/0.869，实际dense Pfa_cell约0.00108/0.00105。没有final blind，研究总纲v1.4未改。
+**最新科研结果：** 四种50,689参数学习器均在65 epochs达到冻结验证平台，但最佳checkpoint全部来自epoch 1；继续训练时train BCE降至0.000011–0.0355，validation BCE升至0.478–2.356，显示明显过拟合。Pfa=.01的Pd在10–15 dB较高并趋于饱和；严重系统误差使Pd下降，Pfa .001仍有条件差异。完整结果见[D2-A-R9分析](../experiments/D2-A-R9/analysis.md)、[指标](../experiments/D2-A-R9/metrics.json)、[结果表](../experiments/D2-A-R9/result.csv)与[阶段报告](stage_reviews/D2-A-R9_review.md)。
 **R6-I阶段结果：** R6-I单斜率可观测尺度校正未通过P7准入：C3 pooled Pfa只下降`0.00905`（未达到0.01门），overall Pd差`−0.01921`（95% CI `[-0.02230,-0.01611]`，未通过非劣门），C3六格familywise虚警仍失败。校正使C3 pooled Pfa从`0.09985`降至`0.09080`，但SNR=10 dB三格Pfa升至`0.1742–0.1836`；因此总体改善掩盖逐格失稳。重算的13个指标组与保存值完全一致。详见[R6-I分析](../experiments/D2-A-R6/R6-I/analysis.md)与[阶段报告](stage_reviews/D2-A-R6I_review.md)。
 **R6-H背景结果：** 三臂均在seed808下完成25,600次FP32 CUDA更新及独立开发评价。CNN-SSM相对CE-TCN的C2+C3 joint差为`+0.03016`（97.5%配对CI `[+0.02214,+0.03798]`），通过主端点，但Range RMSE比为`1.070`（区间上界`1.165`），未过1.05保护；三臂均未通过C3六格familywise Pfa门，CNN-SSM在最难C3 partial-overlap/SNR0格Pfa点值为`0.1048`。详见[R6-H分析](../experiments/D2-A-R6/R6-H/analysis.md)和[阶段报告](stage_reviews/D2-A-R6H_review.md)。
 **阶段判断：** R6-H为 **REFINE**。复数SSM未过预注册joint点增益门；CNN-SSM主端点收益伴随range保护与C3虚警失败，未成为合格低虚警候选。当前候选组不进入P7多种子确认训练；该结论限于受测实现和seed808，不外推到全部SSM/混合架构。final blind未生成，研究总纲v1.3与历史冻结结果不变。
@@ -12,13 +12,17 @@
 **R6-G训练与评价：** 三臂均在RTX 3050 Laptop `cuda:0`完成冻结的51,200 updates，FP32、有效batch64、microbatch4，无OOM。最佳验证checkpoint分别为43,200、43,200、46,400；训练曲线未证明51,200步之外的收敛极限。独立评价的H0 calibration/verification各120,000、H1 development 6,144，指标记录与配对预测已完成。owner-scoped清理移除14,641,188,309 bytes（13.636 GiB）的R6-G训练IQ与辅助响应缓存；整个项目目录现约1.3 GB（1.26 GiB），低于20 GiB。训练记录、checkpoint、scene manifest、预测、指标和分析保留；未触碰用户未跟踪源码包或其他阶段数据。
 **R6-H训练与评价：** G0/G1均通过。三臂使用51,200对训练场景、5,000对验证场景、有效batch64、microbatch4，每臂25,600 updates；各presence暴露819,200次、训练集平均重访16次。训练在AISAR环境RTX 3050 Laptop `cuda:0`顺序完成；训练耗时15.93/9.25/17.46小时。独立H0校准/验证各120,000、H1开发6,144。owner清理删除可重建缓存11,233,318,401 bytes（约10.46 GiB）；工作区实测约1,359,208,153 bytes（1.27 GiB）。训练记录、曲线、checkpoint、scene manifest、指标与分析保留，清理明细见[`cleanup.json`](../experiments/D2-A-R6/R6-H/cleanup.json)。
 **R6-I执行记录：** 固定seed808检查点和四个独立split按AISAR RTX 3050 Laptop `cuda:0` FP32推理；60,000 H0拟合、60,000 H0阈值校准、120,000 H0验证、6,144 H1开发，未训练、未生成final blind。预测文件完整，恢复指标时未重生成数据。汇总字段与分析字段问题已修复，12项定向测试通过；从缓存复算与保存的13组指标逐项完全一致。恢复细节见[`runtime_recovery.json`](../experiments/D2-A-R6/R6-I/runtime_recovery.json)。
-**当前与下一步：** 按用户调整近期方向的要求，近期开拓多通道GMTI检测在通道/运动误差下的条件虚警控制与Pd–Pfa权衡。R8显示全局校准可使pooled Pfa_cell接近目标，但DPCA类分数在严重系统误差下漂移；输入表示之间的Pd差异只在Pfa=0.001显现，DPCA类Pd饱和。下一步建议先独立预注册有效CUT级SCNR审计、能区分检测器的SCNR/Pfa工作点和更强的独立H0预算，再选少量候选做匹配对照。该后续实验未启动；当前不做多seed确认、蒸馏或final blind。阶段报告见[D2-A-R8_review.md](stage_reviews/D2-A-R8_review.md)，研究总纲保持v1.4不变。
+**当前与下一步：** 近期重点仍是多通道GMTI检测的条件虚警控制与Pd–Pfa权衡。R9已按有效RD-CUT而非full-CPI平均功率审计SCNR；10–15 dB下Pd较高，部分方法差异有限，较严格Pfa处相位/raw complex相对经验CA有开发集优势，但模型训练存在显著train/validation差距。建议下一项新协议把CUT SCNR下探至非饱和区，并以小型匹配诊断先定位过拟合来源，再决定是否扩大训练或模型。该后续未启动；不做同一模型追加扩容、蒸馏、多seed确认或final blind。研究总纲v1.4不变。
 
 **R5-D 预备：** 已准备 teacher/student 分层错误矩阵与 Doppler 响应评价及组件干预输入构造器；这些仍是诊断工具，没有开展同场景匹配模型机制比较。R5-C教学结果不构成开展教师可靠性/时机搜索的依据。
 
 ## 当前结论
 
 RadarDistill 的长期目标仍是通过物理仿真真值和传统算法知识蒸馏，训练直接完成 GMTI 动目标检测与参数估计的学生，并在后期评估精度和完整处理效率。当前优先问题仍是学生能否从复数多通道观测学习可辨识物理量。
+
+### D2-A-R9 CUT-SCNR与收敛训练比较
+
+在10–15 dB有效RD-CUT SCNR和Pfa目标0.01下，analytic CA-CFAR、DPCA power+phase和raw complex IQ的pooled目标邻域Pd为0.955/0.958/0.957，truth-CUT Pd为0.942/0.945/0.947；Pfa=.001时phase/raw complex相对经验校准CA的Pd更高，但实际dense Pfa并不完全相同。所有学习器均到达65-epoch validation plateau，最佳权重却都在epoch1，train/validation BCE显著分离。阶段结论 **REFINE**：保留当前单seed合成证据，不称其为架构上限或极低虚警资格；下一步优先建议下探CUT SCNR并诊断泛化差距。数据和限制见[R9分析](../experiments/D2-A-R9/analysis.md)。
 
 ### D2-A-R6-H 复数 SSM 与 CNN-SSM 架构筛选
 

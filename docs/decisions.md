@@ -476,3 +476,10 @@
 - **保留的证据边界：** 当前所有历史检测证据均不能建立`Pfa_cell`资格。CPI分数不换算为cell虚警；R7-B DPCA只具当前合成几何物理组件资格；受测K3/K2-local没有truth-only之外学生收益。总纲v1.4及冻结实验结果保持不变。
 - **路线裁定：** 不启动R7-F训练、KD或blind。唯一优先建议为新建L1 dense CUT评价协议，规定物理有效CUT集合、输出接口、独立H0拟合/校准/验证样本量及相关性/多格区间；与适用FFT和局部检测参考作有界比较。该建议须作为新任务另行授权/预注册，不代表本轮已执行。
 - **证据链接：** [D2-A-R7-S阶段报告](stage_reviews/D2-A-R7-S_review.md)、[跨阶段统一性能主表](../experiments/D2-A-R7/unified_performance_matrix.csv)、[R7-D同场景模型能力总表](../experiments/D2-A-R7-S/S2/all_models_l0_l1_capability_matrix.csv)。
+
+## 2026-12-02：D2-A-R9 CUT-SCNR与收敛训练结果
+
+- **证据：** 冻结的10–15 dB RD-CUT SCNR实验完成162格H1全因子比较，H1开发82,944场景，H0校准/验证各55,296场景。Pfa目标0.01下DPCA相位/raw complex pooled邻域Pd为0.958/0.957、truth-CUT为0.945/0.947；Pfa目标0.001时两者相对经验CA的paired Pd差为+0.229/+0.240邻域和+0.213/+0.236 truth-CUT，actual dense Pfa_cell约0.00108/0.00105。analytic CA Pfa_cell为0.00359，不能与名义0.001方法当作等虚警点比较。
+- **训练判断：** 四种50,689参数MLP均达到冻结validation plateau（65 epochs、168,480 updates/臂），但best checkpoint全在epoch1；训练BCE继续下降而validation BCE升至0.478–2.356。现有证据不支持继续扩大同一MLP或仅延长训练；也不构成所有架构/采样方式的容量上限结论。
+- **路线裁定：REFINE。** R9确认了有效CUT SCNR审计并比较了条件Pd/Pfa。后续建议另立协议，将CUT SCNR放到Pd非饱和区，在独立H0与matched基线下比较；先做小规模单因素诊断定位train/validation差距。该后续未启动，不在当前开发数据调参，不做KD、blind或生产集成。
+- **边界与交付：** 结果限单训练seed、合成数据和固定校准阈值；未检验1e−6。研究总纲v1.4、R8历史结果和冻结协议均未改。完整分析见[analysis](../experiments/D2-A-R9/analysis.md)，H0逐条件口径见[h0_pfa_summary.csv](../experiments/D2-A-R9/h0_pfa_summary.csv)。
