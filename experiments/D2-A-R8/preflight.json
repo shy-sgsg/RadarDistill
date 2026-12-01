@@ -1,0 +1,37 @@
+{
+  "status": "preflight_passed",
+  "preflight_is_not_training_data": true,
+  "sample_scenes": 128,
+  "sample_seed_range": [
+    8500000,
+    8500127
+  ],
+  "timings": {
+    "generation_seconds_per_scene": 0.007889884454016283,
+    "feature_seconds_per_map": 0.000576415559862653,
+    "cfar_seconds_per_map": 0.0005477813215293281,
+    "small_mlp_fit_seconds": 0.013115831010509282,
+    "mlp_full_map_seconds_per_model": 0.0017995889647863805
+  },
+  "projection": {
+    "train_paired_scenes": 13824,
+    "h0_calibration_scenes": 27648,
+    "h0_verification_scenes": 27648,
+    "h1_development_scenes": 27648,
+    "total_synthesized_scenes": 96768,
+    "feature_map_passes": 110592,
+    "ca_cfar_maps": 82944,
+    "learned_full_map_inferences": 221184,
+    "balanced_training_rows_per_model": 442368,
+    "estimated_training_seconds_all_four_models": 56.6603899654001,
+    "estimated_total_seconds_with_25pct_margin": 1839.213922410272,
+    "estimated_total_hours_with_25pct_margin": 0.5108927562250756
+  },
+  "maximum_allowed_projected_hours": 2.0,
+  "resource": {
+    "process_max_rss_kib": 197088,
+    "process_max_rss_bytes": 201818112,
+    "user_cpu_seconds": 1.8511799999999998,
+    "system_cpu_seconds": 0.139088
+  }
+}
